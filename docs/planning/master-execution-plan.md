@@ -236,6 +236,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 **Criterios:** ningún ID o tenant enviado por cliente constituye autoridad; cada módulo propietario toma la decisión final.  
 **Puerta:** modelo aprobado y pruebas negativas definidas antes de construir operaciones protegidas.
 
+**Cierre documental de 0.4:** alcanzado mediante PR de cierre dedicado tras auditar el conjunto de especificaciones de identidad, contexto autenticado, RBAC/ABAC, aislamiento, sesiones, revocación, step-up y soporte excepcional. El cierre es de diseño: los casos negativos están definidos, pero no ejecutados; middleware, contratos Protobuf generados, RLS aplicada, sesiones operativas, aserciones firmadas, KMS/mTLS, revocación efectiva y pruebas técnicas permanecen pendientes en sus fases de implementación. Las decisiones de parámetros y contratos operativos pendientes se registran en el documento de cierre de 0.4 y bloquean habilitar los controles hasta resolverlas.
+
 ### 0.5 — Política transversal de validación de entradas
 
 #### Tareas
