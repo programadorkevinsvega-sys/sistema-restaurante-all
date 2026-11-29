@@ -11,7 +11,25 @@ GRANT USAGE ON SCHEMA
     integrations, analytics, audit, reporting
 TO identity_runtime_test;
 
-DO $$
+DO $
+DECLARE
+    schema_name text;
+    schemas constant text[] := ARRAY[
+        'identity', 'catalog', 'sales', 'kitchen', 'inventory', 'procurement',
+        'production', 'payments', 'cash', 'customers', 'workforce', 'finance',
+        'billing', 'automation', 'integrations', 'analytics', 'audit', 'reporting'
+    ];
+BEGIN
+    FOREACH schema_name IN ARRAY schemas LOOP
+        EXECUTE format(
+            'GRANT EXECUTE ON FUNCTION %I.current_tenant_id() TO identity_runtime_test',
+            schema_name
+        );
+    END LOOP;
+END;
+$;
+
+DO $
 DECLARE
     runtime_role record;
 BEGIN
