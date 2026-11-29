@@ -7,6 +7,7 @@
 ## 1. Resultado de la auditoría
 
 Los documentos normativos existentes cubren:
+
 - Identidad de usuarios tenant, operadores PLATFORM y workloads, con autoridades separadas.
 - Contexto autenticado confiable, firmado, issuer/audience, expiración, kid, jti y mTLS.
 - Propagación sin ampliación de claims y decisión final de autorización en módulo propietario.
