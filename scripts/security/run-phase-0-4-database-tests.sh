@@ -27,4 +27,7 @@ psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-rls-cat
 printf '\n==> Running cross-tenant RLS negative tests\n'
 psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-rls-negative-tests.sql
 
+printf '\n==> Verifying tenant context helpers across business modules\n'
+psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-tenant-context-tests.sql
+
 printf '\nAll Phase 0.4 PostgreSQL migration and RLS checks passed.\n'
