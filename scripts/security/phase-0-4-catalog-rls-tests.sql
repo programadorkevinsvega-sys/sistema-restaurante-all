@@ -93,6 +93,7 @@ DO $$
 DECLARE
     visible_rows integer;
     affected_rows integer;
+    tenant_change_rejected boolean;
 BEGIN
     SELECT count(*) INTO visible_rows FROM catalog.units_of_measure;
     IF visible_rows <> 1 THEN
@@ -242,21 +243,18 @@ BEGIN
     DELETE FROM catalog.allergens WHERE allergen_code = 'rls-allergen-a-extra';
 
     -- The immutable-tenant trigger must reject changing ownership in-place.
-    DECLARE
-        tenant_change_rejected boolean := false;
+    tenant_change_rejected := false;
     BEGIN
-        BEGIN
-            UPDATE catalog.tags
-               SET tenant_id = '00000000-0000-7000-8000-000000000002'
-             WHERE id = '00000000-0000-7000-8000-000000000211';
-        EXCEPTION WHEN raise_exception THEN
-            tenant_change_rejected := true;
-        END;
-
-        IF NOT tenant_change_rejected THEN
-            RAISE EXCEPTION 'Catalog allowed changing a row tenant_id';
-        END IF;
+        UPDATE catalog.tags
+           SET tenant_id = '00000000-0000-7000-8000-000000000002'
+         WHERE id = '00000000-0000-7000-8000-000000000211';
+    EXCEPTION WHEN raise_exception THEN
+        tenant_change_rejected := true;
     END;
+
+    IF NOT tenant_change_rejected THEN
+        RAISE EXCEPTION 'Catalog allowed changing a row tenant_id';
+    END IF;
 END;
 $$;
 COMMIT;
