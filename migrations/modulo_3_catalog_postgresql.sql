@@ -876,7 +876,7 @@ DO $$
 DECLARE
     tbl text;
     tenant_tables text[] := ARRAY[
-        'units_of_measure', 'unit_conversions', 'brands', 'categories', 'tags',
+        'units_of_measure', 'unit_conversions', 'categories', 'tags',
         'tax_categories', 'allergens', 'products', 'product_categories',
         'product_tags', 'product_variants', 'variant_barcodes', 'product_media',
         'product_allergens', 'variant_nutrition', 'price_lists', 'price_list_items',
