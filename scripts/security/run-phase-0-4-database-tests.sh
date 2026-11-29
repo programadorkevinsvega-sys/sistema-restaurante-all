@@ -30,6 +30,9 @@ psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-rls-neg
 printf '\n==> Running ORGANIZATION RLS CRUD and negative tests\n'
 psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-organization-rls-tests.sql
 
+printf '\n==> Running CATALOG RLS CRUD and negative tests\n'
+psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-catalog-rls-tests.sql
+
 printf '\n==> Verifying tenant context helpers across business modules\n'
 psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-tenant-context-tests.sql
 
