@@ -242,13 +242,20 @@ BEGIN
     DELETE FROM catalog.allergens WHERE allergen_code = 'rls-allergen-a-extra';
 
     -- The immutable-tenant trigger must reject changing ownership in-place.
+    DECLARE
+        tenant_change_rejected boolean := false;
     BEGIN
-        UPDATE catalog.tags
-           SET tenant_id = '00000000-0000-7000-8000-000000000002'
-         WHERE id = '00000000-0000-7000-8000-000000000211';
-        RAISE EXCEPTION 'Catalog allowed changing a row tenant_id';
-    EXCEPTION WHEN raise_exception THEN
-        NULL;
+        BEGIN
+            UPDATE catalog.tags
+               SET tenant_id = '00000000-0000-7000-8000-000000000002'
+             WHERE id = '00000000-0000-7000-8000-000000000211';
+        EXCEPTION WHEN raise_exception THEN
+            tenant_change_rejected := true;
+        END;
+
+        IF NOT tenant_change_rejected THEN
+            RAISE EXCEPTION 'Catalog allowed changing a row tenant_id';
+        END IF;
     END;
 END;
 $$;
