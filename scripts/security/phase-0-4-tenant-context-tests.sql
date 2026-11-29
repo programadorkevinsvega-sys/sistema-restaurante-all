@@ -11,7 +11,7 @@ GRANT USAGE ON SCHEMA
     integrations, analytics, audit, reporting
 TO identity_runtime_test;
 
-DO $
+DO $$
 DECLARE
     schema_name text;
     schemas constant text[] := ARRAY[
@@ -27,9 +27,9 @@ BEGIN
         );
     END LOOP;
 END;
-$;
+$$;
 
-DO $
+DO $$
 DECLARE
     runtime_role record;
 BEGIN
