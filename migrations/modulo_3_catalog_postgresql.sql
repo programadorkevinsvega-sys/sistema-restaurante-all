@@ -834,7 +834,7 @@ DO $$
 DECLARE
     tbl text;
     updated_tables text[] := ARRAY[
-        'units_of_measure', 'unit_conversions', 'brands', 'categories',
+        'units_of_measure', 'unit_conversions', 'categories',
         'tax_categories', 'products', 'product_variants', 'variant_nutrition',
         'price_lists', 'price_list_items', 'menus', 'menu_sections',
         'menu_items', 'menu_branch_assignments', 'modifier_groups',
@@ -842,7 +842,7 @@ DECLARE
         'branch_product_assortments'
     ];
     tenant_tables text[] := ARRAY[
-        'units_of_measure', 'unit_conversions', 'brands', 'categories', 'tags',
+        'units_of_measure', 'unit_conversions', 'categories', 'tags',
         'tax_categories', 'allergens', 'products', 'product_categories',
         'product_tags', 'product_variants', 'variant_barcodes', 'product_media',
         'product_allergens', 'variant_nutrition', 'price_lists', 'price_list_items',
