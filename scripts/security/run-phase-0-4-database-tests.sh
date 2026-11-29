@@ -24,8 +24,11 @@ done
 printf '\n==> Checking tenant-scoped table RLS coverage\n'
 psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-rls-catalog-check.sql
 
-printf '\n==> Running cross-tenant RLS negative tests\n'
+printf '\n==> Running cross-tenant IDENTITY RLS negative tests\n'
 psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-rls-negative-tests.sql
+
+printf '\n==> Running ORGANIZATION RLS CRUD and negative tests\n'
+psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-organization-rls-tests.sql
 
 printf '\n==> Verifying tenant context helpers across business modules\n'
 psql --no-psqlrc --set ON_ERROR_STOP=1 --file scripts/security/phase-0-4-tenant-context-tests.sql
