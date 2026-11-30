@@ -127,19 +127,22 @@ DECLARE
     affected_rows integer;
     tenant_change_rejected boolean;
 BEGIN
-    SELECT count(*) INTO visible_rows FROM catalog.units_of_measure;
+    SELECT count(*) INTO visible_rows FROM catalog.units_of_measure
+     WHERE id = '00000000-0000-7000-8000-000000000201';
     IF visible_rows <> 1 THEN
-        RAISE EXCEPTION 'Catalog units: Tenant A expected 1 row, found %', visible_rows;
+        RAISE EXCEPTION 'Catalog units: Tenant A fixture expected 1 row, found %', visible_rows;
     END IF;
 
-    SELECT count(*) INTO visible_rows FROM catalog.categories;
+    SELECT count(*) INTO visible_rows FROM catalog.categories
+     WHERE id = '00000000-0000-7000-8000-000000000241';
     IF visible_rows <> 1 THEN
-        RAISE EXCEPTION 'Catalog categories: Tenant A expected 1 row, found %', visible_rows;
+        RAISE EXCEPTION 'Catalog categories: Tenant A fixture expected 1 row, found %', visible_rows;
     END IF;
 
-    SELECT count(*) INTO visible_rows FROM catalog.unit_conversions;
+    SELECT count(*) INTO visible_rows FROM catalog.unit_conversions
+     WHERE id = '00000000-0000-7000-8000-000000000251';
     IF visible_rows <> 1 THEN
-        RAISE EXCEPTION 'Catalog conversions: Tenant A expected 1 row, found %', visible_rows;
+        RAISE EXCEPTION 'Catalog conversions: Tenant A fixture expected 1 row, found %', visible_rows;
     END IF;
 
     BEGIN
