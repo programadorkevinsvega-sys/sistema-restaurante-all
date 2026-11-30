@@ -155,8 +155,8 @@ BEGIN
             tenant_id, from_unit_id, to_unit_id, conversion_factor
         ) VALUES (
             '00000000-0000-7000-8000-000000000002',
-            '00000000-0000-7000-8000-000000000201',
-            '00000000-0000-7000-8000-000000000203', 3
+            '00000000-0000-7000-8000-000000000202',
+            '00000000-0000-7000-8000-000000000204', 3
         );
         RAISE EXCEPTION 'RLS allowed cross-tenant conversion INSERT';
     EXCEPTION WHEN insufficient_privilege THEN NULL;
@@ -378,6 +378,16 @@ BEGIN
     SELECT count(*) INTO visible_rows FROM catalog.units_of_measure;
     IF visible_rows <> 0 THEN
         RAISE EXCEPTION 'Catalog units exposed rows without tenant context';
+    END IF;
+
+    SELECT count(*) INTO visible_rows FROM catalog.categories;
+    IF visible_rows <> 0 THEN
+        RAISE EXCEPTION 'Catalog categories exposed rows without tenant context';
+    END IF;
+
+    SELECT count(*) INTO visible_rows FROM catalog.unit_conversions;
+    IF visible_rows <> 0 THEN
+        RAISE EXCEPTION 'Catalog conversions exposed rows without tenant context';
     END IF;
 
     SELECT count(*) INTO visible_rows FROM catalog.tags;
