@@ -4,7 +4,7 @@ Plataforma SaaS para la gestión y operación integral de restaurantes, con sopo
 
 ## Estado del proyecto
 
-El repositorio se encuentra en la etapa de definición y consolidación de arquitectura, requisitos y documentación. Las decisiones arquitectónicas aceptadas no implican que los binarios, módulos, infraestructura o integraciones estén implementados o desplegados.
+El repositorio cuenta con un scaffold inicial de Cargo workspace y cuatro binarios independientes. La implementación de dominios, middleware, contratos de transporte, infraestructura e integraciones sigue pendiente; las decisiones arquitectónicas aceptadas no implican que esos componentes estén implementados o desplegados.
 
 ## Arquitectura de aplicación
 
