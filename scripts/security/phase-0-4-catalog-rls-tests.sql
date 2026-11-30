@@ -11,6 +11,8 @@ CREATE ROLE catalog_runtime_test
 GRANT USAGE ON SCHEMA catalog TO catalog_runtime_test;
 GRANT SELECT, INSERT, UPDATE, DELETE ON
     catalog.units_of_measure,
+    catalog.unit_conversions,
+    catalog.categories,
     catalog.tags,
     catalog.tax_categories,
     catalog.allergens
@@ -26,6 +28,36 @@ INSERT INTO catalog.units_of_measure (
     ('00000000-0000-7000-8000-000000000202',
      '00000000-0000-7000-8000-000000000002',
      'rls-unit-b', 'RLS Unit B', 'ub', 'count');
+
+INSERT INTO catalog.units_of_measure (
+    id, tenant_id, unit_code, name, symbol, dimension_code
+) VALUES
+    ('00000000-0000-7000-8000-000000000203',
+     '00000000-0000-7000-8000-000000000001',
+     'rls-unit-a2', 'RLS Unit A2', 'ua2', 'count'),
+    ('00000000-0000-7000-8000-000000000204',
+     '00000000-0000-7000-8000-000000000002',
+     'rls-unit-b2', 'RLS Unit B2', 'ub2', 'count');
+
+INSERT INTO catalog.unit_conversions (
+    id, tenant_id, from_unit_id, to_unit_id, conversion_factor
+) VALUES
+    ('00000000-0000-7000-8000-000000000251',
+     '00000000-0000-7000-8000-000000000001',
+     '00000000-0000-7000-8000-000000000201',
+     '00000000-0000-7000-8000-000000000203', 2),
+    ('00000000-0000-7000-8000-000000000252',
+     '00000000-0000-7000-8000-000000000002',
+     '00000000-0000-7000-8000-000000000202',
+     '00000000-0000-7000-8000-000000000204', 2);
+
+INSERT INTO catalog.categories (id, tenant_id, category_code, name) VALUES
+    ('00000000-0000-7000-8000-000000000241',
+     '00000000-0000-7000-8000-000000000001',
+     'rls-category-a', 'RLS Category A'),
+    ('00000000-0000-7000-8000-000000000242',
+     '00000000-0000-7000-8000-000000000002',
+     'rls-category-b', 'RLS Category B');
 
 INSERT INTO catalog.tags (id, tenant_id, tag_code, name) VALUES
     ('00000000-0000-7000-8000-000000000211',
@@ -99,6 +131,81 @@ BEGIN
     IF visible_rows <> 1 THEN
         RAISE EXCEPTION 'Catalog units: Tenant A expected 1 row, found %', visible_rows;
     END IF;
+
+    SELECT count(*) INTO visible_rows FROM catalog.categories;
+    IF visible_rows <> 1 THEN
+        RAISE EXCEPTION 'Catalog categories: Tenant A expected 1 row, found %', visible_rows;
+    END IF;
+
+    SELECT count(*) INTO visible_rows FROM catalog.unit_conversions;
+    IF visible_rows <> 1 THEN
+        RAISE EXCEPTION 'Catalog conversions: Tenant A expected 1 row, found %', visible_rows;
+    END IF;
+
+    BEGIN
+        INSERT INTO catalog.categories (tenant_id, category_code, name)
+        VALUES ('00000000-0000-7000-8000-000000000002',
+                'rls-category-cross', 'Forbidden Category');
+        RAISE EXCEPTION 'RLS allowed cross-tenant category INSERT';
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+
+    BEGIN
+        INSERT INTO catalog.unit_conversions (
+            tenant_id, from_unit_id, to_unit_id, conversion_factor
+        ) VALUES (
+            '00000000-0000-7000-8000-000000000002',
+            '00000000-0000-7000-8000-000000000201',
+            '00000000-0000-7000-8000-000000000203', 3
+        );
+        RAISE EXCEPTION 'RLS allowed cross-tenant conversion INSERT';
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+
+    UPDATE catalog.categories SET name = 'Compromised'
+     WHERE id = '00000000-0000-7000-8000-000000000242';
+    GET DIAGNOSTICS affected_rows = ROW_COUNT;
+    IF affected_rows <> 0 THEN
+        RAISE EXCEPTION 'Tenant A updated Tenant B category';
+    END IF;
+
+    DELETE FROM catalog.unit_conversions
+     WHERE id = '00000000-0000-7000-8000-000000000252';
+    GET DIAGNOSTICS affected_rows = ROW_COUNT;
+    IF affected_rows <> 0 THEN
+        RAISE EXCEPTION 'Tenant A deleted Tenant B conversion';
+    END IF;
+
+    UPDATE catalog.categories SET name = 'RLS Category A Updated'
+     WHERE id = '00000000-0000-7000-8000-000000000241';
+    GET DIAGNOSTICS affected_rows = ROW_COUNT;
+    IF affected_rows <> 1 THEN
+        RAISE EXCEPTION 'Tenant A could not update its category';
+    END IF;
+
+    UPDATE catalog.unit_conversions SET conversion_factor = 4
+     WHERE id = '00000000-0000-7000-8000-000000000251';
+    GET DIAGNOSTICS affected_rows = ROW_COUNT;
+    IF affected_rows <> 1 THEN
+        RAISE EXCEPTION 'Tenant A could not update its conversion';
+    END IF;
+
+    INSERT INTO catalog.categories (tenant_id, category_code, name)
+    VALUES ('00000000-0000-7000-8000-000000000001',
+            'rls-category-extra', 'RLS Category Extra');
+    DELETE FROM catalog.categories WHERE category_code = 'rls-category-extra';
+
+    INSERT INTO catalog.unit_conversions (
+        tenant_id, from_unit_id, to_unit_id, conversion_factor
+    ) VALUES (
+        '00000000-0000-7000-8000-000000000001',
+        '00000000-0000-7000-8000-000000000201',
+        '00000000-0000-7000-8000-000000000203', 5
+    );
+    DELETE FROM catalog.unit_conversions
+     WHERE tenant_id = '00000000-0000-7000-8000-000000000001'
+       AND from_unit_id = '00000000-0000-7000-8000-000000000201'
+       AND to_unit_id = '00000000-0000-7000-8000-000000000203';
 
     SELECT count(*) INTO visible_rows FROM catalog.tags;
     IF visible_rows <> 1 THEN
