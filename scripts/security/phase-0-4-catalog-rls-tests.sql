@@ -39,6 +39,13 @@ INSERT INTO catalog.units_of_measure (
      '00000000-0000-7000-8000-000000000002',
      'rls-unit-b2', 'RLS Unit B2', 'ub2', 'count');
 
+INSERT INTO catalog.units_of_measure (
+    id, tenant_id, unit_code, name, symbol, dimension_code
+) VALUES
+    ('00000000-0000-7000-8000-000000000205',
+     '00000000-0000-7000-8000-000000000001',
+     'rls-unit-a3', 'RLS Unit A3', 'ua3', 'count');
+
 INSERT INTO catalog.unit_conversions (
     id, tenant_id, from_unit_id, to_unit_id, conversion_factor
 ) VALUES
@@ -203,12 +210,12 @@ BEGIN
     ) VALUES (
         '00000000-0000-7000-8000-000000000001',
         '00000000-0000-7000-8000-000000000201',
-        '00000000-0000-7000-8000-000000000203', 5
+        '00000000-0000-7000-8000-000000000205', 5
     );
     DELETE FROM catalog.unit_conversions
      WHERE tenant_id = '00000000-0000-7000-8000-000000000001'
        AND from_unit_id = '00000000-0000-7000-8000-000000000201'
-       AND to_unit_id = '00000000-0000-7000-8000-000000000203';
+       AND to_unit_id = '00000000-0000-7000-8000-000000000205';
 
     SELECT count(*) INTO visible_rows FROM catalog.tags;
     IF visible_rows <> 1 THEN
