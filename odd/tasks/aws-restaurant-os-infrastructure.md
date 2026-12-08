@@ -1,27 +1,45 @@
 # AWS Restaurant OS Infrastructure
+
 Objective: create and verify the shared AWS staging infrastructure for Restaurant OS while preserving ENSAMBRIA isolation.
+
 Branch: feat/aws-restaurant-os-infra
+
 Delivery: feature branch, work-unit commits, pull request; merge not authorized
+
 Test runner: repository scripts plus shell and SQL readback checks
 
 ## Specs
+
 S1: ENSAMBRIA and Restaurant OS keep separate PostgreSQL databases.
+
 S2: Restaurant OS uses only its own modules, roles, tables and variables.
+
 S3: ENSAMBRIA credentials and runtime secrets are not reused by Restaurant OS.
+
 S4: Redis isolation uses the `restaurant-os:*` prefix and a dedicated ACL identity.
+
 S5: NATS isolation uses `restaurant.os.>` subjects and a dedicated account/user identity.
+
 S6: AWS configuration uses SSM Parameter Store and Secrets Manager, with least-privilege IAM.
+
 S7: Do not claim application deployment until Dockerfiles, runtime binaries and health checks exist.
+
 S8: Preserve existing ENSAMBRIA configuration and data.
 
 ## Tasks
+
 T1 — S1,S2,S3,S8: define and verify PostgreSQL database, schemas, migration identity and runtime roles; route inline; status: complete; commit: b8d07eb.
+
 T2 — S3,S4,S8: define and verify Restaurant OS Redis ACL and AWS secret reference; route inline; status: complete; commit: 139ed2d.
+
 T3 — S3,S5,S8: define and verify Restaurant OS NATS account/user and AWS secret reference; route inline; status: complete; commit: 139ed2d.
+
 T4 — S6,S8: create staging Parameter Store and Secrets Manager resources with least-privilege IAM; route inline; status: complete; commit: 139ed2d.
+
 T5 — S7: add focused validation scripts and verify no secret material enters the repository; route inline; status: complete; commit: 139ed2d.
 
 ## Log
+
 L1: The owner requested verbatim: "vamos a reutilizar lo de ensambria en aws" and "si vamos con eso crera todo lo de este sistema en aws".
 L2: Shared infrastructure is authorized on existing EC2 VMs: `ssh ubuntu@redis` for Redis/NATS and `ssh ubuntu@postgres` for PostgreSQL.
 L3: A `restaurant_os` PostgreSQL database and `restaurant_*` role names already exist, but the database currently has only the public schema and no application tables.
