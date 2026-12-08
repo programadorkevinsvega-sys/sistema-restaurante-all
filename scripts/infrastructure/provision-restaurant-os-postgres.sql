@@ -15,6 +15,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = role_name) THEN
       EXECUTE format('CREATE ROLE %I NOLOGIN', role_name);
     END IF;
+    EXECUTE format('ALTER ROLE %I LOGIN', role_name);
   END LOOP;
 END;
 $$;

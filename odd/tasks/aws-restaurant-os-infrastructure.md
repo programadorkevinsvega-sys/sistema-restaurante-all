@@ -15,11 +15,11 @@ S7: Do not claim application deployment until Dockerfiles, runtime binaries and 
 S8: Preserve existing ENSAMBRIA configuration and data.
 
 ## Tasks
-T1 — S1,S2,S3,S8: define and verify PostgreSQL database, schemas, migration identity and runtime roles; route inline; status: complete; commit: pending.
-T2 — S3,S4,S8: define and verify Restaurant OS Redis ACL and AWS secret reference; route inline; status: in_progress; commit: pending.
-T3 — S3,S5,S8: define and verify Restaurant OS NATS account/user and AWS secret reference; route inline; status: pending; commit: pending.
-T4 — S6,S8: create staging Parameter Store and Secrets Manager resources with least-privilege IAM; route inline; status: pending; commit: pending.
-T5 — S7: add focused validation scripts and verify no secret material enters the repository; route inline; status: pending; commit: pending.
+T1 — S1,S2,S3,S8: define and verify PostgreSQL database, schemas, migration identity and runtime roles; route inline; status: complete; commit: b8d07eb.
+T2 — S3,S4,S8: define and verify Restaurant OS Redis ACL and AWS secret reference; route inline; status: complete; commit: pending.
+T3 — S3,S5,S8: define and verify Restaurant OS NATS account/user and AWS secret reference; route inline; status: complete; commit: pending.
+T4 — S6,S8: create staging Parameter Store and Secrets Manager resources with least-privilege IAM; route inline; status: complete; commit: pending.
+T5 — S7: add focused validation scripts and verify no secret material enters the repository; route inline; status: complete; commit: pending.
 
 ## Log
 L1: The owner requested verbatim: "vamos a reutilizar lo de ensambria en aws" and "si vamos con eso crera todo lo de este sistema en aws".
@@ -30,3 +30,7 @@ L5: The Redis VM is Ubuntu 24.04 and has Redis listening on loopback and NATS li
 L6: Existing ENSAMBRIA NATS authorization allows only an mTLS identity for `CN=ensambria-core` and subjects under `ensambria.>`.
 L7: Provisioned `restaurant_os` database ownership and least-privilege role foundation for migration and the four application processes. RED: `verify-restaurant-os-postgres.sh` failed before provisioning. GREEN: the same script passed after applying `provision-restaurant-os-postgres.sql`.
 L8: Independent verification passed the role/database SQL and `verify-restaurant-os-postgres.sh`; it identified the remaining need to verify module ownership, credentials and persisted-state baselines separately.
+L9: Provisions separate PostgreSQL login passwords, Redis ACL identity and NATS mTLS identity. Redis authentication was observed with `AUTH restaurant-os-cache` over TLS and returned `PONG`.
+L10: PostgreSQL `restaurant_public_backend` login was observed in `restaurant_os` using SCRAM plus a separate mTLS certificate and CA verification.
+L11: NATS authorization contains separate `CN=restaurant-os-nats` permissions for `restaurant.os.>` and `_INBOX.>`; the NATS configuration validates and `nats-native` is active.
+L12: AWS Secrets Manager, SSM Parameter Store and the `instanceRole` inline policy `RestaurantOSRuntimeReadOnly` are scoped to `restaurant-os/staging/*` resources for the runtime integration.
