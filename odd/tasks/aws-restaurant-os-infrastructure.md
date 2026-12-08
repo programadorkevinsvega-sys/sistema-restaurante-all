@@ -16,10 +16,10 @@ S8: Preserve existing ENSAMBRIA configuration and data.
 
 ## Tasks
 T1 — S1,S2,S3,S8: define and verify PostgreSQL database, schemas, migration identity and runtime roles; route inline; status: complete; commit: b8d07eb.
-T2 — S3,S4,S8: define and verify Restaurant OS Redis ACL and AWS secret reference; route inline; status: complete; commit: pending.
-T3 — S3,S5,S8: define and verify Restaurant OS NATS account/user and AWS secret reference; route inline; status: complete; commit: pending.
-T4 — S6,S8: create staging Parameter Store and Secrets Manager resources with least-privilege IAM; route inline; status: complete; commit: pending.
-T5 — S7: add focused validation scripts and verify no secret material enters the repository; route inline; status: complete; commit: pending.
+T2 — S3,S4,S8: define and verify Restaurant OS Redis ACL and AWS secret reference; route inline; status: complete; commit: 139ed2d.
+T3 — S3,S5,S8: define and verify Restaurant OS NATS account/user and AWS secret reference; route inline; status: complete; commit: 139ed2d.
+T4 — S6,S8: create staging Parameter Store and Secrets Manager resources with least-privilege IAM; route inline; status: complete; commit: 139ed2d.
+T5 — S7: add focused validation scripts and verify no secret material enters the repository; route inline; status: complete; commit: 139ed2d.
 
 ## Log
 L1: The owner requested verbatim: "vamos a reutilizar lo de ensambria en aws" and "si vamos con eso crera todo lo de este sistema en aws".
@@ -34,3 +34,4 @@ L9: Provisions separate PostgreSQL login passwords, Redis ACL identity and NATS 
 L10: PostgreSQL `restaurant_public_backend` login was observed in `restaurant_os` using SCRAM plus a separate mTLS certificate and CA verification.
 L11: NATS authorization contains separate `CN=restaurant-os-nats` permissions for `restaurant.os.>` and `_INBOX.>`; the NATS configuration validates and `nats-native` is active.
 L12: AWS Secrets Manager, SSM Parameter Store and the `instanceRole` inline policy `RestaurantOSRuntimeReadOnly` are scoped to `restaurant-os/staging/*` resources for the runtime integration.
+L13: Independent recheck resolved the three blockers: staging-only IAM scope, NATS subscription to `restaurant.os.>` and safe PostgreSQL password literal escaping.
