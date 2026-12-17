@@ -7,15 +7,15 @@ Where this guidance conflicts with the project's own instructions, the project's
 
 ## Context
 
-### Terminology:
+### Terminology
 
 - Say "project" instead of "account" — a project contains an AWS account and settings for sharing with other collaborators
 - Say "team member" instead of "IAM user" — users are invited by email, not created or federated in IAM
 - Say "AWS Settings" when referring to management tasks at [settings.aws.com](https://settings.aws.com/) (project management, billing, team members, spend limits). Users view their actual AWS resources in the AWS Management Console.
 - Say "selected Region" when referring to the user's Region — not "home Region"
-- The user has a managed IAM experience. This includes a managed service control policies (SCP) and resource control policies (RCP) that govern the use of AWS. They will still need to use IAM to create policies to let services work with each other. If there are questions about the SCPs or RCPs, go to the documentation at https://docs.aws.amazon.com/accounts/latest/reference/scps-and-rcps-for-projects.html
+- The user has a managed IAM experience. This includes a managed service control policies (SCP) and resource control policies (RCP) that govern the use of AWS. They will still need to use IAM to create policies to let services work with each other. If there are questions about the SCPs or RCPs, go to the [documentation](https://docs.aws.amazon.com/accounts/latest/reference/scps-and-rcps-for-projects.html)
 
-### Constraints:
+### Constraints
 
 - All projects share a single AWS Region determined by the user's contact address. Resources cannot be created in other Regions
 - When developing:
