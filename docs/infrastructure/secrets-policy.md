@@ -132,6 +132,19 @@ la rotación es siempre obligatoria.
 
 ## 10. Estado de implementación
 
-Política aprobada. No existe gestor de secretos configurado, credenciales emitidas
-ni ciclos de rotación activos. La implementación comienza con el aprovisionamiento
-de infraestructura en cada entorno.
+Política aprobada. En staging (`restaurant-os/staging/*`, cuenta AWS `939529920494`,
+región `us-east-1`) está implementado:
+
+- Secretos en AWS Secrets Manager y parámetros SSM SecureString por proceso; el host
+  PostgreSQL se publica por Tailscale (`100.124.217.53`) porque la red privada entre
+  VMs está bloqueada por firewall.
+- Rotación automática trimestral de los 5 roles PostgreSQL y de la ACL de Redis,
+  ejecutada desde `servidor-dev` con el usuario IAM de mínimo privilegio
+  `restaurant-os-secret-rotator`.
+- Renovación automática diaria de certificados mTLS de Redis, NATS y PostgreSQL en la
+  VM `redis`, con umbral de 15 días.
+- Claves privadas de certificados en `0640 root:restaurant-os`; los procesos de la app
+  deben ejecutarse con el grupo `restaurant-os`.
+
+Producción no tiene gestor de secretos, credenciales emitidas ni ciclos de rotación
+activos todavía.
