@@ -55,4 +55,19 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 "$REDIS_SSH" \
    sudo -A test -s /etc/ensambria/credentials/restaurant-os/nats/client.key &&
    sudo -A test -s /etc/ensambria/credentials/restaurant-os/root.crt'
 
+for role in \
+  restaurant_migrator \
+  restaurant_admin_platform \
+  restaurant_admin_bff \
+  restaurant_public_backend \
+  restaurant_public_bff
+do
+  ssh -o BatchMode=yes -o ConnectTimeout=10 "$REDIS_SSH" \
+    "sudo -A test -s /etc/ensambria/credentials/restaurant-os/postgresql/$role/client.crt &&
+     sudo -A test -s /etc/ensambria/credentials/restaurant-os/postgresql/$role/client.key"
+done
+
+ssh -o BatchMode=yes -o ConnectTimeout=10 "$REDIS_SSH" \
+  'systemctl is-active --quiet restaurant-os-cert-renew.timer'
+
 printf 'Restaurant OS AWS, Redis, NATS and certificates: OK\n'

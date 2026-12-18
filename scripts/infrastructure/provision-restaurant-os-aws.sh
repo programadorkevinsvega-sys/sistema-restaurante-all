@@ -53,7 +53,7 @@ put_secure_parameter() {
 }
 
 put_string_parameter /restaurant-os/staging/postgres/database restaurant_os
-put_string_parameter /restaurant-os/staging/postgres/host 10.0.6.36
+put_string_parameter /restaurant-os/staging/postgres/host 100.124.217.53
 put_string_parameter /restaurant-os/staging/postgres/port 5432
 put_string_parameter /restaurant-os/staging/redis/host 10.0.12.19
 put_string_parameter /restaurant-os/staging/redis/port 6379
@@ -92,7 +92,7 @@ for secret_key in "${!pg_roles[@]}"; do
   fi
 
   secret_json="$(
-    python3 -c 'import json,sys; print(json.dumps({"username":sys.argv[1],"password":sys.argv[2],"host":"10.0.6.36","port":5432,"database":"restaurant_os"}))' \
+    python3 -c 'import json,sys; print(json.dumps({"username":sys.argv[1],"password":sys.argv[2],"host":"100.124.217.53","port":5432,"database":"restaurant_os"}))' \
       "$role" "$password"
   )"
   create_or_update_secret "$secret_id" "$secret_json"

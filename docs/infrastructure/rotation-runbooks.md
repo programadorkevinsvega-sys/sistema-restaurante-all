@@ -158,6 +158,57 @@ Cada rotación se registra con:
 | Tipo de rotación | Programada, incidente, offboarding, política |
 | Resultado | Exitosa / fallida |
 | Verificaciones | Lista de checks completados |
+
+---
+
+## 9. Automatización implementada en staging
+
+**Fecha:** 2026-12-17
+**Alcance:** únicamente staging (`restaurant-os/staging/*`, VM `redis`, cuenta AWS `939529920494`, región `us-east-1`).
+
+### 9.1 Renovación automática de certificados mTLS
+
+- **Script:** `/usr/local/sbin/restaurant-os-renew-certificates` (fuente en
+  `scripts/infrastructure/restaurant-os-renew-certificates.sh`).
+- **Unidades:** `restaurant-os-cert-renew.service` y `restaurant-os-cert-renew.timer`
+  (fuente en `scripts/infrastructure/systemd/`) en la VM `redis`.
+- **Calendario:** diario a las 03:30 UTC con retardo aleatorio de hasta 30 minutos.
+- **Umbral:** renueva cuando quedan menos de 15 días (`RENEW_BEFORE_SECONDS=1296000`).
+- **Cobertura:** certificados cliente de Redis, NATS y los 5 roles PostgreSQL de
+  Restaurant OS. Emite mediante `step ca renew` contra
+  `https://secretos.tail4eafc5.ts.net:9000`.
+- **Validaciones:** verifica la cadena contra `root.crt`, comprueba el nuevo vencimiento,
+  instala de forma atómica y aplica rollback de todos los certificados si algo falla.
+- **Propiedad:** certificados `0644`, claves `0640`, directorios `0750`, grupo
+  `restaurant-os`. Los procesos de la app deben ejecutarse con ese grupo.
+- **Dependencia:** `ensambria-step-ca.service` en `secretos` debe estar activo. El
+  certificado de esa VM se renueva con `ensambria-renew-vm-cert.timer`.
+
+### 9.2 Rotación automática de secretos PostgreSQL y Redis
+
+- **Calendario:** trimestral (1 de enero, abril, julio y octubre a las 03:00 hora local)
+  mediante crontab del usuario `servidor-dev` (fuente en
+  `scripts/infrastructure/cron/restaurant-os-secrets-rotation.cron`).
+- **Script:** `scripts/infrastructure/rotate-restaurant-os-secrets.sh`.
+- **Identidad IAM:** usuario `restaurant-os-secret-rotator` con política inline
+  `RestaurantOSSecretRotation`. Solo permite Secrets Manager y SSM bajo
+  `restaurant-os/staging/*`, la clave KMS administrada de SSM (`alias/aws/ssm`) y
+  `sts:GetCallerIdentity`; no puede leer secretos de otros proyectos.
+- **Credenciales:** perfil `restaurant-os-rotator` en `~/.aws/credentials` de
+  `servidor-dev` con permisos `0600`; el host no tiene permisos de sudo.
+- **Log:** `~/.local/state/restaurant-os-secrets-rotation.log`.
+- **Comportamiento:** rota los 5 roles PostgreSQL y la ACL de Redis. Actualiza
+  Secrets Manager, parámetros SSM SecureString y el sistema destino; si falla una
+  escritura revierte el rol y el secreto. El host PostgreSQL publicado en los secretos
+  es `postgres` por Tailscale (`100.124.217.53`), no la IP privada.
+- **ACL de Redis:** el usuario `restaurant-os-cache` se conserva en el fragmento
+  `/etc/redis/restaurant-os.acl`. El refresco de ENSAMBRIA
+  (`ensambria-redis-acl-refresh`) fue ajustado para reinyectarlo en
+  `/etc/redis/users.acl` en cada regeneración.
+- **Verificación:** `--dry-run` valida credenciales AWS, acceso a PostgreSQL/Redis y
+  lista las rotaciones sin cambiar valores.
+- **Pendiente operativo:** rotar la access key del usuario IAM fuera de banda y definir
+  alertas ante fallo del cron o del timer de certificados.
 | Notas | Incidencias o desviaciones del procedimiento |
 
 El registro se almacena en un lugar protegido (no el mismo sistema cuyo secreto se rotó).

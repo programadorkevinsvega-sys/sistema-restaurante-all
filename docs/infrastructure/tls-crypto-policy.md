@@ -118,6 +118,11 @@ diseño de despliegue de cada componente, usando bibliotecas mantenidas y audita
 
 ## 7. Estado de implementación
 
-Política aprobada. No existen CAs configuradas, certificados emitidos, claves generadas
-ni cifrado en reposo activado. La implementación comienza con el aprovisionamiento
-de infraestructura en cada entorno.
+Política aprobada. En staging existe una PKI interna con `step-ca` en la VM `secretos`
+y certificados mTLS para PostgreSQL, Redis y NATS de Restaurant OS. Los certificados
+de la app se renuevan diariamente en la VM `redis` con `step ca renew` cuando quedan
+menos de 15 días, validando la cadena contra la CA raíz y con rollback ante fallo.
+El certificado de la VM de CA se renueva con `ensambria-renew-vm-cert.timer`.
+
+Producción no tiene CAs configuradas, certificados emitidos, claves generadas ni
+cifrado en reposo activado todavía.

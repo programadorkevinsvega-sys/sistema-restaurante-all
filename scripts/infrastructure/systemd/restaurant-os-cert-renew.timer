@@ -1,0 +1,11 @@
+[Unit]
+Description=Renovación diaria de certificados mTLS de Restaurant OS
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+RandomizedDelaySec=30m
+Persistent=true
+Unit=restaurant-os-cert-renew.service
+
+[Install]
+WantedBy=timers.target
