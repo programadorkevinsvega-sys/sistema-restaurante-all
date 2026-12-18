@@ -1,10 +1,10 @@
 # Baseline de seguridad por proceso
 
 **Estado:** vigente
-**Versión:** 1.2
-**Fecha:** 2026-12-17
+**Versión:** 1.3
+**Fecha:** 2026-12-18
 **Fase:** 0.3
-**Fuente:** [Modelo de amenazas](./threat-model.md); ADR-0020 a ADR-0027.
+**Fuente:** [Modelo de amenazas](./threat-model.md); [Matriz amenaza/control](./threat-control-matrix.md); [Riesgos residuales](./residual-risk-register.md); [Tabletop](./threat-tabletop-exercise.md); ADR-0020 a ADR-0027.
 
 ---
 
@@ -13,8 +13,10 @@
 Este documento define los controles mínimos que cada proceso debe satisfacer antes de exponer
 cualquier superficie productiva. Un proceso no pasa a producción sin haber satisfecho su baseline.
 
-El estado de cada control es **Diseñado** hasta que exista código, configuración y prueba verificada.
-No se declara un control activo por el hecho de que exista un ADR o una especificación.
+El estado de cada control es **Diseñado** hasta que exista código, configuración y prueba
+verificada; **En implementación** indica que existe configuración parcial verificable, pero no
+cobertura completa. No se declara un control activo por el hecho de que exista un ADR o una
+especificación.
 
 ---
 
@@ -137,14 +139,14 @@ El cliente POS y el dispositivo son una superficie distinta de los cuatro proces
 
 ## Datos, caché, backups, objetos e IA
 
-| Superficie | Control mínimo | ADR | Estado |
-|---|---|---|---|
-| Redis | Claves con tenant/alcance/versiones; ACL/TLS; no es autoridad de autorización ni fuente de verdad | ADR-0016, ADR-0021, ADR-0023 | Diseñado |
-| NATS | Identidades por proceso, ACL por cuenta/subject, TLS, límites, ACK, retención y recuperación | ADR-0017, ADR-0023 | Diseñado |
-| Backups/WAL/PITR | Cifrado, acceso separado, aislamiento/inmutabilidad cuando aplique, integridad y restauración probada | ADR-0010, ADR-0023, ADR-0026 | Diseñado |
-| Object storage | Privado por defecto, autorización en descarga, URLs firmadas acotadas, cuarentena/validación y retención | ADR-0027 | Diseñado |
-| IA/proveedores | Minimización, clasificación, contrato/retención revisados, aislamiento de contexto y herramientas de mínimo privilegio | ADR-0018, ADR-0020, ADR-0023, ADR-0026 | Diseñado |
-| CI/CD | Permisos mínimos por job, acciones verificadas, separación PR/build/deploy, artefactos trazables | ADR-0024 | Parcial: Ruleset `protect-main` con PR y dos checks obligatorios; Actions GitHub-owned con pinning SHA y token `read`; workflows sin secretos; sin pipeline de build/deploy ni SCA/SBOM/firma |
+| Superficie | Control mínimo | ADR | Estado | Notas |
+|---|---|---|---|---|
+| Redis | Claves con tenant/alcance/versiones; ACL/TLS; no es autoridad de autorización ni fuente de verdad | ADR-0016, ADR-0021, ADR-0023 | Diseñado | |
+| NATS | Identidades por proceso, ACL por cuenta/subject, TLS, límites, ACK, retención y recuperación | ADR-0017, ADR-0023 | Diseñado | |
+| Backups/WAL/PITR | Cifrado, acceso separado, aislamiento/inmutabilidad cuando aplique, integridad y restauración probada | ADR-0010, ADR-0023, ADR-0026 | Diseñado | |
+| Object storage | Privado por defecto, autorización en descarga, URLs firmadas acotadas, cuarentena/validación y retención | ADR-0027 | Diseñado | |
+| IA/proveedores | Minimización, clasificación, contrato/retención revisados, aislamiento de contexto y herramientas de mínimo privilegio | ADR-0018, ADR-0020, ADR-0023, ADR-0026 | Diseñado | |
+| CI/CD | Permisos mínimos por job, acciones verificadas, separación PR/build/deploy, artefactos trazables | ADR-0024 | En implementación | Ruleset `protect-main` con PR y dos checks obligatorios; Actions GitHub-owned con pinning SHA y token `read`; workflows sin secretos; sin pipeline de build/deploy ni SCA/SBOM/firma |
 
 ## Notas de actualización
 
@@ -156,3 +158,12 @@ Este baseline se actualiza cuando:
 
 El estado pasa de **Diseñado** a **Implementado** cuando existe código y configuración real.
 Pasa a **Verificado** cuando existe evidencia de prueba automatizada o revisión técnica registrada.
+
+## Referencias de trazabilidad
+
+- [Modelo de amenazas](./threat-model.md)
+- [Matriz amenaza/control/fase/evidencia](./threat-control-matrix.md)
+- [Registro de riesgos residuales](./residual-risk-register.md)
+- [Registro de revisión tabletop](./threat-tabletop-exercise.md)
+- [Cierre documental de la subfase 0.3](./phase-0.3-closure-record.md)
+- [Plan maestro de ejecución](../planning/master-execution-plan.md)

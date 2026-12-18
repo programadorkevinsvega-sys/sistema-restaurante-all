@@ -1,10 +1,10 @@
 # Modelo de amenazas — Restaurant OS
 
 **Estado:** vigente
-**Versión:** 1.1
-**Fecha:** 2026-11-25
+**Versión:** 1.2
+**Fecha:** 2026-12-18
 **Fase:** 0.3
-**Ámbito:** cuatro procesos, módulos, navegador, APIs, workers, mensajería, almacenamiento, proveedores y operación.
+**Ámbito:** cuatro procesos, módulos, navegador, APIs, workers, mensajería, almacenamiento, proveedores, dispositivos POS, operación offline y herramientas externas/IA.
 **Autoridad:** ADR-0020 a ADR-0027; ADR-0011, ADR-0015, ADR-0018 y ADR-0019.
 **Documentos relacionados:**
 
@@ -97,26 +97,32 @@ un escáner automático.
 ## 4. Fronteras de confianza
 
 ```text
-[Navegador / App cliente]
+[Cliente POS / dispositivo offline] ← frontera 0: dispositivo no confiable
+        │ HTTPS + credencial de dispositivo
+        ▼
+[Navegador / App cliente]           ← frontera 1: borde público
         │ HTTPS / TLS
         ▼
-[Admin BFF / Public BFF]          ← frontera 1: borde público
+[Admin BFF / Public BFF]            ← frontera 1: borde público
         │ gRPC + mTLS
         ▼
-[Admin Platform Backend]          ← frontera 2: backend PLATFORM
-[Public Backend]                  ← frontera 2: backend dominio
+[Admin Platform Backend]            ← frontera 2: backend PLATFORM
+[Public Backend]                    ← frontera 2: backend dominio
         │
         ├── PostgreSQL             ← frontera 3: datos autoritativos
         ├── Redis Cluster          ← frontera 3: caché
         ├── NATS Core/JetStream    ← frontera 3: mensajería
         └── Almacenamiento objetos ← frontera 3: archivos
 
-[Proveedores externos]            ← frontera 4: terceros no confiables
-[CI/CD]                           ← frontera 5: pipeline de despliegue
+[Proveedores externos / modelos IA] ← frontera 4: terceros no confiables
+[CI/CD]                             ← frontera 5: pipeline de despliegue
 ```
 
 Cada frontera requiere autenticación, autorización y validación independiente.
-Un control en la frontera 1 no sustituye los controles en la frontera 2.
+Un control en la frontera 1 no sustituye los controles en la frontera 2. El
+dispositivo POS y su almacenamiento local están fuera de la frontera de
+confianza: el servidor no acepta tenant, sucursal, permisos, precios ni estado
+final como autoridad enviada por el cliente.
 
 ---
 
@@ -224,7 +230,9 @@ Este modelo de amenazas es un documento vivo. Se actualiza cuando:
 
 Las amenazas específicas de operación offline incluyen seguridad del dispositivo, almacenamiento local, identidad enrolada, secuencia, idempotencia, reconciliación y revocación. El dispositivo puede conservar una cola temporal, pero no se convierte en autoridad para permisos, tenant, precios vigentes ni estado final de negocio.
 
-Cada amenaza tiene controles asignados en [threat-control-matrix.md](./threat-control-matrix.md), incluidos criterios de prueba y evidencia requerida.
+Las herramientas y modelos de IA tampoco son autoridad de autorización, reglas de negocio ni acceso a datos. Todo contenido externo se trata como no confiable y cada acción sensible requiere control del backend propietario y confirmación humana cuando corresponda.
+
+La versión vigente contiene 52 amenazas identificadas. Cada amenaza tiene controles asignados en [threat-control-matrix.md](./threat-control-matrix.md), incluidos criterios de prueba y evidencia requerida.
 Los riesgos sin control implementado se registran en [residual-risk-register.md](./residual-risk-register.md).
 La línea base de controles por proceso está en [security-baseline-per-process.md](./security-baseline-per-process.md).
 
@@ -241,4 +249,6 @@ La línea base de controles por proceso está en [security-baseline-per-process.
 - [ADR-0026: Auditoría de seguridad, detección y respuesta a incidentes](../adr/0026-security-audit-detection-and-incident-response.md)
 - [ADR-0027: Seguridad de archivos, documentos y almacenamiento de objetos](../adr/0027-secure-file-document-and-object-storage-handling.md)
 - [ADR-0011: Protección de contraseñas y autenticación](../adr/0011-password-hashing-and-authentication-security.md)
+- [ADR-0015: Plataforma de observabilidad integral](../adr/0015-integrated-observability-platform.md)
+- [ADR-0018: Privacidad, retención, términos y consentimiento de cookies](../adr/0018-privacy-data-retention-legal-terms-and-cookie-consent.md)
 - [ADR-0019: Validación de entradas y contratos de datos](../adr/0019-input-validation-and-data-integrity.md)

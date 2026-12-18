@@ -42,6 +42,8 @@ SQLx.
 - [Matriz amenaza/control/fase](../security/threat-control-matrix.md): controles asignados por amenaza, tipo, fase y estado; entregable de subfase 0.3.
 - [Registro de riesgos residuales](../security/residual-risk-register.md): riesgos abiertos con fase de cierre y propietario; entregable de subfase 0.3.
 - [Baseline de seguridad por proceso](../security/security-baseline-per-process.md): controles mínimos requeridos por proceso antes de producción; entregable de subfase 0.3.
+- [Registro de revisión tabletop](../security/threat-tabletop-exercise.md): escenarios, decisiones aprobadas, acciones pendientes y límites; entregable de subfase 0.3.
+- [Cierre documental de la subfase 0.3](../security/phase-0.3-closure-record.md): auditoría de trazabilidad, criterios, límites y evidencias del modelo de amenazas y requisitos de seguridad.
 - [Modelo de identidad y autorización](../security/identity-and-authorization-model.md): tipos de identidad, RBAC+ABAC, sesiones y revocación; entregable de subfase 0.4.
 - [Matriz rol/atributo/acción/ámbito](../security/rbac-abac-matrix.md): roles del sistema, atributos ABAC y acciones por dominio; entregable de subfase 0.4.
 - [Contrato de contexto autenticado](../security/authenticated-context-contract.md): campos, semántica y reglas de propagación del contexto entre procesos y módulos; entregable de subfase 0.4.
