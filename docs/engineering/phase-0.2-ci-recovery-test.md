@@ -4,4 +4,4 @@
 
 Contenido temporal de prueba.
 
-## Sección duplicada
+## Sección corregida
