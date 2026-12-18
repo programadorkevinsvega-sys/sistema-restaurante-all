@@ -1,8 +1,8 @@
 # Registro de riesgos residuales
 
 **Estado:** vigente
-**Versión:** 1.3
-**Fecha:** 2026-11-25
+**Versión:** 1.4
+**Fecha:** 2026-12-17
 **Fase:** 0.3/0.4
 **Fuente:** [Modelo de amenazas](./threat-model.md) y [Matriz de control](./threat-control-matrix.md)
 
@@ -76,7 +76,7 @@ explícita del propietario del producto.
 | Descripción | No existe gestor de secretos operativo configurado; la decisión de AWS administrado está aprobada, pero no desplegada. Los secretos de infraestructura (DSN, claves API, certificados) no tienen ciclo de rotación ni revocación automatizado. |
 | Motivo | Depende de 0.7 (infraestructura, red, secretos y criptografía). Gitleaks en CI detecta exposición accidental en repositorio, pero no gestiona secretos operativos. |
 | Tratamiento | Mitigar: AWS Secrets Manager, IAM y KMS según ADR-0023; desplegar y probar en 0.7. Gitleaks solo es un control complementario de repositorio. |
-| Controles compensatorios | Gitleaks activo en CI (implementado y verificado en PR #33). Sin infraestructura productiva desplegada. |
+| Controles compensatorios | Gitleaks activo en CI (verificado en PR #33, #45, #46 y #59), secret scanning y push protection habilitados, Actions restringido a GitHub-owned con pinning SHA (verificado 2026-12-17). Sin infraestructura productiva desplegada. |
 | Fase de cierre | 0.7 |
 | Propietario | @programadorkevinsvega-sys |
 | Condición de revisión | Si se configura cualquier servicio de infraestructura antes de 0.7 |
@@ -119,7 +119,7 @@ explícita del propietario del producto.
 | Fase de cierre | Al incorporar un segundo colaborador autorizado con capacidad real de revisión. No bloquea por sí solo la operación actual mientras los controles compensatorios se mantengan. |
 | Propietario | @programadorkevinsvega-sys |
 | Condición de revisión | Cada cambio sensible y cada modificación del Ruleset; además, inmediatamente al incorporar otro colaborador. |
-| Estado | Riesgo organizativo conocido; controles compensatorios verificados en PR #46 y Ruleset `protect-main` (ID 28057956). |
+| Estado | Riesgo organizativo conocido; controles compensatorios verificados en PR #59 y Ruleset `protect-main` (ID 28057956): PR obligatorio, dos checks requeridos, conversaciones resueltas, force-push/borrado bloqueados, bypass vacío; 0 aprobaciones y revisión de Code Owners desactivada por diseño. Reevaluar al incorporar un segundo colaborador autorizado. |
 
 ---
 
@@ -193,11 +193,11 @@ explícita del propietario del producto.
 | Campo | Valor |
 |---|---|
 | ID amenazas | T-05, D-05 (parcial), E-05 (técnico) |
-| Descripción | Gitleaks y el workflow documental están activos, pero no existe evidencia suficiente de SCA integral, SBOM, procedencia/firma de artefactos, runner de despliegue aislado ni environment productivo protegido. |
-| Motivo | El workflow actual valida documentación y secretos; no es un pipeline de build/release/despliegue. |
+| Descripción | Gitleaks y el workflow documental están activos, junto con Ruleset de `main`, restricciones de Actions, secret scanning/push protection, alertas de vulnerabilidades y actualizaciones Dependabot; no existe evidencia suficiente de SCA integral, SBOM, procedencia/firma de artefactos, runner de despliegue aislado ni environment productivo protegido. |
+| Motivo | El workflow actual valida documentación y secretos; no es un pipeline de build/release/despliegue. La gobernanza de repositorio de 0.2 no sustituye controles de cadena de suministro ni despliegues productivos. |
 | Tratamiento | Mitigar: ampliar el pipeline con SCA, SBOM, procedencia/firma de artefactos y despliegues protegidos antes de publicar o desplegar artefactos. |
-| Controles compensatorios | PR obligatorio, CI documental con permisos `contents: read`, Gitleaks y bloqueo de merge ante fallos. |
-| Fase de cierre | 0.2 para gobernanza; 0.7 y 10.5/F.6 para cadena de suministro y despliegue. |
+| Controles compensatorios | PR obligatorio y dos checks requeridos en `protect-main`; workflows con `contents: read`, sin secretos; Gitleaks; Actions restringido a GitHub-owned con pinning SHA; secret scanning/push protection; Dependabot alerts/security updates/version updates. |
+| Fase de cierre | 0.2 para gobernanza de repositorio (parcial); 0.7 y 10.5/F.6 para cadena de suministro y despliegue. |
 | Propietario | @programadorkevinsvega-sys |
 | Condición de revisión | Antes de generar/publicar imágenes, artefactos o desplegar a staging/producción. |
 

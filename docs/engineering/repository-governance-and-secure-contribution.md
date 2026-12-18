@@ -1,10 +1,10 @@
 # Gobernanza del repositorio y contribución segura
 
-**Estado:** política aprobada para un proyecto con un único mantenedor; enforcement de GitHub sujeto a la configuración efectiva documentada en `github-protection-setup.md`.
+**Estado:** política aprobada para un proyecto con un único mantenedor; estado efectivo observado el 2026-12-17 en `github-protection-setup.md` y `repository-permissions-matrix.md`.
 **Ámbito:** repositorio Restaurant OS, ramas, Pull Requests, revisiones, dependencias, GitHub Actions, secretos y cadena de suministro.
 **Autoridad:** subordinada a ADR-0020 y ADR-0024, a los requisitos y a los estándares vigentes.
 
-Esta política define el comportamiento esperado. Una regla escrita, un archivo CODEOWNERS o un workflow no demuestran por sí solos que GitHub esté aplicando una protección. El estado efectivo se registra en [configuración de protección de main](./github-protection-setup.md).
+Esta política define el comportamiento esperado. Una regla escrita, un archivo CODEOWNERS o un workflow no demuestran por sí solos que GitHub esté aplicando una protección. El estado efectivo se registra en [configuración de protección de main](./github-protection-setup.md) y [matriz de permisos de repositorio y CI](./repository-permissions-matrix.md).
 
 ## 1. Flujo de ramas
 
@@ -83,7 +83,7 @@ Los avisos de seguridad deben triagiarse considerando severidad, explotabilidad,
 
 No se inventan plazos universales de remediación en esta fase. Antes de producción se aprobarán objetivos de tratamiento por severidad y exposición. Una vulnerabilidad crítica explotada, una credencial expuesta o un riesgo alto sin mitigación bloquea la integración o publicación, salvo excepción de emergencia documentada y temporal. Las excepciones no eliminan la obligación de corregir y revalidar.
 
-Automatización de actualizaciones (por ejemplo Dependabot) se habilitará cuando se incorporen manifests/ecosistemas y exista una política de agrupación, revisión y CI adecuada. Su ausencia actual no se describe como automatización activa.
+Automatización de actualizaciones: Dependabot version updates está configurado en `.github/dependabot.yml` para Cargo y GitHub Actions, con revisión semanal, agrupación de cambios minor/patch y límite de cinco PRs abiertos. Las alertas de vulnerabilidades y Dependabot security updates están habilitadas en el repositorio. Esos PRs siguen la misma revisión, checks obligatorios y CI que cualquier otro cambio; las actualizaciones mayores no se agrupan y requieren análisis de compatibilidad. SCA integral, SBOM y procedencia/firma de artefactos siguen pendientes para una fase posterior y no se presentan como activos. Estado observado y límites en la [matriz de permisos de repositorio y CI](./repository-permissions-matrix.md).
 
 ## 5. GitHub Actions y CI/CD
 
@@ -115,7 +115,7 @@ Aplicar mínimo privilegio y conceder acceso por necesidad:
 
 Revisar accesos al incorporar/salir colaboradores y periódicamente antes de producción. Proteger cuentas con escritura/administración mediante MFA. Preferir GitHub App/OIDC y tokens de corta duración a PATs. No reutilizar credenciales entre entornos. La identidad que puede modificar Rulesets no debe recibir acceso de producción salvo necesidad justificada.
 
-La matriz de permisos efectiva debe documentar sujeto/rol, repositorio/environment, acciones permitidas, aprobador, fecha de concesión y revisión/revocación.
+La matriz de permisos efectiva debe documentar sujeto/rol, repositorio/environment, acciones permitidas, aprobador, fecha de concesión y revisión/revocación. La matriz vigente está en [permisos de repositorio y CI](./repository-permissions-matrix.md).
 
 ## 7. Secretos y datos sensibles
 
@@ -155,6 +155,8 @@ Los cambios de emergencia deben conservar trazabilidad y someterse a revisión p
 
 ## 10. Estado de aplicación
 
-La política de contribución y este checklist describen el estándar que debe seguir el equipo. La aplicación técnica depende de Rulesets/branch protection, permisos, CODEOWNERS y workflows configurados en GitHub. El estado efectivo se mantiene en [github-protection-setup.md](./github-protection-setup.md).
+La política de contribución y este checklist describen el estándar que debe seguir el equipo. La aplicación técnica depende de Rulesets/branch protection, permisos, CODEOWNERS y workflows configurados en GitHub. El estado efectivo se mantiene en [github-protection-setup.md](./github-protection-setup.md) y en la [matriz de permisos](./repository-permissions-matrix.md).
 
 **La subfase 0.2 solo puede cerrarse cuando las protecciones reales de `main`, los checks obligatorios, la política de permisos y el flujo de revisión propio estén alineados y probados. La revisión independiente no es requisito mientras el proyecto tenga un único mantenedor; se convierte en requisito al incorporar un segundo colaborador autorizado y actualizar el Ruleset.**
+
+El estado y la evidencia de cierre se conservan en el [registro de cierre de la subfase 0.2](./phase-0.2-closure-record.md).

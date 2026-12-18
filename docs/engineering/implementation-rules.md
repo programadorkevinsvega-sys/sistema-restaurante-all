@@ -124,7 +124,7 @@ Inspeccionar código, contratos, migraciones y pruebas antes de modificar. Usar 
 
 ## 7. Gobernanza
 
-Los cambios arquitectónicos se revisan contra precedencia y ADRs. Cada ADR nace Proposed; pasa a Accepted solo con aprobación explícita del propietario del producto y fecha. CODEOWNERS identifica responsables; la revisión obligatoria de code owners requiere Ruleset o branch protection configurado expresamente. Integrar mediante PR a main. No afirmar enforcement efectivo hasta verificar branch protection/rulesets. Los pasos objetivo están en [Configuración de protección de main](./github-protection-setup.md). Cambios documentales ejecutan validaciones disponibles; no inventar comandos.
+Los cambios arquitectónicos se revisan contra precedencia y ADRs. Cada ADR nace Proposed; pasa a Accepted solo con aprobación explícita del propietario del producto y fecha. CODEOWNERS identifica responsables; la revisión obligatoria de code owners requiere Ruleset o branch protection configurado expresamente. Integrar mediante PR a main. No afirmar enforcement efectivo hasta verificar branch protection/rulesets. Los pasos objetivo y el estado verificado están en [Configuración de protección de main](./github-protection-setup.md). Cambios documentales ejecutan validaciones disponibles; no inventar comandos.
 
 ## 8. Documentación y README
 

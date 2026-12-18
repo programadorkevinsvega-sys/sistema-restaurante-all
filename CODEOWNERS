@@ -1,12 +1,19 @@
 # CODEOWNERS identifica responsables; Rulesets debe exigir las revisiones para que exista enforcement.
 /.github/ @programadorkevinsvega-sys
 /CODEOWNERS @programadorkevinsvega-sys
-/docs/architecture/ @programadorkevinsvega-sys
-/docs/adr/ @programadorkevinsvega-sys
-/docs/engineering/ @programadorkevinsvega-sys
-/docs/security/ @programadorkevinsvega-sys
+/AGENTS.md @programadorkevinsvega-sys
+/GEMINI.md @programadorkevinsvega-sys
+/Cargo.toml @programadorkevinsvega-sys
+/Cargo.lock @programadorkevinsvega-sys
+/docs/ @programadorkevinsvega-sys
 /scripts/ @programadorkevinsvega-sys
 /infrastructure/ @programadorkevinsvega-sys
+/migrations/ @programadorkevinsvega-sys
+/rules/ @programadorkevinsvega-sys
+/apps/ @programadorkevinsvega-sys
+/backend/ @programadorkevinsvega-sys
+/crates/ @programadorkevinsvega-sys
+/packages/ @programadorkevinsvega-sys
 /PROMPT_MAESTRO.md @programadorkevinsvega-sys
 /ROADMAP.md @programadorkevinsvega-sys
 /requisitos.md @programadorkevinsvega-sys

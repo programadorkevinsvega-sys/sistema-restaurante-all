@@ -1,8 +1,8 @@
 # Baseline de seguridad por proceso
 
 **Estado:** vigente
-**Versión:** 1.1
-**Fecha:** 2026-11-25
+**Versión:** 1.2
+**Fecha:** 2026-12-17
 **Fase:** 0.3
 **Fuente:** [Modelo de amenazas](./threat-model.md); ADR-0020 a ADR-0027.
 
@@ -24,7 +24,7 @@ No se declara un control activo por el hecho de que exista un ADR o una especifi
 |---|---|---|---|
 | Identidad de servicio propia; sin credenciales compartidas entre procesos | ADR-0023 | Diseñado | |
 | TLS en todas las comunicaciones entre procesos y hacia datos | ADR-0023 | Diseñado | |
-| Secretos en gestor externo; sin secretos en código, variables de entorno en texto plano ni imágenes | ADR-0023 | Diseñado | Gitleaks activo en CI detecta exposición en repo |
+| Secretos en gestor externo; sin secretos en código, variables de entorno en texto plano ni imágenes | ADR-0023 | Diseñado | Gitleaks, secret scanning y push protection activos; gestor externo pendiente |
 | Logs sin contraseñas, tokens, datos de pago ni payload personal | ADR-0015, ADR-0026 | Diseñado | |
 | Health/readiness probes y graceful shutdown implementados | ADR-0003 | Diseñado | |
 | Contenedor no privilegiado; filesystem de solo lectura donde sea posible; capacidades mínimas | ADR-0023 | Diseñado | |
@@ -144,7 +144,7 @@ El cliente POS y el dispositivo son una superficie distinta de los cuatro proces
 | Backups/WAL/PITR | Cifrado, acceso separado, aislamiento/inmutabilidad cuando aplique, integridad y restauración probada | ADR-0010, ADR-0023, ADR-0026 | Diseñado |
 | Object storage | Privado por defecto, autorización en descarga, URLs firmadas acotadas, cuarentena/validación y retención | ADR-0027 | Diseñado |
 | IA/proveedores | Minimización, clasificación, contrato/retención revisados, aislamiento de contexto y herramientas de mínimo privilegio | ADR-0018, ADR-0020, ADR-0023, ADR-0026 | Diseñado |
-| CI/CD | Permisos mínimos por job, acciones verificadas, separación PR/build/deploy, artefactos trazables | ADR-0024 | Parcial: workflow documental con `contents: read` y Gitleaks; no equivale a pipeline productivo |
+| CI/CD | Permisos mínimos por job, acciones verificadas, separación PR/build/deploy, artefactos trazables | ADR-0024 | Parcial: Ruleset `protect-main` con PR y dos checks obligatorios; Actions GitHub-owned con pinning SHA y token `read`; workflows sin secretos; sin pipeline de build/deploy ni SCA/SBOM/firma |
 
 ## Notas de actualización
 

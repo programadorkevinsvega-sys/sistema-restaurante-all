@@ -1,43 +1,47 @@
 # Protección efectiva de `main` y configuración de GitHub
 
-**Estado observado:** 2026-11-25 — Ruleset `protect-main` (ID `28057956`) activo sobre `main`, sin bypass actors. Requiere 0 aprobaciones, tiene desactivada la revisión obligatoria de Code Owners, exige el check `Markdown and secret validation`, requiere resolución de conversaciones, descarta aprobaciones obsoletas cuando aplique y bloquea borrado y force-push. La política vigente es solo-maintainer; no se exige aprobación independiente imposible de obtener.
+**Estado observado:** 2026-12-17 — Ruleset `protect-main` (ID `28057956`) activo sobre `main`, sin bypass actors. Requiere Pull Request, 0 aprobaciones y revisión de Code Owners desactivada según el modelo solo-maintainer; exige `Markdown and secret validation` y `Format, check and test Cargo workspace` con política estricta de actualización; requiere resolución de conversaciones, descarta aprobaciones obsoletas y bloquea borrado y force-push.\
 **Objetivo:** aplicar la política de [gobernanza y contribución segura](./repository-governance-and-secure-contribution.md) mediante controles reales de GitHub.
+
+La matriz completa de actores, permisos, workflows, secretos y limitaciones está en [Matriz de permisos de repositorio y CI](./repository-permissions-matrix.md). El cierre documental de la subfase está en [Registro de cierre de la subfase 0.2](./phase-0.2-closure-record.md).
 
 ## 1. Estado comprobado
 
 | Control | Estado observado | Evidencia |
 |---|---|---|
-| Rulesets de ramas | ✅ Configurado | Ruleset `protect-main` activo; target `main` |
-| Protección clásica de `main` | ✅ Activa vía Ruleset | Ruleset con enforcement `Active` aplicado a `main` |
-| Pull Request obligatorio | ✅ Activo | Verificado en PR #33: merge bloqueado sin PR |
-| Revisión de Code Owners | ✅ Alineada con modelo solo-maintainer | API del Ruleset: `require_code_owner_review: false`; 0 aprobaciones requeridas mientras exista un único mantenedor |
-| Checks obligatorios | ✅ Activo | `Markdown and secret validation` requerido en Ruleset y ejecución `success` en PR #45 y en el commit de merge a `main` |
-| CODEOWNERS | ✅ Presente en raíz | Archivo `/CODEOWNERS`; rutas sensibles cubiertas |
-| Workflow documental | ✅ Presente y funcionando | `.github/workflows/documentation-security.yml`; CI pasó en PR #33, PR #45 y commit de merge de PR #45 |
-| Force push bloqueado | ✅ Activo | Configurado en Ruleset `protect-main` |
-| Restricción de borrado | ✅ Activo | Configurado en Ruleset `protect-main` |
+| Rulesets de ramas | ✅ Configurado | Ruleset `protect-main` (ID `28057956`), enforcement `active`, target `branch`; único ruleset del repositorio |
+| Protección clásica de `main` | No configurada; cobertura mediante Ruleset | `GET /branches/main/protection` devuelve 404; `GET /branches` confirma `main` con `protected: true` por el Ruleset |
+| Pull Request obligatorio | ✅ Activo | Regla `pull_request` en el Ruleset; PR #59 fusionado mediante PR con checks verdes |
+| Revisión de Code Owners | ✅ Alineada con modelo solo-maintainer | API del Ruleset: `require_code_owner_review: false`, `required_approving_review_count: 0`, `required_reviewers: []` |
+| Checks obligatorios | ✅ Activo | `Markdown and secret validation` y `Format, check and test Cargo workspace`, ambos observados en ejecuciones `success` de PR #59; `strict_required_status_checks_policy: true` |
+| CODEOWNERS | ✅ Presente y ampliado | `/CODEOWNERS` cubre `.github/`, código, migraciones, infraestructura, scripts, documentación y archivos normativos raíz |
+| Workflows de validación | ✅ Presentes | `.github/workflows/documentation-security.yml`, `rust-workspace.yml` y `phase-0-4-database-security.yml`, todos con `permissions: contents: read` |
+| Force push bloqueado | ✅ Activo | Regla `non_fast_forward` en el Ruleset |
+| Restricción de borrado | ✅ Activo | Regla `deletion` en el Ruleset |
+| Permisos de Actions | ✅ Restringidos | `allowed_actions: selected`; solo GitHub-owned; `sha_pinning_required: true`; token por defecto `read` |
+| Secretos y dependencias | ✅ Parcialmente reforzados | Secret scanning y push protection activos; vulnerability alerts y Dependabot security updates habilitados; Dependabot version updates configurado; patrones no proveedor y validity checks deshabilitados |
+| Environments / despliegue | No configurados | `environments: 0`, sin workflow de despliegue, sin secretos de Actions/Dependabot, sin deploy keys |
 
-Evidencia reciente: [PR #46](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/46) terminó con `Markdown and secret validation` en `success`; el CI posterior al merge squash también terminó en `success` sobre el commit `371eb0c9ef09e20cc396120170799dc2ea53b83e` de `main`. [PR #45](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/45) y [PR #33](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/33) conservan evidencia histórica de validación y corrección de errores.
+Evidencia de ejecución: en [PR #59](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/59) pasaron `Markdown and secret validation` y `Format, check and test Cargo workspace`; el merge se realizó con el Ruleset activo. La evidencia de las pruebas controladas de la subfase 0.2 se registra en el [cierre de 0.2](./phase-0.2-closure-record.md). [PR #45](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/45), [PR #46](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/46) y [PR #33](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/33) conservan evidencia histórica de validación.
 
-**Configuración verificada:** la API del Ruleset confirma `required_approving_review_count: 0`, `require_code_owner_review: false`, `require_last_push_approval: false`, `required_review_thread_resolution: true`, `dismiss_stale_reviews_on_push: true`, `require_extra_approval_for_unattributed_changes: true`, política estricta de checks con `Markdown and secret validation`, reglas `deletion` y `non_fast_forward`, y `bypass_actors: []`. El Ruleset está activo y apunta a `main`.
+**Configuración verificada del Ruleset:** `enforcement: active`, `conditions.ref_name.include: ["refs/heads/main", "~DEFAULT_BRANCH"]`, `bypass_actors: []`; `pull_request` con `required_approving_review_count: 0`, `require_code_owner_review: false`, `require_last_push_approval: false`, `required_review_thread_resolution: true`, `dismiss_stale_reviews_on_push: true`, `require_extra_approval_for_unattributed_changes: true`, `allowed_merge_methods: ["merge", "squash", "rebase"]`; `required_status_checks` con `Markdown and secret validation` y `Format, check and test Cargo workspace`, `integration_id: 15368`, `strict_required_status_checks_policy: true`; reglas `deletion` y `non_fast_forward`.
 
-## 2. Ruleset requerido para `main`
+## 2. Configuración requerida de `main`
 
-Crear en **Settings → Rules → Rulesets → New branch ruleset** un ruleset con estos valores:
+Valores activos en **Settings → Rules → Rulesets**:
 
-- Nombre: `protect-main`.
-- Enforcement status: **Active** (no Evaluate).
-- Target branches: incluir exactamente `main`.
+- Nombre: `protect-main`; enforcement: **Active**.
+- Target branches: `main` (y `~DEFAULT_BRANCH`); actualmente no existen ramas `release/**` ni otras ramas críticas. Antes de crear o publicar una rama de release se añadirá su protección o se ampliará el Ruleset con revisión.
 - Bypass list: vacía; no conceder bypass permanente a administradores, apps o equipos.
 - Require a pull request before merging: activado.
-- Required approvals: **0** mientras exista un único mantenedor; cambiar a **1** cuando haya un segundo colaborador autorizado.
+- Required approvals: **0** mientras exista un único mantenedor; cambiar a **1** cuando exista un segundo colaborador autorizado.
 - Require review from Code Owners: **desactivado mientras exista un único mantenedor**. Activarlo cuando haya al menos un segundo Code Owner autorizado capaz de revisar y aprobar.
-- Dismiss stale pull request approvals when new commits are pushed: activado cuando aplique.
+- Dismiss stale pull request approvals when new commits are pushed: activado.
 - Require conversation resolution: activado.
 - Block force pushes: activado.
 - Restrict deletions: activado.
-- Require status checks to pass: activar únicamente checks existentes, estables y observados en PRs; no inventar nombres.
-- Require branches to be up to date: habilitar si el check requerido y el flujo de integración lo soportan de forma estable.
+- Require status checks to pass: `Markdown and secret validation` y `Format, check and test Cargo workspace`, con política estricta de ramas actualizadas.
+- El check `PostgreSQL migrations and RLS enforcement` es de rutas (`migrations/**`, `scripts/security/**` y el workflow) y no se configura como obligatorio global para no bloquear PRs documentales que no lo ejecutan.
 
 **Cuando se incorpore un segundo colaborador autorizado:** actualizar el Ruleset a `Required approvals: 1` y activar `Require review from Code Owners` para las rutas pertinentes antes de que realice su primer PR.
 
@@ -45,57 +49,47 @@ No activar reglas de firma de commits, linear history, merge queue u otras restr
 
 ## 3. CODEOWNERS
 
-El archivo raíz `/CODEOWNERS` es una ubicación reconocida por GitHub. Mantener responsables reales para:
+El archivo raíz `/CODEOWNERS` es una ubicación reconocida por GitHub y está asignado al propietario único `@programadorkevinsvega-sys`. Cubre al menos:
 
-- `.github/` y workflows.
-- `docs/adr/`, `docs/architecture/`, `docs/engineering/` y `docs/security/`.
-- `scripts/` e `infrastructure/`.
-- Archivos normativos raíz y el propio `CODEOWNERS`.
+- `.github/`, workflows y reglas de dependencias.
+- `docs/` (arquitectura, ADR, ingeniería, infraestructura, planificación y seguridad).
+- `scripts/`, `infrastructure/`, `migrations/` y `rules/`.
+- Código en `apps/`, `backend/`, `crates/` y `packages/`.
+- Archivos normativos raíz, `Cargo.toml`, `Cargo.lock`, `README.md` y el propio `CODEOWNERS`.
 
-CODEOWNERS identifica ownership, pero no debe utilizarse como bloqueo de aprobación independiente en el modelo solo-maintainer. Mantener el archivo con responsables reales. Cuando exista un segundo Code Owner autorizado, activar **Require review from Code Owners** y comprobar que GitHub solicita la revisión en PRs que modifican cada ruta sensible.
+CODEOWNERS identifica ownership, pero no debe utilizarse como bloqueo de aprobación independiente en el modelo solo-maintainer. Mantener el archivo con responsables reales. Cuando exista un segundo Code Owner autorizado, activar **Require review from Code Owners** y comprobar que GitHub solicita la revisión en PRs que modifican cada ruta sensible. No se afirma revisión obligatoria de Code Owners mientras `require_code_owner_review` siga en `false`.
 
 ## 4. Checks y CI
 
-El workflow documental actual es `.github/workflows/documentation-security.yml`. Declara `contents: read`, fija checkout por SHA y ejecuta validación Markdown, enlaces locales y Gitleaks. Su existencia no equivale a un check obligatorio ni prueba que todas las ejecuciones hayan pasado.
+Workflows activos y permisos:
 
-Antes de agregar un check al Ruleset:
+- `.github/workflows/documentation-security.yml`: `contents: read`; valida Markdown, enlaces/anclas, ownership 0.1 y secretos con Gitleaks. Check obligatorio: `Markdown and secret validation`.
+- `.github/workflows/rust-workspace.yml`: `contents: read`; ejecuta `cargo fmt --check`, `cargo check --workspace --all-targets --locked` y `cargo test --workspace --all-targets --locked`. Check obligatorio: `Format, check and test Cargo workspace`.
+- `.github/workflows/phase-0-4-database-security.yml`: `contents: read`; prueba PostgreSQL/RLS cuando cambian rutas de base de datos; check `PostgreSQL migrations and RLS enforcement`, no obligatorio global por filtro de rutas.
 
-1. Abrir un PR de prueba que active el workflow.
-2. Confirmar el nombre exacto del check reportado por GitHub.
-3. Confirmar ejecuciones correctas y fallidas, y que el fallo bloquea el merge.
-4. Confirmar que el check se ejecuta para los cambios que debe cubrir.
-5. Configurar ese nombre exacto como requerido y probar nuevamente.
+Todos los workflows usan checkout fijado por SHA de acción, no reciben secretos y no tienen permisos de escritura ni de despliegue. Las acciones permitidas están restringidas a GitHub-owned y el pinning por SHA es obligatorio. No existe workflow de build/publicación/release/despliegue. Cuando se introduzca uno, separar validación de PR y despliegue; usar permisos mínimos por job, environments protegidos, aprobaciones y credenciales temporales. Nunca exponer secretos de producción a código de PR/fork no confiable.
 
-No hay workflow de despliegue que deba recibir permisos privilegiados en el estado actual. Cuando se introduzca, separar validación de PR y despliegue; usar permisos mínimos por job, environments protegidos, aprobaciones y credenciales temporales. Nunca exponer secretos de producción a código de PR/fork no confiable.
+## 5. Permisos, colaboradores y despliegue
 
-## 5. Permisos de colaboradores y despliegue
+El repositorio tiene un único colaborador, `@programadorkevinsvega-sys`, con rol `admin`; no se observaron otros colaboradores, equipos, deploy keys, environments, secretos de Actions ni secretos de Dependabot. La administración de Rulesets, permisos y secretos queda reservada al propietario; no existe una identidad de despliegue productiva separada porque no hay despliegue configurado.
 
-En **Settings → Collaborators and teams**, revisar cada usuario/equipo y asignar el rol mínimo. Registrar quién puede leer, escribir, mantener y administrar. El permiso de repositorio no concede por sí solo acceso a secretos productivos: los environments y credenciales deben mantenerse separados.
-
-Antes de producción:
-
-- Proteger cuentas con escritura/administración mediante MFA.
-- Revisar acceso y revocación de colaboradores.
-- Configurar environments independientes y aprobaciones de despliegue.
-- Preferir GitHub App/OIDC y tokens de corta duración.
-- Verificar que workflows de validación no tengan acceso a secretos de despliegue.
+El estado de MFA/2FA de la cuenta no se puede verificar mediante el dato público de la API; debe confirmarse en la configuración de la cuenta antes de producción. El detalle de la matriz de permisos, acciones permitidas y revisiones está en [repository-permissions-matrix.md](./repository-permissions-matrix.md).
 
 ## 6. Verificación y evidencia
 
-Tras aplicar la configuración:
+- La API del Ruleset confirma los valores de la sección de configuración verificada; el Ruleset fue actualizado el 2026-12-17 para exigir también el check del workspace Rust.
+- PR #59 ejecutó ambos checks obligatorios en `success` y se fusionó con el Ruleset activo.
+- La rama `main` aparece con `protected: true`; no existe branch protection clásica (404) porque la cobertura se realiza mediante Ruleset.
+- La matriz de permisos registra las consultas a colaboradores, Actions, secrets, environments, claves y estado de secret scanning/Dependabot.
+- Las pruebas controladas de push directo, force-push y fallo de CI se documentan con su resultado en el [registro de cierre de 0.2](./phase-0.2-closure-record.md), sin exponer secretos ni alterar `main`.
 
-- Registrar fecha, actor administrador, ID/nombre del Ruleset y ramas objetivo.
-- Guardar captura o exportación de sus reglas sin incluir secretos.
-- Consultar la configuración efectiva de `main` y confirmar que aparece protegida.
-- Abrir PR de prueba para verificar PR obligatorio, checks, resolución de conversaciones y bloqueo de force-push/borrado.
-- Registrar resultados, links a PR y ejecuciones de Actions.
-- Verificar que no existe bypass permanente no autorizado.
-
-**Criterio de cierre:** Ruleset activo y alineado con el modelo solo-maintainer (0 aprobaciones y revisión de Code Owners desactivada mientras no exista segundo revisor); checks reales obligatorios probados; PR obligatorio, resolución de conversaciones, bloqueo de force-push/borrado y bypass vacío verificados; permisos revisados; evidencia almacenada. **Estado observado el 2026-11-25: configuración administrativa alineada y CI de PR #46 y su commit de merge en success.** La revisión independiente se activará cuando se incorpore un segundo colaborador autorizado.
+**Criterio de cierre:** Ruleset activo y alineado con el modelo solo-maintainer; checks reales obligatorios probados; PR obligatorio, resolución de conversaciones, bloqueo de force-push/borrado y bypass vacío verificados; permisos revisados; evidencia almacenada. La revisión independiente se activará cuando se incorpore un segundo colaborador autorizado.
 
 ## 7. Relación documental
 
 - [Política de gobernanza y contribución segura](./repository-governance-and-secure-contribution.md)
+- [Matriz de permisos de repositorio y CI](./repository-permissions-matrix.md)
+- [Registro de cierre de la subfase 0.2](./phase-0.2-closure-record.md)
 - [ADR-0024 — Desarrollo seguro, CI/CD y cadena de suministro](../adr/0024-secure-development-cicd-and-software-supply-chain.md)
 - [Estándar de calidad, seguridad y mantenimiento documental](./documentation-quality-and-security-standard.md)
 - [Reglas de implementación y operación](./implementation-rules.md)

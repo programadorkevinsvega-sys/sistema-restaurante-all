@@ -1,6 +1,6 @@
 # Cierre documental de subfase 0.1 — arquitectura, ownership y contratos
 
-**Estado:** cierre documental aprobado; pendiente de fusión del PR #59.\
+**Estado:** cierre documental aprobado y fusionado en `main` mediante PR #59 (commit de merge `c5d8272`).\
 **Alcance:** consolidación y auditoría documental de arquitectura, ownership, persistencia, contratos, eventos y dependencias; no implementación técnica.\
 **Fecha de cierre documental:** 2026-12-17.\
 **Regla de SQL:** no se modifican, crean, mueven ni ejecutan migraciones, schemas, roles, tablas, políticas o consultas.
@@ -50,7 +50,7 @@ Validación local prevista para este cierre:
 - `python3 scripts/docs/check_markdown_links.py --base-ref origin/main --head-ref HEAD`: enlaces locales y anclas.
 - `git diff --check`: espacios y conflictos de diff.
 
-Resultado local registrado en el PR de cierre: script de ownership `OK (20 modules, 20 contracts, 8 events)`; Markdown, enlaces y diff sin errores. El PR de cierre debe obtener CI verde antes de fusionarse; este registro no sustituye la evidencia de CI.
+Resultado local registrado en el PR de cierre: script de ownership `OK (20 modules, 20 contracts, 8 events)`; Markdown, enlaces y diff sin errores. El PR #59 obtuvo CI verde en ambos checks obligatorios y se fusionó en `main` con el Ruleset activo; el [cierre de 0.2](../engineering/phase-0.2-closure-record.md) contiene la evidencia y las limitaciones de controles.
 
 ## 5. Decisiones y dependencias habilitadas
 
