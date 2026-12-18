@@ -1,6 +1,6 @@
 # Cierre documental de subfase 0.3 — modelo de amenazas y requisitos de seguridad
 
-**Estado:** auditoría completada; cierre documental propuesto para revisión y aprobación mediante PR.
+**Estado:** evidencia completa y verificada; integración en `main` mediante [PR #66](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/66).
 **Alcance:** consolidación y auditoría documental del modelo de amenazas, matriz de controles, riesgos residuales, baseline por proceso y tabletop de escenarios; no implementación técnica.
 **Fecha de auditoría:** 2026-12-18.
 **Regla de SQL:** no se modifican, crean, mueven ni ejecutan migraciones, schemas, roles, tablas, políticas o consultas.
@@ -47,7 +47,7 @@ No se implementaron controles ni se declaró `Verificado` ningún control. Los �
 | Matriz trazable a fases y subfases concretas del plan maestro | Cumplido | Fases corregidas a subfases verificables; el validador rechaza referencias genéricas como “Fase 2” o “fases funcionales” |
 | Baseline por proceso y superficies críticas | Cumplido | Secciones para Admin Platform Backend, Admin BFF, Public BFF, Public Backend, workers, POS/offline y datos/caché/backups/objetos/IA |
 | Revisión tabletop registrada con detección, contención, evidencia, recuperación y brechas | Cumplido con límite | 8/8 escenarios aprobados y completos en secciones 2–3; cobertura directa de 25 amenazas; no es prueba técnica ni cobertura exhaustiva |
-| Evidencia reproducible de las correcciones documentales | Cumplido localmente; CI pendiente | Validador local OK; `markdownlint`, enlaces, ownership y `git diff --check`; CI del PR pendiente de ejecución |
+| Evidencia reproducible de las correcciones documentales | Cumplido | Validador local OK; `markdownlint`, enlaces, ownership y `git diff --check`; CI del PR #66 en verde en el job documental que ejecuta el validador de 0.3 |
 
 ## 4. Validación ejecutada
 
@@ -59,7 +59,7 @@ Validación local:
 - `python3 scripts/docs/check_phase_0_1_ownership.py`: sin regresiones de 0.1.
 - `git diff --check`: sin errores de espacios ni conflictos.
 
-El CI del PR ejecutará el validador de 0.3 dentro del check obligatorio `Markdown and secret validation`; la evidencia de ejecución se conserva en el PR y en las ejecuciones de Actions.
+El CI del [PR #66](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/66) ejecutó el validador de 0.3 dentro del check obligatorio `Markdown and secret validation` y el check `Format, check and test Cargo workspace`, ambos en verde: [job documental](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50202353327/job/154826516687) y [job Rust](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50202353932/job/154826518473).
 
 ## 5. Límites y riesgos residuales
 
@@ -82,6 +82,7 @@ El CI del PR ejecutará el validador de 0.3 dentro del check obligatorio `Markdo
 - [ADR-0020](../adr/0020-integral-security-and-defense-in-depth.md) a [ADR-0027](../adr/0027-secure-file-document-and-object-storage-handling.md); [ADR-0011](../adr/0011-password-hashing-and-authentication-security.md), [ADR-0015](../adr/0015-integrated-observability-platform.md), [ADR-0018](../adr/0018-privacy-data-retention-legal-terms-and-cookie-consent.md) y [ADR-0019](../adr/0019-input-validation-and-data-integrity.md).
 - [Cierre documental de 0.1](../architecture/phase-0.1-closure-record.md) y [cierre documental de 0.2](../engineering/phase-0.2-closure-record.md).
 - [Validador de 0.3](../../scripts/docs/check_phase_0_3_security.py) y [workflow documental](../../.github/workflows/documentation-security.yml).
+- PR de cierre de 0.3: [#66](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/66).
 
 ## 7. Prohibiciones y límites de este cierre
 
