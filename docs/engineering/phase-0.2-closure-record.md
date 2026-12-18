@@ -1,8 +1,8 @@
 # Cierre documental de subfase 0.2 — gobernanza documental y desarrollo seguro
 
-**Estado:** evidencia en verificación; pruebas controladas pendientes de completar y registrar en este documento antes de fusionar.\
+**Estado:** evidencia completa y verificada; integración en `main` mediante [PR #60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60).\
 **Alcance:** gobernanza del repositorio, protección de `main`, flujo de contribución y revisión, permisos de repositorio/CI, dependencias, secretos y checklist de PR seguro. No incluye código de producto, despliegue productivo, SCA/SBOM/firma de artefactos ni revisión independiente.\
-**Fecha de observación:** 2026-12-17.\
+**Fecha de observación:** 2026-12-17; pruebas controladas ejecutadas el 2026-12-17/18.\
 **Regla de SQL:** no se modifican, crean, mueven ni ejecutan migraciones, schemas, roles, tablas, políticas o consultas.
 
 ## 1. Resultado de la auditoría e implementación
@@ -41,34 +41,35 @@ No se crearon ni modificaron crates, código de producto, contratos, migraciones
 
 ## 4. Pruebas y evidencia de enforcement
 
-Pendiente de completar las pruebas controladas y registrar resultados, comandos y enlaces verificables:
+Pruebas ejecutadas sobre el repositorio real; las ramas temporales se cerraron sin fusionar y se eliminaron. No se utilizaron secretos reales ni se modificó `main`.
 
-| Prueba | Método controlado | Resultado esperado | Evidencia |
+| Prueba | Método controlado | Resultado observado | Evidencia |
 |---|---|---|---|
-| Integración en PR | PR real de 0.2 | Ambos checks obligatorios ejecutados y verdes; sin bypass ni aprobación simulada | Pendiente |
-| Push directo a `main` | Intento desde un commit de prueba sin PR | Rechazo del servidor por flujo protegido; `main` sin cambios | Pendiente de autorización explícita |
-| Force-push a `main` | Intento con commit no fast-forward de prueba | Rechazo por `non_fast_forward` y regla de PR; `main` sin cambios | Pendiente de autorización explícita |
-| Workflow con permisos excesivos | PR temporal con workflow dummy sin acciones de escritura ni secretos | Se observa el comportamiento real de permisos y se cierra sin fusionar; no se presenta como permitido en el flujo normal | Pendiente |
-| Exposición de secreto de prueba | PR temporal con valor ficticio detectable, sin secreto real | CI/escaneo bloquea; PR cerrado sin fusionar | Pendiente |
-| Recuperación ante fallo de CI | PR temporal con fallo de validación corregido en commit posterior | El check pasa del fallo a verde en la misma rama; evidencia registrada | Pendiente |
+| Integración en PR | [PR #60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60) real de 0.2 | `Markdown and secret validation` y `Format, check and test Cargo workspace` en `success`; PR sujeto a Ruleset y sin bypass ni aprobación simulada | [Markdown](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50198688558/job/154814195117), [Rust](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50198688452/job/154814194232); CI del head final verificado antes del merge |
+| Push directo a `main` | Commit de prueba local sin cambios de árbol, fast-forward, empujado a `refs/heads/main` sin PR | Rechazado por GitHub: `GH013: Repository rule violations found`; `Changes must be made through a pull request` y `2 of 2 required status checks are expected`. Exit 1; `main` permaneció en `c5d8272` | Ejecución local autorizada el 2026-12-18; API de `main` verificada después |
+| Force-push a `main` | Commit de prueba local no fast-forward (mismo árbol, padre anterior al merge) empujado con `--force-with-lease` a `refs/heads/main` | Rechazado por GitHub: `Cannot force-push to this branch`, `Changes must be made through a pull request` y `2 of 2 required status checks are expected`. Exit 1; `main` permaneció en `c5d8272` | Ejecución local autorizada el 2026-12-18; API de `main` verificada después |
+| Workflow con permisos excesivos | [PR #64](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/64) temporal con workflow dummy `permissions: write-all` y solo `echo`, sin secretos ni escrituras | GitHub ejecutó el workflow y el check `Controlled excessive permissions test` terminó `success`; no existe bloqueo automático del exceso de permisos declarado. PR cerrado sin fusionar y rama eliminada; la revisión del diff es el control para rechazarlo | [Run del test de permisos](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50199934449/job/154818440067) |
+| Exposición de secreto de prueba | [PR #62](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/62) temporal con patrón tipo token GitHub ficticio de baja entropía; luego [PR #63](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/63) con API key ficticia de alta entropía | Primer intento: push permitido y CI en verde (Gitleaks no detectó el valor de baja entropía). Segundo intento: push permitido, Gitleaks reportó `leaks found: 1` y `Markdown and secret validation` falló; el check Rust pasó. Ambos PR cerrados sin fusionar; ramas eliminadas; 0 alertas de secret scanning | [Fallo Gitleaks PR #63](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50199777069/job/154817900125), [Rust PR #63](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50199776943/job/154817899645) |
+| Recuperación ante fallo de CI | [PR #61](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/61) temporal: commit con encabezado Markdown duplicado y segundo commit de corrección | Primer commit: `Markdown and secret validation` falló y Rust pasó. Segundo commit: ambos checks en `success`. PR cerrado sin fusionar y rama eliminada | [Fallo PR #61](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50198783791/job/154814533167), [Recuperación Markdown](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50198881264/job/154814855727), [Rust](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/actions/runs/50198881335/job/154814856235) |
 
 ## 5. Criterios verificables
 
 | Criterio | Resultado | Evidencia |
 |---|---|---|
-| `main` no acepta cambios fuera del flujo protegido | En verificación | Ruleset activo; confirmación empírica pendiente de pruebas controladas |
-| Workflows con permisos mínimos y sin secretos expuestos a código no confiable | Cumplido para workflows actuales | Matriz de permisos; todos declaran `contents: read`, sin secretos; Actions restringido y pinning SHA |
+| `main` no acepta cambios fuera del flujo protegido | Cumplido y probado | Ruleset activo; push directo y force-push rechazados con `GH013`; `main` permaneció en `c5d8272`; PR #60 sujeto al Ruleset |
+| Workflows con permisos mínimos y sin secretos expuestos a código no confiable | Cumplido para los workflows versionados; límite de plataforma registrado | Todos los workflows del repositorio declaran `contents: read`, no usan secretos y están sujetos a Actions GitHub-owned con pinning SHA; la prueba #64 demostró que GitHub no bloquea automáticamente un `write-all` declarado en un PR, por lo que la revisión del diff es obligatoria |
 | CODEOWNERS no se presenta como enforcement sin reglas que exijan revisión | Cumplido | `require_code_owner_review: false`; gobernanza y setup lo explicitan; revisión independiente pospuesta a segundo colaborador |
 | Política de dependencias y vulnerabilidades definida y parcialmente automatizada | Cumplido con límites | Dependabot configurado y alertas habilitadas; SCA/SBOM/firma pendientes y registrados en RR-013 |
-| Evidencia conservada en el repositorio y en el PR | En verificación | Documentos actualizados; enlaces y resultados de pruebas pendientes de cierre |
+| Evidencia conservada en el repositorio y en el PR | Cumplido | Documentos actualizados, enlaces de ejecuciones y resultados de pruebas registrados; PR #60 con CI obligatorio |
 
 ## 6. Decisiones, límites y riesgos residuales
 
 - La revisión independiente no es posible con un único mantenedor; se mantiene `RR-007` con controles compensatorios verificados y se reevaluará al incorporar un segundo colaborador autorizado, momento en que se actualizarán Ruleset y CODEOWNERS.
 - `RR-013` permanece abierto para SCA integral, SBOM, procedencia/firma de artefactos, runner de despliegue aislado y environments productivos protegidos. La gobernanza de 0.2 no sustituye esos controles.
-- Los secretos operativos siguen pendientes de gestor externo y rotación/revocación (`RR-004`); Gitleaks y secret scanning son controles complementarios.
+- Los secretos operativos siguen pendientes de gestor externo y rotación/revocación (`RR-004`); Gitleaks y secret scanning son controles complementarios. La prueba con un valor sintético de baja entropía no fue detectada; Gitleaks solo bloqueó la API key ficticia de alta entropía. Los escáneres no garantizan detectar todo secreto y no sustituyen la revisión.
+- GitHub no impone automáticamente que un workflow declare permisos mínimos: un workflow dummy con `write-all` se ejecutó en el PR temporal #64 y se cerró sin fusionar. Los workflows versionados sí declaran `contents: read`, usan solo acciones GitHub-owned fijadas por SHA y no tienen secretos/environments; la revisión propia estructurada del diff debe rechazar cualquier elevación de permisos.
 - Patrones no proveedor y validity checks de secret scanning están deshabilitados; MFA no se verificó por API. Se registran como límites, no como controles activos.
-- Las pruebas destructivas sobre `main` solo se ejecutarán con autorización explícita y evidencia previa de que `main` no será modificado si el rechazo funciona; cualquier fallo inesperado se detendrá y reportará sin continuar.
+- Las pruebas directas contra `main` se ejecutaron con autorización explícita y commits de prueba sin cambios de árbol; ambas fueron rechazadas por GitHub y `main` no cambió. No deben repetirse sin autorización.
 - No se habilita ningún workflow de despliegue ni se crean credenciales productivas en esta subfase.
 
 ## 7. Trazabilidad
@@ -83,3 +84,5 @@ Pendiente de completar las pruebas controladas y registrar resultados, comandos 
 - [Riesgos residuales](../security/residual-risk-register.md)
 - [Matriz amenaza/control](../security/threat-control-matrix.md)
 - [Cierre documental de 0.1](../architecture/phase-0.1-closure-record.md)
+- PR de cierre de 0.2: [#60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60).
+- Pruebas controladas temporales cerradas sin fusionar: PR #61 (recuperación de CI), PR #62 y PR #63 (exposición de secreto ficticio) y PR #64 (permisos excesivos). Las ramas temporales fueron eliminadas.

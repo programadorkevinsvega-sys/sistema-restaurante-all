@@ -24,6 +24,7 @@ La API de colaboradores devolvió un único actor (`programadorkevinsvega-sys`, 
 | Acciones permitidas | Seleccionadas | `allowed_actions: selected`; solo acciones GitHub-owned (`github_owned_allowed: true`); acciones verificadas de terceros deshabilitadas; `patterns_allowed: []` |
 | Pinning obligatorio de acciones | Sí | `sha_pinning_required: true`; los workflows deben referenciar acciones por SHA completo |
 | Permiso por defecto del `GITHUB_TOKEN` | Solo lectura | `default_workflow_permissions: read`; `can_approve_pull_request_reviews: false` |
+| Permisos declarados en cada workflow | No impuestos automáticamente | Prueba temporal #64: un workflow dummy con `permissions: write-all` y solo `echo` se ejecutó pese al permiso por defecto; no hubo escrituras y se cerró sin fusionar. La revisión del diff debe rechazar elevaciones; los workflows versionados declaran `contents: read` |
 | Workflow con escritura o despliegue | No existe | Todos los workflows actuales declaran `permissions: contents: read` y no usan secretos de despliegue |
 | Aprobación de workflows de forks | Sin secretos de repositorio | Los workflows de validación no reciben secretos ni permisos de escritura; el repositorio es público |
 | Secretos de Actions | Ninguno | `total_count: 0` en `GET /repos/.../actions/secrets` |

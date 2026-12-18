@@ -25,3 +25,4 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 
 - Alertas de vulnerabilidades y actualizaciones de seguridad de Dependabot habilitadas; actualizaciones de versiones agrupadas configuradas para Cargo y GitHub Actions.
 - Secret scanning y push protection habilitados; resultados revisados sin hallazgos abiertos en la verificación de la subfase 0.2.
+- Protección de `main` verificada con rechazo real de push directo y force-push; detección de un secreto ficticio en CI y recuperación de un fallo de CI documentadas en el cierre de 0.2.
