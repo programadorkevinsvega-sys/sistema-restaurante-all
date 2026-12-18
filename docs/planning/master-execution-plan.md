@@ -143,6 +143,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Puerta:** arquitectura y ownership consistentes en todos los documentos normativos; no hay contradicciones abiertas.
 
+**Cierre documental de 0.1:** alcanzado el 2026-12-17; evidencia en [registro de cierre de la subfase 0.1](../architecture/phase-0.1-closure-record.md). No acredita implementación de producto.
+
 ### 0.2 — Gobernanza documental y desarrollo seguro
 
 #### Tareas
