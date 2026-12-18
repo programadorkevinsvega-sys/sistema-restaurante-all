@@ -72,6 +72,10 @@ jobs:
         run: |
           python scripts/docs/check_markdown_links.py --base-ref "$BASE_REF" --head-ref "$HEAD_REF"
 
+      - name: Validate Phase 0.1 ownership and contract catalogs
+        run: |
+          python3 scripts/docs/check_phase_0_1_ownership.py
+
       - name: Scan changed commits for secrets
         env:
           BASE_REF: ${{ steps.range.outputs.base }}

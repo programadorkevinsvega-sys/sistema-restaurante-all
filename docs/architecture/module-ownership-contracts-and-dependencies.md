@@ -1,8 +1,9 @@
 # Matriz de ownership, contratos y dependencias
 
-**Estado:** diseño documental de la subfase 0.1; no representa implementación.  
-**Ámbito:** los 20 módulos canónicos y los cuatro procesos de Restaurant OS.  
-**Fuentes normativas:** ADR-0001, ADR-0002, ADR-0005, ADR-0007, ADR-0008 y ADR-0009; `requisitos.md`; estándares de arquitectura.
+**Estado:** cierre documental de la subfase 0.1; no representa implementación de producto.\
+**Ámbito:** los 20 módulos canónicos y los cuatro procesos de Restaurant OS.\
+**Fuentes normativas:** ADR-0001, ADR-0002, ADR-0005, ADR-0007, ADR-0008 y ADR-0009; `requisitos.md`; estándares de arquitectura.\
+**Evidencia de cierre:** [Registro de cierre de la subfase 0.1](./phase-0.1-closure-record.md).
 
 ## 1. Propósito y precedencia
 
@@ -27,36 +28,36 @@ Los schemas indicados se corresponden con los nombres observados en las migracio
 
 Para cada módulo:
 
-- El rol PostgreSQL debe ser dedicado y limitado a su schema. Se separan las identidades de migración y runtime; los nombres físicos de esos roles deben fijarse en el diseño operativo de PostgreSQL, sin inventarlos en este catálogo.
+- El rol PostgreSQL es dedicado y limitado a su schema. Se separan las identidades de migración y runtime: `<schema>_migrator` y `<schema>_runtime`, conforme al [diseño de PostgreSQL HA](./postgresql-ha-design.md). Los nombres quedan registrados en la tabla; su provisión no forma parte de esta subfase.
 - El historial SQLx es exclusivo y schema-qualified: `<schema>._sqlx_migrations`.
 - La ruta canónica para migraciones nuevas es `backend/<backend-propietario>/modules/<modulo>/migrations/`. Los archivos listados como históricos permanecen en `migrations/` y no se mueven ni reescriben en esta subfase.
 - El crate público Rust del módulo vive en `backend/<backend-propietario>/modules/<modulo>/contracts/`.
 - La fuente Protobuf vive en `contracts/protobuf/<backend-propietario>/<modulo>/v1/`; Protobuf define contratos gRPC, no reemplaza el contrato público local.
 
-| Módulo | Proceso propietario | Schema histórico | Migración(es) histórica(s) | Historial SQLx objetivo |
-|---|---|---|---|---|
-| PLATFORM | Admin Platform Backend | `platform` | `modulo_0_admin_plataforma_postgresql.sql` | `platform._sqlx_migrations` |
-| IDENTITY | Public Backend | `identity` | `modulo_2_identity_usuarios_seguridad_postgresql.sql` | `identity._sqlx_migrations` |
-| ORGANIZATION | Public Backend | `organization` | `modulo_1_organization_postgresql.sql` | `organization._sqlx_migrations` |
-| CATALOG | Public Backend | `catalog` | `modulo_3_catalog_postgresql.sql` | `catalog._sqlx_migrations` |
-| SALES | Public Backend | `sales` | `modulo_4_sales_postgresql.sql` | `sales._sqlx_migrations` |
-| PAYMENTS | Public Backend | `payments` | `modulo_10_payments_postgresql.sql` | `payments._sqlx_migrations` |
-| CASH | Public Backend | `cash` | `modulo_11_cash_postgresql.sql` | `cash._sqlx_migrations` |
-| KITCHEN | Public Backend | `kitchen` | `modulo_5_kitchen_postgresql.sql` | `kitchen._sqlx_migrations` |
-| INVENTORY | Public Backend | `inventory` | `modulo_6_inventory_postgresql.sql` | `inventory._sqlx_migrations` |
-| PROCUREMENT | Public Backend | `procurement` | `modulo_7_procurement_postgresql.sql`; `modulo_9_procurement_operaciones_postgresql.sql` | `procurement._sqlx_migrations` |
-| PRODUCTION | Public Backend | `production` | `modulo_8_production_postgresql.sql` | `production._sqlx_migrations` |
-| BILLING | Public Backend | `billing` | `modulo_15_billing_postgresql.sql` | `billing._sqlx_migrations` |
-| FINANCE | Public Backend | `finance` | `modulo_14_finance_postgresql.sql` | `finance._sqlx_migrations` |
-| WORKFORCE | Public Backend | `workforce` | `modulo_13_workforce_postgresql.sql` | `workforce._sqlx_migrations` |
-| CUSTOMERS | Public Backend | `customers` | `modulo_12_customers_postgresql.sql` | `customers._sqlx_migrations` |
-| INTEGRATIONS | Public Backend | `integrations` | `modulo_17_integrations_postgresql.sql` | `integrations._sqlx_migrations` |
-| AUTOMATION | Public Backend | `automation` | `modulo_16_automation_postgresql.sql` | `automation._sqlx_migrations` |
-| ANALYTICS | Public Backend | `analytics` | `modulo_18_analytics_postgresql.sql` | `analytics._sqlx_migrations` |
-| AUDIT | Public Backend | `audit` | `modulo_19_audit_postgresql.sql` | `audit._sqlx_migrations` |
-| REPORTING | Public Backend | `reporting` | `modulo_20_reporting_postgresql.sql` | `reporting._sqlx_migrations` |
+| Módulo | Proceso propietario | Schema histórico | Rol migración | Rol runtime | Migración(es) histórica(s) | Historial SQLx objetivo |
+|---|---|---|---|---|---|---|
+| PLATFORM | Admin Platform Backend | `platform` | `platform_migrator` | `platform_runtime` | `modulo_0_admin_plataforma_postgresql.sql` | `platform._sqlx_migrations` |
+| IDENTITY | Public Backend | `identity` | `identity_migrator` | `identity_runtime` | `modulo_2_identity_usuarios_seguridad_postgresql.sql` | `identity._sqlx_migrations` |
+| ORGANIZATION | Public Backend | `organization` | `organization_migrator` | `organization_runtime` | `modulo_1_organization_postgresql.sql` | `organization._sqlx_migrations` |
+| CATALOG | Public Backend | `catalog` | `catalog_migrator` | `catalog_runtime` | `modulo_3_catalog_postgresql.sql` | `catalog._sqlx_migrations` |
+| SALES | Public Backend | `sales` | `sales_migrator` | `sales_runtime` | `modulo_4_sales_postgresql.sql` | `sales._sqlx_migrations` |
+| PAYMENTS | Public Backend | `payments` | `payments_migrator` | `payments_runtime` | `modulo_10_payments_postgresql.sql` | `payments._sqlx_migrations` |
+| CASH | Public Backend | `cash` | `cash_migrator` | `cash_runtime` | `modulo_11_cash_postgresql.sql` | `cash._sqlx_migrations` |
+| KITCHEN | Public Backend | `kitchen` | `kitchen_migrator` | `kitchen_runtime` | `modulo_5_kitchen_postgresql.sql` | `kitchen._sqlx_migrations` |
+| INVENTORY | Public Backend | `inventory` | `inventory_migrator` | `inventory_runtime` | `modulo_6_inventory_postgresql.sql` | `inventory._sqlx_migrations` |
+| PROCUREMENT | Public Backend | `procurement` | `procurement_migrator` | `procurement_runtime` | `modulo_7_procurement_postgresql.sql`; `modulo_9_procurement_operaciones_postgresql.sql` | `procurement._sqlx_migrations` |
+| PRODUCTION | Public Backend | `production` | `production_migrator` | `production_runtime` | `modulo_8_production_postgresql.sql` | `production._sqlx_migrations` |
+| BILLING | Public Backend | `billing` | `billing_migrator` | `billing_runtime` | `modulo_15_billing_postgresql.sql` | `billing._sqlx_migrations` |
+| FINANCE | Public Backend | `finance` | `finance_migrator` | `finance_runtime` | `modulo_14_finance_postgresql.sql` | `finance._sqlx_migrations` |
+| WORKFORCE | Public Backend | `workforce` | `workforce_migrator` | `workforce_runtime` | `modulo_13_workforce_postgresql.sql` | `workforce._sqlx_migrations` |
+| CUSTOMERS | Public Backend | `customers` | `customers_migrator` | `customers_runtime` | `modulo_12_customers_postgresql.sql` | `customers._sqlx_migrations` |
+| INTEGRATIONS | Public Backend | `integrations` | `integrations_migrator` | `integrations_runtime` | `modulo_17_integrations_postgresql.sql` | `integrations._sqlx_migrations` |
+| AUTOMATION | Public Backend | `automation` | `automation_migrator` | `automation_runtime` | `modulo_16_automation_postgresql.sql` | `automation._sqlx_migrations` |
+| ANALYTICS | Public Backend | `analytics` | `analytics_migrator` | `analytics_runtime` | `modulo_18_analytics_postgresql.sql` | `analytics._sqlx_migrations` |
+| AUDIT | Public Backend | `audit` | `audit_migrator` | `audit_runtime` | `modulo_19_audit_postgresql.sql` | `audit._sqlx_migrations` |
+| REPORTING | Public Backend | `reporting` | `reporting_migrator` | `reporting_runtime` | `modulo_20_reporting_postgresql.sql` | `reporting._sqlx_migrations` |
 
-La ubicación de cada crate de contrato y de cada fuente Protobuf se obtiene aplicando las rutas canónicas anteriores al backend y módulo de la fila. No se crean aquí manifests, crates, archivos Protobuf, schemas, roles ni migraciones.
+Los roles `backup_reader`, `monitoring_reader` y `replication_user` son roles de sistema del diseño de PostgreSQL HA, no roles de módulo. La ubicación de cada crate de contrato y de cada fuente Protobuf se obtiene aplicando las rutas canónicas anteriores al backend y módulo de la fila. No se crean aquí manifests, crates, archivos Protobuf, schemas, roles ni migraciones.
 
 ## 4. Catálogo y ownership de contratos/eventos
 
@@ -85,7 +86,59 @@ No se inventa un grafo de dependencias ni un inventario de eventos futuros. Cada
 
 Los nombres de eventos sugeridos en comentarios de migraciones históricas son pistas de diseño, no contratos aprobados ni autorización para publicar eventos.
 
+### 4.1 Catálogo inicial de contratos públicos
+
+Las rutas siguientes son objetivos de diseño; no existen todavía crates, fuentes Protobuf ni operaciones implementadas. Cada módulo mantiene su crate público y su fuente Protobuf versionada; las operaciones concretas se incorporan cuando exista un caso de uso aprobado.
+
+| Módulo | Proceso propietario | Ruta objetivo del crate público | Ruta objetivo Protobuf | Operaciones aprobadas |
+|---|---|---|---|---|
+| PLATFORM | Admin Platform Backend | `backend/admin-platform-backend/modules/platform/contracts/` (`platform-contracts`) | `contracts/protobuf/admin-platform-backend/platform/v1/` | Ninguna todavía |
+| IDENTITY | Public Backend | `backend/public-backend/modules/identity/contracts/` (`identity-contracts`) | `contracts/protobuf/public-backend/identity/v1/` | Ninguna todavía |
+| ORGANIZATION | Public Backend | `backend/public-backend/modules/organization/contracts/` (`organization-contracts`) | `contracts/protobuf/public-backend/organization/v1/` | Ninguna todavía |
+| CATALOG | Public Backend | `backend/public-backend/modules/catalog/contracts/` (`catalog-contracts`) | `contracts/protobuf/public-backend/catalog/v1/` | Ninguna todavía |
+| SALES | Public Backend | `backend/public-backend/modules/sales/contracts/` (`sales-contracts`) | `contracts/protobuf/public-backend/sales/v1/` | Ninguna todavía |
+| PAYMENTS | Public Backend | `backend/public-backend/modules/payments/contracts/` (`payments-contracts`) | `contracts/protobuf/public-backend/payments/v1/` | Ninguna todavía |
+| CASH | Public Backend | `backend/public-backend/modules/cash/contracts/` (`cash-contracts`) | `contracts/protobuf/public-backend/cash/v1/` | Ninguna todavía |
+| KITCHEN | Public Backend | `backend/public-backend/modules/kitchen/contracts/` (`kitchen-contracts`) | `contracts/protobuf/public-backend/kitchen/v1/` | Ninguna todavía |
+| INVENTORY | Public Backend | `backend/public-backend/modules/inventory/contracts/` (`inventory-contracts`) | `contracts/protobuf/public-backend/inventory/v1/` | Ninguna todavía |
+| PROCUREMENT | Public Backend | `backend/public-backend/modules/procurement/contracts/` (`procurement-contracts`) | `contracts/protobuf/public-backend/procurement/v1/` | Ninguna todavía |
+| PRODUCTION | Public Backend | `backend/public-backend/modules/production/contracts/` (`production-contracts`) | `contracts/protobuf/public-backend/production/v1/` | Ninguna todavía |
+| BILLING | Public Backend | `backend/public-backend/modules/billing/contracts/` (`billing-contracts`) | `contracts/protobuf/public-backend/billing/v1/` | Ninguna todavía |
+| FINANCE | Public Backend | `backend/public-backend/modules/finance/contracts/` (`finance-contracts`) | `contracts/protobuf/public-backend/finance/v1/` | Ninguna todavía |
+| WORKFORCE | Public Backend | `backend/public-backend/modules/workforce/contracts/` (`workforce-contracts`) | `contracts/protobuf/public-backend/workforce/v1/` | Ninguna todavía |
+| CUSTOMERS | Public Backend | `backend/public-backend/modules/customers/contracts/` (`customers-contracts`) | `contracts/protobuf/public-backend/customers/v1/` | Ninguna todavía |
+| INTEGRATIONS | Public Backend | `backend/public-backend/modules/integrations/contracts/` (`integrations-contracts`) | `contracts/protobuf/public-backend/integrations/v1/` | Ninguna todavía |
+| AUTOMATION | Public Backend | `backend/public-backend/modules/automation/contracts/` (`automation-contracts`) | `contracts/protobuf/public-backend/automation/v1/` | Ninguna todavía |
+| ANALYTICS | Public Backend | `backend/public-backend/modules/analytics/contracts/` (`analytics-contracts`) | `contracts/protobuf/public-backend/analytics/v1/` | Ninguna todavía |
+| AUDIT | Public Backend | `backend/public-backend/modules/audit/contracts/` (`audit-contracts`) | `contracts/protobuf/public-backend/audit/v1/` | Ninguna todavía |
+| REPORTING | Public Backend | `backend/public-backend/modules/reporting/contracts/` (`reporting-contracts`) | `contracts/protobuf/public-backend/reporting/v1/` | Ninguna todavía |
+
+### 4.2 Catálogo inicial de eventos
+
+El catálogo inicial aprobado en la subfase 0.9 se registra aquí con su productor y consumidores iniciales. La especificación de envelope, versionado y fallback está en [Contratos de eventos y fallback seguro](./event-contracts.md). Ningún evento está implementado o publicado en 0.1.
+
+| Evento | Subject | Productor propietario | Consumidores iniciales |
+|---|---|---|---|
+| `tenant.created.v1` | `prod.platform.tenant.tenant.created.v1` | PLATFORM | IDENTITY, ORGANIZATION |
+| `tenant.suspended.v1` | `prod.platform.tenant.tenant.suspended.v1` | PLATFORM | IDENTITY |
+| `user.created.v1` | `prod.public.identity.user.created.v1` | IDENTITY | AUDIT |
+| `user.role_assigned.v1` | `prod.public.identity.user.role_assigned.v1` | IDENTITY | AUDIT |
+| `order.created.v1` | `prod.public.sales.order.created.v1` | SALES | INVENTORY, KITCHEN, AUDIT |
+| `payment.captured.v1` | `prod.public.payments.payment.captured.v1` | PAYMENTS | SALES, BILLING, AUDIT |
+| `inventory.adjustment.v1` | `prod.public.inventory.inventory.adjustment.v1` | INVENTORY | AUDIT |
+| `cache.invalidate.catalog.v1` | `prod.public.cache.invalidate.catalog.v1` | CATALOG | Worker invalidación CATALOG |
+
+Las suscripciones del catálogo inicial no habilitan aún código consumidor ni dependencias funcionales síncronas. Cada evento nuevo requiere productor propietario, caso de uso, consumidores explícitos, contrato versionado y pruebas de compatibilidad; no se infieren eventos a partir de migraciones históricas.
+
 ## 5. Matriz de dependencias permitidas y prohibidas
+
+### Matriz de dependencias funcionales registradas
+
+No existe todavía una dependencia funcional entre módulos aprobada en esta subfase. Toda dependencia futura se registra aquí antes de implementarse, con caso de uso y contrato del proveedor; una relación de hecho o una carpeta compartida no la habilita.
+
+| Consumidor | Proveedor | Caso de uso | Contrato | Justificación | Estado |
+|---|---|---|---|---|---|
+| — | — | Ninguna dependencia funcional entre módulos aprobada en 0.1 | — | — | No habilitada |
 
 ### Permitidas
 
@@ -124,15 +177,25 @@ Antes de aceptar un cambio de arquitectura, contrato o dependencia, verificar:
 - [ ] Los cambios de ownership o desviaciones cuentan con ADR Proposed y aprobación antes de implementarse.
 - [ ] La documentación, índices y referencias cruzadas quedan sincronizados.
 
-## 7. Límites y pendientes de esta subfase
+## 7. Proceso de revisión de cambios de arquitectura y desviaciones
 
-- Los nombres exactos de roles PostgreSQL y su provisión se concretarán en el diseño operativo de datos/infraestructura; este documento exige roles separados y dedicados, pero no declara que existan.
+1. **Identificar el alcance:** módulos, procesos, fronteras, schemas, roles, contratos, eventos y ADR afectados; indicar si el cambio es nuevo o una desviación.
+2. **Verificar la decisión vigente:** comparar con `requisitos.md`, ADR Accepted y este catálogo. Un cambio de ownership, una capacidad compartida o una nueva dependencia requiere ADR Proposed y aprobación antes de implementar; no se aprueba por inferencia.
+3. **Actualizar los artefactos de 0.1 en el mismo cambio:** matriz de ownership y persistencia, catálogo de contratos/eventos, matriz de dependencias justificadas, checklist y referencias cruzadas afectadas.
+4. **Demostrar las fronteras:** el proveedor conserva contrato, schema y datos; el consumidor usa únicamente contrato público; no se admiten FKs, joins, consultas, imports internos ni credenciales entre módulos o BFF/backend.
+5. **Ejecutar la validación:** `python3 scripts/docs/check_phase_0_1_ownership.py`, revisión Markdown, enlaces/anclas y demás CI del PR. El resultado y las excepciones justificadas se registran en el PR y, si cambia el cierre, en el registro de cierre correspondiente.
+6. **Revisar y aprobar:** el propietario del producto o autoridad delegada decide la aceptación; los Code Owners revisan cuando el Ruleset o branch protection lo exija. La evidencia de la revisión queda en el PR.
+7. **Cerrar la desviación:** solo tras aprobación y CI verde; si una regla Accepted entra en conflicto, se propone ADR y se espera decisión explícita antes de continuar.
+
+## 8. Límites y pendientes de esta subfase
+
+- Los roles PostgreSQL objetivo están registrados en la tabla y se rigen por el [diseño de PostgreSQL HA](./postgresql-ha-design.md); su provisión, permisos efectivos y pruebas en instancia no están acreditados por este cierre documental.
 - La topología de cuatro procesos y ownership están aceptados documentalmente; los cuatro binarios y sus despliegues no se consideran implementados por este catálogo.
-- Los contratos Protobuf, contratos Rust y esquemas de eventos concretos se crearán con las tareas de implementación autorizadas; este catálogo no los inventa ni los genera.
+- Los contratos Protobuf, contratos Rust y esquemas de eventos concretos se crearán con las tareas de implementación autorizadas; este catálogo registra ubicaciones y catálogo inicial, pero no genera fuentes ni operaciones.
 - La existencia de migraciones SQL históricas no autoriza moverlas, reescribirlas ni ejecutarlas.
-- Esta subfase no implementa código, crates, endpoints, CI, infraestructura, roles, schemas ni migraciones.
+- Esta subfase no implementa código de producto, crates, endpoints, infraestructura, roles, schemas ni migraciones; solo incorpora validación documental automatizada.
 
-## 8. Referencias normativas
+## 9. Referencias normativas
 
 - [ADR-0001: Ownership PostgreSQL y migraciones por módulo](../adr/0001-postgres-module-ownership-and-migrations.md)
 - [ADR-0002: OpenAPI, Protobuf y código generado](../adr/0002-openapi-protobuf-generated-clients.md)
