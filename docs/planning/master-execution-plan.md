@@ -160,7 +160,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mantener secretos fuera de repositorio, logs, imágenes y artefactos.
 
 **Dependencias:** 0.1.  
-**Documentos/ADR:** ADR-0020, ADR-0024; [Gobernanza del repositorio y contribución segura](../engineering/repository-governance-and-secure-contribution.md); [Configuración de protección de main](../engineering/github-protection-setup.md); [Estándar de calidad documental](../engineering/documentation-quality-and-security-standard.md); [Reglas de implementación](../engineering/implementation-rules.md).  
+**Documentos/ADR:** ADR-0020, ADR-0024; [Gobernanza del repositorio y contribución segura](../engineering/repository-governance-and-secure-contribution.md); [Configuración de protección de main](../engineering/github-protection-setup.md); [Matriz de permisos de repositorio y CI](../engineering/repository-permissions-matrix.md); [Estándar de calidad documental](../engineering/documentation-quality-and-security-standard.md); [Reglas de implementación](../engineering/implementation-rules.md); [Cierre documental de 0.2](../engineering/phase-0.2-closure-record.md).
 
 #### Entregables
 
@@ -183,6 +183,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - CODEOWNERS no se presenta como enforcement si no hay reglas que exijan la revisión.
 
 **Puerta:** reglas verificadas en GitHub y evidencia conservada; no basta con documentación.
+
+**Cierre documental de 0.2:** evidencia completa y probada el 2026-12-17/18 en [registro de cierre de la subfase 0.2](../engineering/phase-0.2-closure-record.md); integrado mediante [PR #60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60). No acredita despliegue productivo, SCA/SBOM/firma de artefactos ni revisión independiente (RR-007/RR-013 permanecen abiertos).
 
 ### 0.3 — Modelo de amenazas y requisitos de seguridad
 

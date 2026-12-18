@@ -1,8 +1,8 @@
 # Matriz amenaza / control / fase / evidencia
 
 **Estado:** vigente
-**Versión:** 1.1
-**Fecha:** 2026-11-25
+**Versión:** 1.2
+**Fecha:** 2026-12-17
 **Fase:** 0.3
 **Fuente de amenazas:** [Modelo de amenazas](./threat-model.md)
 **Riesgos residuales:** [Registro de riesgos residuales](./residual-risk-register.md)
@@ -43,7 +43,8 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 | T-02 | Validación y recálculo de precios/descuentos en backend propietario; BFF no modifica reglas de negocio | Preventivo | 0.5 | ADR-0019, ADR-0020 | Diseñado | — |
 | T-03 | Outbox/Inbox con idempotencia; ACK explícito; rechazo de mensajes sin ID único o firma | Preventivo | 0.6 | ADR-0003, ADR-0013 | Diseñado | — |
 | T-04 | Validación de tipo MIME, extensión, tamaño y contenido en uploads; antivirus/sandbox cuando aplique | Preventivo | 0.7 | ADR-0027 | Diseñado | — |
-| T-05 | Acciones fijadas a SHA en CI; lockfile comprometido = bloqueo de pipeline; firma de artefactos | Preventivo | 0.2 | ADR-0024 | Diseñado | — |
+| T-05 | Acciones de CI fijadas a SHA y restringidas a GitHub-owned; `Cargo.lock` versionado y verificado con `--locked` en check/tests | Preventivo | 0.2 | ADR-0024 | En implementación | `.github/workflows/documentation-security.yml`, `rust-workspace.yml`, `.github/workflows/phase-0-4-database-security.yml`; `sha_pinning_required: true`, `allowed_actions: selected`; falta SCA/SBOM y firma de artefactos |
+| T-05 | SCA/SBOM, verificación de integridad/procedencia y firma de artefactos en build/release | Preventivo | 0.7; 10.5 / F.6 | ADR-0024 | Diseñado | No existe pipeline de build/release; RR-013 |
 
 ## Repudio
 
@@ -62,7 +63,8 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 | D-02 | RBAC + ABAC evaluado en módulo propietario; sin autorización delegada al BFF | Preventivo | 0.4 | ADR-0021 | Diseñado | — |
 | D-03 | Logs sin contraseñas, tokens, datos de pago ni payload personal; redacción automática | Preventivo | 0.8 | ADR-0015, ADR-0026 | Diseñado | — |
 | D-04 | Rate limiting por actor y tenant en exportaciones y reportes; paginación obligatoria; alerta por volumen anómalo | Preventivo/Detectivo | 0.5 | ADR-0025 | Diseñado | — |
-| D-05 | Escaneo Gitleaks en el workflow documental para detectar secretos versionados | Detectivo | 0.2 | ADR-0024 | Implementado | `.github/workflows/documentation-security.yml`; ejecuciones exitosas PR #33, #45 y #46 y merge de #46 |
+| D-05 | Escaneo Gitleaks en el workflow documental para detectar secretos versionados | Detectivo | 0.2 | ADR-0024 | Implementado | `.github/workflows/documentation-security.yml`; ejecuciones exitosas PR #59 y check `Markdown and secret validation` obligatorio en Ruleset `protect-main` (2026-12-17) |
+| D-05 | Secret scanning y push protection del repositorio; alertas de vulnerabilidades y actualizaciones Dependabot | Detectivo/Preventivo | 0.2 | ADR-0024 | Implementado | Configuración verificada 2026-12-17: secret scanning y push protection habilitados; vulnerability alerts, Dependabot security updates y version updates activos; patrones no proveedor y validity checks deshabilitados |
 | D-05 | Gestor externo, identidades separadas, rotación, revocación y protección de secretos operativos | Preventivo/Correctivo | 0.7 | ADR-0023, ADR-0024 | Diseñado | No existe evidencia de gestor externo configurado; RR-004 |
 | D-06 | Tokens PSP en lugar de datos de tarjeta; sin almacenamiento de PAN; flujo PCI delegado a proveedor | Preventivo | Fase 2 | ADR-0020 | Diseñado | — |
 | D-07 | Validación y lista de destinos permitidos para URLs controladas por usuario; sin fetch de URLs arbitrarias | Preventivo | 0.5 | ADR-0019, ADR-0025 | Diseñado | — |
@@ -85,7 +87,8 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 | E-02 | Separación de identidad entre operador de plataforma y administrador de tenant; PLATFORM no comparte sesión con módulos de negocio | Preventivo | 0.4 | ADR-0021 | Diseñado | — |
 | E-03 | DTO específicos por operación; rechazo de campos desconocidos en escrituras HTTP; sin mass assignment | Preventivo | 0.5 | ADR-0019 | Diseñado | — |
 | E-04 | Workers validan contexto de tenant y actor antes de ejecutar operación; rechazo sin contexto válido | Preventivo | 0.4 | ADR-0021 | Diseñado | — |
-| E-05 | Permisos mínimos del workflow documental; el job declara `contents: read` y no requiere permisos de escritura | Preventivo | 0.2 | ADR-0024 | Implementado | `.github/workflows/documentation-security.yml`; configuración del workflow revisada |
+| E-05 | Acciones permitidas solo GitHub-owned y fijadas a SHA | Preventivo | 0.2 | ADR-0024 | Implementado | Configuración verificada 2026-12-17: `allowed_actions: selected`, `github_owned_allowed: true`, `sha_pinning_required: true`; ver [matriz de permisos](../engineering/repository-permissions-matrix.md) |
+| E-05 | Permisos mínimos de workflows: `contents: read` por defecto y sin secretos de Actions/Dependabot | Preventivo | 0.2 | ADR-0024 | Implementado | Configuración verificada 2026-12-17: `default_workflow_permissions: read`, `can_approve_pull_request_reviews: false`, 0 secretos, 0 environments, 0 deploy keys; `.github/workflows/documentation-security.yml` y demás workflows con `contents: read` |
 | E-05 | Environments de producción, identidad de despliegue temporal y gates de publicación | Preventivo | Fase de despliegue / 10.5 / F.6 | ADR-0024 | Diseñado | No existe workflow de despliegue productivo que permita verificar estos controles; no se afirma que estén configurados |
 | E-06 | CSP estricta; cookies HttpOnly y Secure; tokens no accesibles desde JS cuando sea posible | Preventivo | 0.4 | ADR-0022 | Diseñado | — |
 | E-07 | SameSite en cookies; CSRF token o verificación de origen en operaciones de estado | Preventivo | 0.4 | ADR-0022 | Diseñado | — |
@@ -134,7 +137,7 @@ Los siguientes criterios completan la dimensión de prueba de la matriz. Son esp
 | S-06, E-08 | Dispositivo no enrolado, revocado, reasignado o con credencial inválida: sincronización y administración rechazadas; cada acción administrativa queda auditada. |
 | T-01, T-02, E-03 | Payload de inyección, precio/descuento manipulado y campos internos/tenant/rol desconocidos: consulta segura, recálculo en backend y rechazo de mass assignment. |
 | T-04, DS-03, D-09 | Archivo con MIME falso, contenido no permitido, traversal, tamaño excesivo y URL no autorizada: cuarentena/rechazo; descarga sin autorización denegada. |
-| T-05, D-05, E-05 | Secreto de prueba detectado bloquea CI; workflow no obtiene permisos no declarados; no se expone secreto productivo a PR. La protección de despliegue se valida cuando exista workflow/environment real. |
+| T-05, D-05, E-05 | Secreto de prueba detectado bloquea CI; workflow no obtiene permisos no declarados; no se expone secreto productivo a PR. La protección de despliegue se valida cuando exista workflow/environment real. Verificado 0.2: PR #63 bloqueó una API key ficticia de alta entropía; PR #60 con checks verdes; push directo/force-push a `main` rechazados; un workflow dummy `write-all` no fue bloqueado automáticamente y se cerró sin fusionar (la revisión propia es el control). Detalle en [cierre 0.2](../engineering/phase-0.2-closure-record.md). |
 | T-06, R-04, DOM-06 | Modificar, borrar, reordenar o repetir una operación local/venta: integridad y secuencia detectadas; servidor deduplica, reconcilia precio/impuesto/stock/pago según reglas explícitas y deja evidencia de conflicto/gap sin aplicar dos veces el efecto. |
 | T-07 | Solicitar recurso cacheado con tenant, usuario o permiso distinto: no se devuelve dato ajeno; cambio de permisos/versiones invalida o evita reutilización de entrada obsoleta. |
 | T-08, D-10, DS-07 | Alterar copia/snapshot o usar credencial runtime para borrar/leer backup: operación denegada o integridad detectada; restauración de prueba cumple RPO/RTO aprobado y reconciliación. |

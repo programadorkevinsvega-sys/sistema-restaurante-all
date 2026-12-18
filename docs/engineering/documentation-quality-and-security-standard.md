@@ -17,6 +17,7 @@ Toda afirmación técnica debe estar respaldada por código, configuración, con
 ## 2. Alcance y estructura documental
 
 Este estándar se aplica a:
+
 - README raíz y README de directorios/componentes.
 - Los cuatro procesos independientes: Admin Platform Backend, Admin BFF, Public BFF y Public Backend.
 - Los módulos y sus crates de implementación y contratos.
@@ -33,6 +34,7 @@ El README resume y enlaza fuentes normativas; no copia ADR, requisitos ni están
 ## 3. Exactitud y evidencia
 
 Está prohibido:
+
 - Inventar funcionalidades, endpoints, comandos, variables, dependencias, versiones o integraciones.
 - Presentar ejemplos o pseudocódigo como implementación funcional.
 - Declarar pruebas, compilaciones, CI, despliegues o infraestructura como exitosos/activos sin evidencia verificable.
@@ -47,6 +49,7 @@ Los ejemplos deben ser válidos para el stack y las versiones comprobadas. Si so
 ## 4. Coherencia con la arquitectura de Restaurant OS
 
 Toda documentación debe respetar la topología de cuatro procesos independientes:
+
 1. Admin Platform Backend: propietario de PLATFORM.
 2. Admin BFF: proceso separado de composición y exposición HTTP.
 3. Public BFF: proceso separado de composición y exposición HTTP.
@@ -65,6 +68,7 @@ Si se detecta una contradicción con una decisión aceptada, identificarla y res
 ### 5.1 Información prohibida
 
 No incluir en documentación, ejemplos, capturas, logs o artefactos versionados:
+
 - Contraseñas, tokens, API keys, secretos JWT, claves privadas o credenciales SSH/TLS.
 - Credenciales reales de PostgreSQL, Redis, NATS, cloud, Vault u otros proveedores.
 - DSN/connection strings reales, cookies, refresh tokens o URLs firmadas temporales.
@@ -78,6 +82,7 @@ Documentar tecnologías y arquitectura general sí está permitido. Los ejemplos
 ### 5.2 Variables de entorno
 
 Solo documentar variables que el código/configuración realmente consuma. Para cada variable aplicable, indicar:
+
 - Nombre exacto y componente consumidor.
 - Finalidad.
 - Si es obligatoria u opcional.
@@ -90,6 +95,7 @@ Un `.env.example` debe estar libre de secretos y sincronizado con el código. Nu
 ### 5.3 Exposición detectada
 
 Si se encuentra un secreto:
+
 1. No repetirlo en commits, comentarios, PR, ejemplos ni reportes.
 2. Detener la publicación y tratarlo como posible exposición.
 3. Informar el tipo de archivo/ubicación sin reproducir el valor.
@@ -101,6 +107,7 @@ No intentar reescribir historial, revocar credenciales ni cambiar secretos sin a
 ## 6. Clasificación documental
 
 La clasificación depende de la sensibilidad y de los permisos reales del repositorio/ubicación:
+
 - **Pública:** información expresamente aprobada para usuarios externos; descripción del producto, guías públicas y ejemplos seguros.
 - **Interna:** ADR, arquitectura detallada, contratos internos, modelos, flujos técnicos y guías para colaboradores autorizados.
 - **Restringida:** runbooks sensibles, recuperación, incidentes, accesos operativos, topologías privadas y configuraciones de infraestructura.
@@ -110,6 +117,7 @@ No asumir que un archivo es público o privado por su nombre. No guardar secreto
 ## 7. README raíz
 
 El README raíz es el punto de entrada del repositorio y debe ofrecer una visión breve y honesta. Cuando se cree o actualice, incluir únicamente información aplicable y verificable:
+
 1. Nombre y propósito del proyecto.
 2. Estado real y alcance actual.
 3. Arquitectura general y cuatro procesos.
@@ -132,6 +140,7 @@ Los badges son opcionales. Solo se admiten si su fuente es real, accesible y vig
 ## 8. README de componentes
 
 Adaptar la estructura al propósito del componente. Cuando aplique, documentar:
+
 - Identificación: nombre, tipo, responsabilidad y ubicación.
 - Descripción: qué es, qué problema resuelve y qué no es responsable de hacer.
 - Capacidades: estados de implementación con evidencia.
@@ -149,6 +158,7 @@ No exigir secciones vacías. No documentar directorios futuros como existentes. 
 ## 9. Estados de implementación
 
 Usar estos estados inequívocos cuando se informe el estado de una capacidad:
+
 - `IMPLEMENTED`: implementada y verificada con evidencia adecuada.
 - `PARTIALLY_IMPLEMENTED`: existe una implementación incompleta.
 - `IN_PROGRESS`: está en desarrollo.
@@ -166,6 +176,7 @@ Todo comando documentado debe existir, corresponder al entorno descrito y tener 
 Los ejemplos de código deben ser válidos, seguros y compatibles con las APIs/versiones comprobadas. No usar credenciales reales ni pseudocódigo presentado como código ejecutable.
 
 Los enlaces deben:
+
 - Preferir rutas relativas dentro del repositorio.
 - Apuntar a archivos/rutas existentes.
 - Evitar enlaces temporales, privados o dependientes de ramas efímeras.
@@ -177,18 +188,20 @@ Los enlaces deben:
 Actualizar la documentación afectada cuando cambien responsabilidades, capacidades, contratos, endpoints, configuración, variables, dependencias, comandos, requisitos, pruebas, arquitectura, integraciones o procedimientos.
 
 Fuentes principales:
+
 - Arquitectura y decisiones: estándar de arquitectura, arquitectura de Restaurant OS y ADR aceptados.
 - Ownership y requisitos: `requisitos.md`.
 - Fases y entregables: `ROADMAP.md`.
 - HTTP/gRPC/eventos: contratos fuente correspondientes.
 - Implementación y operación: reglas vigentes y documentación del componente.
-- Gobernanza GitHub: [guía de protección de main](./github-protection-setup.md).
+- Gobernanza GitHub: [guía de protección de main](./github-protection-setup.md) y [matriz de permisos de repositorio y CI](./repository-permissions-matrix.md).
 
 El README enlaza la fuente normativa; no la reemplaza. Los documentos bajo `rules/` están marcados como históricos/superseded y no se deben reactivar ni duplicar sus reglas. Las correcciones se realizan en las fuentes vigentes.
 
 ## 12. Validación documental y CI
 
 Toda modificación documental debe revisar, según el alcance:
+
 - Sintaxis y formato Markdown.
 - Jerarquía de encabezados y estructura.
 - Enlaces y rutas internas.
@@ -205,24 +218,26 @@ Una modificación exclusivamente documental debería ejecutar validaciones docum
 
 La selección debe basarse en rutas/alcance verificables y no permitir omitir controles por etiquetar incorrectamente un cambio.
 
-**Estado actual:** este estándar define los controles deseados, pero no demuestra que exista un workflow documental, escáner de secretos o validador de enlaces. No se deben declarar activos hasta que estén implementados y sus ejecuciones sean verificables. La incorporación o modificación de workflows/scripts de CI requiere alcance y autorización explícitos; no forma parte de este documento por sí sola.
+**Estado actual (2026-12-17):** el workflow `.github/workflows/documentation-security.yml` ejecuta validación de Markdown, enlaces/anclas, coherencia de ownership de 0.1 y Gitleaks; `.github/workflows/rust-workspace.yml` valida formato, check y tests con `--locked`; `.github/workflows/phase-0-4-database-security.yml` cubre la prueba PostgreSQL/RLS según rutas. El Ruleset `protect-main` exige `Markdown and secret validation` y `Format, check and test Cargo workspace` en PRs hacia `main`; el check de base de datos es condicional por rutas. Mientras no exista selección por rutas, los PR documentales también ejecutan el check Rust obligatorio. Actions está restringido a acciones GitHub-owned con pinning por SHA y token por defecto de solo lectura. Los límites y el estado de secret scanning, Dependabot y ausencia de pipeline de despliegue están en [Matriz de permisos de repositorio y CI](./repository-permissions-matrix.md) y [Configuración efectiva de protección de main](./github-protection-setup.md).
 
 ## 13. Revisión de documentación en Pull Requests
 
 Todo PR que modifique arquitectura, capacidades, contratos, configuración, dependencias, comandos, pruebas o procedimientos debe revisar la documentación afectada.
 
 La descripción del PR debe permitir conocer:
+
 - Qué documentación cambió y por qué.
 - Qué código, configuración, contrato o decisión respalda cada afirmación.
 - Qué se verificó y con qué evidencia.
 - Qué permanece planificado, pendiente, bloqueado o no verificado.
 - Qué validaciones se ejecutaron y cuáles no.
 
-No declarar que CODEOWNERS exige revisión sin Ruleset/branch protection efectivo. No afirmar CI obligatorio sin workflow/checks configurados y verificados. La guía de protección de main documenta el estado objetivo y no prueba por sí misma que esté activo.
+No declarar que CODEOWNERS exige revisión mientras `require_code_owner_review` esté desactivado. El Ruleset `protect-main` verificado el 2026-12-17 exige PR y los dos checks obligatorios, pero mantiene 0 aprobaciones y revisión de Code Owners desactivada por el modelo solo-maintainer; no se presenta como revisión independiente. No afirmar CI obligatorio sin workflow/checks configurados y verificados; el estado efectivo se registra en [Configuración de protección de main](./github-protection-setup.md) y [Matriz de permisos](./repository-permissions-matrix.md).
 
 ## 14. Procedimiento obligatorio para agentes
 
 Antes de modificar documentación:
+
 1. Leer completo el documento que se va a cambiar.
 2. Inspeccionar el componente, código y estructura existente.
 3. Revisar manifests, configuración, scripts y pruebas relacionados.
@@ -232,6 +247,7 @@ Antes de modificar documentación:
 7. Definir el alcance exacto y los archivos afectados.
 
 Después de modificar:
+
 1. Revisar el diff completo.
 2. Validar Markdown, enlaces y rutas con herramientas disponibles.
 3. Verificar comandos, variables y afirmaciones contra fuentes reales.
@@ -245,6 +261,7 @@ No inventar validaciones ni declarar éxito sin ejecutarlas. No borrar informaci
 ## 15. Definition of Done documental
 
 Una modificación documental está terminada cuando cumple todos los criterios aplicables:
+
 - [ ] Describe el estado real y distingue implementación de planificación.
 - [ ] Respeta la arquitectura, ownership y ADR aceptados.
 - [ ] No inventa capacidades, comandos, variables, versiones o resultados.
@@ -260,6 +277,7 @@ La documentación general se considera coherente cuando los índices y referenci
 ## 16. Relación con otros estándares
 
 Este documento complementa, pero no sustituye:
+
 - [Estándar general de arquitectura](../architecture/engineering-standard.md).
 - [Arquitectura de Restaurant OS](../architecture/restaurant-os-architecture.md).
 - [Reglas de implementación](./implementation-rules.md).
