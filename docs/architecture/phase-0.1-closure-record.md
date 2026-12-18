@@ -1,6 +1,6 @@
 # Cierre documental de subfase 0.1 — arquitectura, ownership y contratos
 
-**Estado:** cierre documental aprobado; pendiente de fusión del PR de cierre.\
+**Estado:** cierre documental aprobado; pendiente de fusión del PR #59.\
 **Alcance:** consolidación y auditoría documental de arquitectura, ownership, persistencia, contratos, eventos y dependencias; no implementación técnica.\
 **Fecha de cierre documental:** 2026-12-17.\
 **Regla de SQL:** no se modifican, crean, mueven ni ejecutan migraciones, schemas, roles, tablas, políticas o consultas.
@@ -85,4 +85,4 @@ Resultado local registrado en el PR de cierre: script de ownership `OK (20 modul
 - [Requisitos](../../requisitos.md)
 - ADR-0001, ADR-0002, ADR-0005, ADR-0007, ADR-0008 y ADR-0009.
 - Antecedentes del catálogo: PR #43 y PR #45, ya fusionados.
-- PR de cierre de 0.1: pendiente de asignación al abrir el PR.
+- PR de cierre de 0.1: [#59](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/59).
