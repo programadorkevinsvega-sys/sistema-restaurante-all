@@ -1,0 +1,16 @@
+name: Phase 0.2 Permission Test
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: write-all
+
+jobs:
+  permission-test:
+    name: Controlled excessive permissions test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Execute harmless command
+        run: echo "Controlled permission test; no write operation performed."
