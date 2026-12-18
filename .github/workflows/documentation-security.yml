@@ -76,6 +76,10 @@ jobs:
         run: |
           python3 scripts/docs/check_phase_0_1_ownership.py
 
+      - name: Validate Phase 0.3 threat, control, risk and tabletop traceability
+        run: |
+          python3 scripts/docs/check_phase_0_3_security.py
+
       - name: Scan changed commits for secrets
         env:
           BASE_REF: ${{ steps.range.outputs.base }}

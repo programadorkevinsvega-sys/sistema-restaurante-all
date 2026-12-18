@@ -1,10 +1,10 @@
 # Registro de revisión de escenarios de amenazas (tabletop)
 
-**Fase:** 0.3 — Modelo de amenazas y requisitos de seguridad  
-**Estado:** walkthrough documental completado; TT-01 a TT-08 revisados y aprobados por el propietario del producto  
-**Versión:** 1.1  
-**Fecha:** 2026-11-25  
-**Alcance:** ejercicio de escritorio basado en arquitectura y ADR. No es una prueba de penetración, simulación sobre infraestructura, auditoría independiente ni evidencia de controles desplegados.  
+**Fase:** 0.3 — Modelo de amenazas y requisitos de seguridad\
+**Estado:** walkthrough documental completado; TT-01 a TT-08 revisados y aprobados por el propietario del producto\
+**Versión:** 1.2\
+**Fecha:** 2026-11-25; auditoría de trazabilidad 2026-12-18\
+**Alcance:** ejercicio de escritorio basado en arquitectura y ADR. No es una prueba de penetración, simulación sobre infraestructura, auditoría independiente ni evidencia de controles desplegados.\
 **Participantes previstos:** propietario del producto / único mantenedor. No se presupone un equipo de respuesta todavía existente.
 
 ## 1. Objetivo y método
@@ -117,6 +117,17 @@ Para cada escenario, el revisor debe responder y registrar:
 8. ¿Qué riesgo residual y tarea del plan se actualizan?
 
 **Resultado actual:** TT-01, TT-02, TT-03, TT-04, TT-05, TT-06, TT-07 y TT-08 cuentan con decisiones operativas revisadas y aprobadas por el propietario. Los ocho walkthroughs están completos. No se declara tabletop completo ni prueba técnica superada.
+
+### Cobertura y límites de la revisión
+
+| Cobertura | Resultado |
+|---|---|
+| Escenarios con walkthrough aprobado | TT-01 a TT-08 (8 de 8) |
+| Amenazas referenciadas directamente en los escenarios | 25 de las 52 amenazas del modelo |
+| Amenazas no ejercitadas en este tabletop | 27; permanecen en la matriz de control y en los riesgos residuales, y no se declaran validadas por este ejercicio |
+| Pruebas técnicas o simulaciones ejecutadas | Ninguna; las pruebas pertenecen a las subfases de implementación |
+
+La revisión de trazabilidad de 2026-12-18 no modifica las decisiones aprobadas por el propietario ni convierte escenarios no ejercitados en controles verificados. Los escenarios cubren las superficies de dispositivo/offline, aislamiento entre tenants y caché, cadena de suministro y secretos, pagos, backups, IA y abuso/saturación; la matriz conserva los criterios de prueba del resto de amenazas para las fases asignadas.
 
 ### Registro de ejecución
 

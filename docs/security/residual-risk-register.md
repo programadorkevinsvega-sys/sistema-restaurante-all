@@ -1,8 +1,8 @@
 # Registro de riesgos residuales
 
 **Estado:** vigente
-**Versión:** 1.4
-**Fecha:** 2026-12-17
+**Versión:** 1.5
+**Fecha:** 2026-12-18
 **Fase:** 0.3/0.4
 **Fuente:** [Modelo de amenazas](./threat-model.md) y [Matriz de control](./threat-control-matrix.md)
 
@@ -46,8 +46,8 @@ explícita del propietario del producto.
 
 | Campo | Valor |
 |---|---|
-| ID amenazas | D-01, D-02, E-01, E-02, E-04 |
-| Descripción | Existe DDL histórico RLS en determinados módulos/tablas, pero no se ha acreditado su aplicación ni cobertura completa; tampoco provisión de roles runtime/migrator ni lógica ejecutable RBAC/ABAC probada. |
+| ID amenazas | D-01, D-02, E-01, E-02, E-04, DOM-04, DOM-07 |
+| Descripción | Existe DDL histórico RLS en determinados módulos/tablas, pero no se ha acreditado su aplicación ni cobertura completa; tampoco provisión de roles runtime/migrator, lógica ejecutable RBAC/ABAC, aislamiento efectivo entre sucursales ni resolución confiable del ámbito del dispositivo. |
 | Motivo | Modelo y contrato en 0.4; distribución canónica de SQL, reconciliación de referencias cross-schema, roles y verificación de RLS en 0.6 y fases funcionales. |
 | Tratamiento | Mitigar: inventariar DDL sin reescribir históricos ahora; trasladar/corregir SQL mediante cambios autorizados, provisionar roles y probar RLS/autorización antes de exponer datos. |
 | Controles compensatorios | No hay base de datos en producción ni datos reales expuestos en esta etapa. |
@@ -85,8 +85,8 @@ explícita del propietario del producto.
 
 | Campo | Valor |
 |---|---|
-| ID amenazas | R-01, R-02, R-03, D-03 |
-| Descripción | No existe módulo AUDIT implementado ni plataforma de observabilidad configurada. No hay alertas, runbooks ni proceso de respuesta a incidentes operativo. |
+| ID amenazas | R-01, R-02, R-03, R-04, D-03 |
+| Descripción | No existe módulo AUDIT implementado ni plataforma de observabilidad configurada. No hay alertas, runbooks ni proceso de respuesta a incidentes operativo; la trazabilidad de sincronizaciones offline y sus conflictos aún no está implementada. |
 | Motivo | Depende de 0.8 (observabilidad, auditoría y respuesta a incidentes). |
 | Tratamiento | Mitigar: implementar auditoría, observabilidad, alertas y respuesta a incidentes en 0.8, con pruebas de detección y operación. |
 | Controles compensatorios | Ninguno operativo en esta etapa. |
@@ -94,14 +94,14 @@ explícita del propietario del producto.
 | Propietario | @programadorkevinsvega-sys |
 | Condición de revisión | Si se exponen superficies productivas antes de completar 0.8 |
 
-### RR-006 — DDoS y abuso de APIs (DS-01, DS-04)
+### RR-006 — DDoS, abuso de APIs, scraping y exportaciones (DS-01, DS-04, D-04)
 
 | Campo | Valor |
 |---|---|
-| ID amenazas | DS-01, DS-04 |
-| Descripción | No existe WAF, rate limiting ni protección DDoS configurada en ningún BFF. |
-| Motivo | Depende de 0.7 (infraestructura y red) y de la existencia de BFF desplegados. |
-| Tratamiento | Mitigar: diseñar y desplegar WAF, límites y protección DDoS en 0.7 y antes de exponer BFF en Fase 1; mantenerlos sin exposición pública hasta verificar. |
+| ID amenazas | DS-01, DS-04, D-04 |
+| Descripción | No existe WAF, rate limiting, cuotas anti-scraping ni protección DDoS configurada en ningún BFF; las exportaciones y reportes tampoco tienen límites de volumen verificados. |
+| Motivo | Depende de 0.7 (infraestructura y red), de la existencia de BFF desplegados y de los módulos de reportes/exportación. |
+| Tratamiento | Mitigar: diseñar y desplegar WAF, límites, paginación, cuotas de exportación y protección DDoS en 0.7 y antes de exponer BFF; mantenerlos sin exposición pública hasta verificar. |
 | Controles compensatorios | No hay BFF desplegado públicamente en esta etapa. |
 | Fase de cierre | 0.7 y Fase 1 (despliegue inicial de BFF) |
 | Propietario | @programadorkevinsvega-sys |
@@ -140,8 +140,8 @@ explícita del propietario del producto.
 
 | Campo | Valor |
 |---|---|
-| ID amenazas | T-08, D-09, D-10, DS-07, T-04 (parcial) |
-| Descripción | Cifrado, aislamiento, permisos, integridad y restauración de backups/objetos no están implementados ni probados en entornos reales. |
+| ID amenazas | T-04, DS-03, T-08, D-09, D-10, DS-07 |
+| Descripción | Cifrado, aislamiento, permisos, integridad, validación de archivos y restauración de backups/objetos no están implementados ni probados en entornos reales. |
 | Motivo | Depende del diseño de datos, infraestructura, almacenamiento y operación de recuperación. |
 | Tratamiento | Mitigar: implementar cifrado, aislamiento, retención, integridad y restauración probada en las fases asignadas; no almacenar datos reales ni considerar réplicas como backups. |
 | Controles compensatorios | No almacenar datos reales ni exponer buckets/objetos/backups públicamente; no considerar réplicas como backup. |
@@ -227,25 +227,41 @@ explícita del propietario del producto.
 | Propietario | @programadorkevinsvega-sys |
 | Condición de revisión | Antes de habilitar tráfico concurrente o cargas productivas. |
 
+### RR-016 — Integridad de precios, inventario y versión de recetas (DOM-01, DOM-02, DOM-05)
+
+| Campo | Valor |
+|---|---|
+| ID amenazas | DOM-01, DOM-02, DOM-05 |
+| Descripción | No existen controles implementados que restrinjan cambios de precios o ajustes de inventario a roles autorizados con auditoría, ni versionado inmutable de recetas con historial de cambios. |
+| Motivo | Requiere RBAC/ABAC y auditoría en 0.4/0.8, además de la implementación funcional de CATALOG en 2.1, INVENTORY en 4.1 y PRODUCTION en 4.2. |
+| Tratamiento | Mitigar: implementar autorización en el módulo propietario, registro de actor/valor anterior/valor nuevo en AUDIT y recetas versionadas con historial inmutable antes de habilitar esas operaciones en producción. |
+| Controles compensatorios | No existen superficies funcionales desplegadas; no se habilitan cambios de precio, ajustes de inventario ni edición de recetas productivas hasta contar con autorización, auditoría y pruebas. |
+| Fase de cierre | 0.4, 0.8, 2.1, 4.1 y 4.2; pruebas en las fases funcionales correspondientes. |
+| Propietario | @programadorkevinsvega-sys |
+| Condición de revisión | Antes de habilitar CATALOG, INVENTORY o PRODUCTION para datos reales; revisar si cambia el modelo de roles o auditoría. |
+
 ## Trazabilidad de amenazas a riesgos residuales
 
-| Amenazas | Riesgo |
+La tabla relaciona cada riesgo con las mismas amenazas declaradas en su sección. Un riesgo puede cubrir varias amenazas y una amenaza puede aparecer en más de un riesgo cuando participa de varios controles o fases.
+
+| Riesgo | Amenazas cubiertas |
 |---|---|
-| S-01, S-03, E-06, E-07 | RR-001 |
-| D-01, D-02, E-01, E-02, E-04, DOM-04, DOM-07 | RR-002; RR-008 para sincronización de dispositivo |
-| T-01, T-02, E-03, D-07 | RR-003 |
-| D-05 | RR-004 y RR-013 |
-| R-01, R-02, R-03, R-04, D-03 | RR-005; RR-008 para auditoría offline |
-| D-04, DS-01, DS-04 | RR-006; RR-010 para herramientas IA; RR-008 para sync |
-| S-02, S-04, S-05, T-03, DS-05 | RR-012 |
-| S-06, T-06, R-04, D-08, DS-06, E-08, DOM-06, DOM-07 | RR-008 |
-| T-04, DS-03, T-08, D-09, D-10, DS-07 | RR-009 |
-| D-11, E-09 | RR-010 |
-| T-07 | RR-011 |
-| T-05, E-05 técnico | RR-013 |
-| D-06, DOM-03 | RR-014 |
-| DS-02 | RR-015 |
-| DOM-01, DOM-02, DOM-05 | Se cubren en el diseño de autorización/auditoría del módulo; mantener como Diseñado hasta pruebas de sus fases funcionales. |
+| RR-001 | S-01, S-03, E-06, E-07 |
+| RR-002 | D-01, D-02, E-01, E-02, E-04, DOM-04, DOM-07 |
+| RR-003 | T-01, T-02, E-03, D-07 |
+| RR-004 | D-05 |
+| RR-005 | R-01, R-02, R-03, R-04, D-03 |
+| RR-006 | DS-01, DS-04, D-04 |
+| RR-007 | E-05 |
+| RR-008 | S-06, T-06, R-04, D-08, DS-06, E-08, DOM-06, DOM-07 |
+| RR-009 | T-04, DS-03, T-08, D-09, D-10, DS-07 |
+| RR-010 | D-11, E-09, DS-04 |
+| RR-011 | T-07 |
+| RR-012 | S-02, S-04, S-05, T-03, DS-05 |
+| RR-013 | T-05, D-05, E-05 |
+| RR-014 | D-06, DOM-03 |
+| RR-015 | DS-02 |
+| RR-016 | DOM-01, DOM-02, DOM-05 |
 
 ## Riesgos cerrados
 

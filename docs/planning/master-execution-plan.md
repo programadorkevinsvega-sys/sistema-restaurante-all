@@ -213,6 +213,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 **Criterios:** todas las superficies críticas tienen amenazas y controles asignados; no hay amenazas altas/críticas sin control asignado y riesgo residual trazable; no se declara verificado ningún control sin evidencia reproducible.  
 **Puerta:** modelo revisado, matriz trazable a riesgos y tareas concretas del plan, baseline por proceso y registro de tabletop completados; las pruebas técnicas permanecen asignadas a sus subfases de implementación.
 
+**Cierre documental de 0.3:** auditoría completada el 2026-12-18 y registrada en el [registro de cierre de la subfase 0.3](../security/phase-0.3-closure-record.md); integración en `main` mediante [PR #66](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/66). No acredita implementación de controles ni pruebas técnicas; estas permanecen asignadas a sus subfases.
+
 ### 0.4 — Identidad, autorización y aislamiento como fundamentos
 
 #### Tareas
