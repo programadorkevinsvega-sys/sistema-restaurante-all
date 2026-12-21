@@ -1,8 +1,8 @@
 # Checklist de revisión de validación
 
 **Estado:** diseño aprobado — subfase 0.5
-**Versión:** 1.0
-**Fecha:** 2026-11-25
+**Versión:** 1.1
+**Fecha:** 2026-12-21
 **Fase:** 0.5
 **Autoridad:** ADR-0019
 **Documentos relacionados:**
@@ -11,6 +11,7 @@
 - [Plantilla de contrato de entrada](./input-contract-template.md)
 - [Catálogo de errores públicos](./public-error-catalog.md)
 - [Matriz de pruebas negativas](./validation-negative-test-matrix.md)
+- [Cierre documental de la subfase 0.5](./phase-0.5-closure-record.md)
 
 ---
 
@@ -45,6 +46,8 @@ independientemente del estado del resto de las pruebas.
 - [ ] Las fechas y timestamps incluyen validación de zona horaria cuando el contrato lo requiere.
 - [ ] Los enums solo aceptan valores definidos; los desconocidos se rechazan.
 - [ ] Los campos desconocidos en escrituras HTTP se rechazan con `validation.unknown_field`.
+- [ ] Los campos conocidos de solo servidor se rechazan con `validation.readonly_field`; no se ignoran.
+- [ ] La normalización es explícita por campo y no altera contraseñas, tokens, secretos, firmas, claves de idempotencia ni IDs opacos.
 - [ ] Las colecciones tienen cardinalidad mínima y máxima validadas.
 - [ ] Los objetos anidados tienen profundidad y tamaño máximo validados.
 
@@ -52,6 +55,7 @@ independientemente del estado del resto de las pruebas.
 
 ## 4. Validación de dominio y estado
 
+- [ ] La validación no depende del frontend; BFF, backend/gRPC, workers y consumidores revalidan.
 - [ ] Las reglas de dominio se aplican en el módulo propietario; no solo en el BFF.
 - [ ] Las transiciones de estado se validan con el estado actual del recurso, dentro de transacción.
 - [ ] Las referencias a otros recursos verifican existencia y pertenencia al tenant del contexto.
@@ -66,7 +70,8 @@ independientemente del estado del resto de las pruebas.
 - [ ] El tamaño del body/payload tiene límite configurado antes de deserializar.
 - [ ] Los archivos tienen límite de tamaño, tipo y cantidad definidos y verificados sobre contenido real.
 - [ ] Las URLs suministradas por usuario tienen controles anti-SSRF cuando el servidor las consume.
-- [ ] Los filtros, cursores y parámetros de paginación tienen límites y allowlists.
+- [ ] Los filtros, operadores, ordenamiento, paginación y cursores tienen allowlists, límites y orden estable; los valores no se interpolan en SQL.
+- [ ] Las importaciones y respuestas de proveedores se tratan como entradas no confiables y se validan antes de mapear o persistir.
 - [ ] Los endpoints costosos tienen rate limiting y timeout definidos.
 
 ---
@@ -103,7 +108,7 @@ independientemente del estado del resto de las pruebas.
 
 - [ ] Existen pruebas para los casos de la matriz de pruebas negativas aplicables a esta operación.
 - [ ] Las pruebas de validación se ejecutan contra la frontera real; no contra mocks del validador.
-- [ ] Las pruebas de mass assignment verifican que los campos prohibidos son ignorados o rechazados.
+- [ ] Las pruebas de mass assignment verifican que los campos prohibidos son rechazados con `validation.readonly_field` o `validation.unknown_field`, sin efecto.
 - [ ] Las pruebas de tenant cruzado verifican que un UUID válido de otro tenant no da acceso.
 - [ ] Los resultados de pruebas están en la evidencia del PR.
 

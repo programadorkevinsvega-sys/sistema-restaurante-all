@@ -1,9 +1,9 @@
 # Matriz amenaza / control / fase / evidencia
 
 **Estado:** vigente
-**Versión:** 1.4
-**Fecha:** 2026-12-18
-**Fase:** 0.3
+**Versión:** 1.5
+**Fecha:** 2026-12-21
+**Fase:** 0.3/0.5
 **Fuente de amenazas:** [Modelo de amenazas](./threat-model.md)
 **Riesgos residuales:** [Registro de riesgos residuales](./residual-risk-register.md)
 
@@ -40,9 +40,9 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 | ID amenaza | Control | Tipo | Fase | ADR | Estado | Evidencia |
 |---|---|---|---|---|---|---|
 | T-01 | Consultas parametrizadas obligatorias (SQLx compile-time); sin interpolación de SQL | Preventivo | 0.6 | ADR-0019 | Diseñado | — |
-| T-02 | Validación y recálculo de precios/descuentos en backend propietario; BFF no modifica reglas de negocio | Preventivo | 0.5 | ADR-0019, ADR-0020 | Diseñado | — |
+| T-02 | Validación y recálculo de precios/descuentos en backend propietario; BFF no modifica reglas de negocio | Preventivo | 0.5 | ADR-0019, ADR-0020 | Diseñado | Política documental 0.5: [catálogo](../engineering/validation-rules-catalog.md), [checklist](../engineering/validation-review-checklist.md) y [matriz de pruebas negativas](../engineering/validation-negative-test-matrix.md); sin implementación ni pruebas técnicas ejecutadas |
 | T-03 | Outbox/Inbox con idempotencia; ACK explícito; rechazo de mensajes sin ID único o firma | Preventivo | 0.6; 0.9 | ADR-0003, ADR-0013 | Diseñado | — |
-| T-04 | Validación de tipo MIME, extensión, tamaño y contenido en uploads; antivirus/sandbox cuando aplique | Preventivo | 0.5; 0.9 | ADR-0027 | Diseñado | — |
+| T-04 | Validación de tipo MIME, extensión, tamaño y contenido en uploads; antivirus/sandbox cuando aplique | Preventivo | 0.5; 0.9 | ADR-0027 | Diseñado | Política documental 0.5: [catálogo](../engineering/validation-rules-catalog.md), [checklist](../engineering/validation-review-checklist.md) y [matriz de pruebas negativas](../engineering/validation-negative-test-matrix.md); sin implementación ni pruebas técnicas ejecutadas |
 | T-05 | Acciones de CI fijadas a SHA y restringidas a GitHub-owned; `Cargo.lock` versionado y verificado con `--locked` en check/tests | Preventivo | 0.2 | ADR-0024 | En implementación | `.github/workflows/documentation-security.yml`, `rust-workspace.yml`, `phase-0-4-database-security.yml`, `supply-chain.yml`; `sha_pinning_required: true`, `allowed_actions: selected`; SCA/SBOM y atestaciones ejecutados y verificados en `main` (run 50855207319); pendientes checks obligatorios |
 | T-05 | SCA/SBOM, verificación de integridad/procedencia y firma de artefactos en build/release | Preventivo | 0.7; 10.5 / F.6 | ADR-0024 | En implementación | `.github/workflows/supply-chain.yml`: `cargo-deny` con `deny.toml`, SBOM CycloneDX 1.6 por crate, checksums y atestaciones de procedencia/SBOM con `actions/attest` en `main`; primera ejecución en `main` y `gh attestation verify` de los cuatro binarios verificados (run 50855207319); sin publicación ni despliegue; RR-013 |
 
@@ -67,7 +67,7 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 | D-05 | Secret scanning y push protection del repositorio; alertas de vulnerabilidades y actualizaciones Dependabot | Detectivo/Preventivo | 0.2 | ADR-0024 | Implementado | Configuración verificada 2026-12-17: secret scanning y push protection habilitados; vulnerability alerts, Dependabot security updates y version updates activos; patrones no proveedor y validity checks deshabilitados |
 | D-05 | Gestor externo, identidades separadas, rotación, revocación y protección de secretos operativos | Preventivo/Correctivo | 0.7 | ADR-0023, ADR-0024 | Diseñado | No existe evidencia de gestor externo configurado; RR-004 |
 | D-06 | Tokens PSP en lugar de datos de tarjeta; sin almacenamiento de PAN; flujo PCI delegado a proveedor | Preventivo | 2.3; 9.4 | ADR-0020 | Diseñado | — |
-| D-07 | Validación y lista de destinos permitidos para URLs controladas por usuario; sin fetch de URLs arbitrarias | Preventivo | 0.5; 9.4 | ADR-0019, ADR-0025 | Diseñado | — |
+| D-07 | Validación y lista de destinos permitidos para URLs controladas por usuario; sin fetch de URLs arbitrarias | Preventivo | 0.5; 9.4 | ADR-0019, ADR-0025 | Diseñado | Política documental 0.5: [catálogo](../engineering/validation-rules-catalog.md), [checklist](../engineering/validation-review-checklist.md) y [matriz de pruebas negativas](../engineering/validation-negative-test-matrix.md); sin implementación ni pruebas técnicas ejecutadas |
 
 ## Denegación de servicio
 
@@ -75,7 +75,7 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 |---|---|---|---|---|---|---|
 | DS-01 | Rate limiting por IP y por token en BFF; WAF con reglas de abuso y DDoS | Preventivo | 0.7 | ADR-0025 | Diseñado | — |
 | DS-02 | Pool de conexiones por módulo con límites configurados; circuit breaker ante PostgreSQL degradado | Preventivo | 0.6 | ADR-0010 | Diseñado | — |
-| DS-03 | Límite de tamaño de payload y archivos validado antes de procesamiento; rechazo temprano | Preventivo | 0.5; 0.7; 0.9; 2.5; 9.3 | ADR-0027 | Diseñado | — |
+| DS-03 | Límite de tamaño de payload y archivos validado antes de procesamiento; rechazo temprano | Preventivo | 0.5; 0.7; 0.9; 2.5; 9.3 | ADR-0027 | Diseñado | Política documental 0.5: [catálogo](../engineering/validation-rules-catalog.md), [checklist](../engineering/validation-review-checklist.md) y [matriz de pruebas negativas](../engineering/validation-negative-test-matrix.md); sin implementación ni pruebas técnicas ejecutadas |
 | DS-04 | Throttling por actor y tenant en endpoints costosos; timeouts de consulta; presupuesto de recursos | Preventivo | 0.7; 2.5; 9.3; 10.4 | ADR-0025 | Diseñado | — |
 | DS-05 | Backpressure en consumidores NATS; límite de mensajes en vuelo; alerta por profundidad de cola | Preventivo/Detectivo | 0.6; 0.9 | ADR-0017 | Diseñado | — |
 
@@ -85,7 +85,7 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 |---|---|---|---|---|---|---|
 | E-01 | RBAC evaluado en módulo propietario; roles mínimos por defecto; sin herencia implícita | Preventivo | 0.4 | ADR-0021 | Diseñado | — |
 | E-02 | Separación de identidad entre operador de plataforma y administrador de tenant; PLATFORM no comparte sesión con módulos de negocio | Preventivo | 0.4 | ADR-0021 | Diseñado | — |
-| E-03 | DTO específicos por operación; rechazo de campos desconocidos en escrituras HTTP; sin mass assignment | Preventivo | 0.5 | ADR-0019 | Diseñado | — |
+| E-03 | DTO específicos por operación; rechazo de campos desconocidos en escrituras HTTP; sin mass assignment | Preventivo | 0.5 | ADR-0019 | Diseñado | Política documental 0.5: [catálogo](../engineering/validation-rules-catalog.md), [checklist](../engineering/validation-review-checklist.md) y [matriz de pruebas negativas](../engineering/validation-negative-test-matrix.md); sin implementación ni pruebas técnicas ejecutadas |
 | E-04 | Workers validan contexto de tenant y actor antes de ejecutar operación; rechazo sin contexto válido | Preventivo | 0.4 | ADR-0021 | Diseñado | — |
 | E-05 | Acciones permitidas solo GitHub-owned y fijadas a SHA | Preventivo | 0.2 | ADR-0024 | Implementado | Configuración verificada 2026-12-17: `allowed_actions: selected`, `github_owned_allowed: true`, `sha_pinning_required: true`; ver [matriz de permisos](../engineering/repository-permissions-matrix.md) |
 | E-05 | Permisos mínimos de workflows: `contents: read` por defecto y sin secretos de Actions/Dependabot | Preventivo | 0.2 | ADR-0024 | Implementado | Configuración verificada 2026-12-17: `default_workflow_permissions: read`, `can_approve_pull_request_reviews: false`, 0 secretos, 0 environments, 0 deploy keys; `.github/workflows/documentation-security.yml` y demás workflows con `contents: read` |
@@ -106,7 +106,7 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 | D-09 | Almacenamiento privado por defecto, autorización en cada descarga, URLs firmadas de alcance/tiempo mínimo y prohibición de listar objetos públicamente | Preventivo | 0.9; 2.1; 5.1; 6.1; 7.1; 8.5; 9.4; 10.3 | ADR-0027 | Diseñado | — |
 | D-10 | Cifrado de backups/exportaciones, credenciales separadas, mínimo privilegio, copias aisladas y auditoría de lectura/descarga | Preventivo/Detectivo | 0.6; 0.7; 10.3; 10.7 | ADR-0023, ADR-0026, ADR-0027 | Diseñado | — |
 | D-11 | Minimización/redacción antes de enviar datos a IA; proveedor y finalidad aprobados; contrato/retención revisados; prohibir secretos y datos no autorizados | Preventivo | 0.3 (requisito); 8.4; 9.2; 9.4; F.1–F.5 | ADR-0018, ADR-0020, ADR-0023 | Diseñado | — |
-| DS-06 | Cuotas por dispositivo/tenant, tamaño y frecuencia de lotes, backpressure, límites de concurrencia y rechazo idempotente de replay | Preventivo/Detectivo | 0.5; 0.7; 0.10 | ADR-0025, ADR-0017, ADR-0019 | Diseñado | — |
+| DS-06 | Cuotas por dispositivo/tenant, tamaño y frecuencia de lotes, backpressure, límites de concurrencia y rechazo idempotente de replay | Preventivo/Detectivo | 0.5; 0.7; 0.10 | ADR-0025, ADR-0017, ADR-0019 | Diseñado | Política documental 0.5: [catálogo](../engineering/validation-rules-catalog.md), [checklist](../engineering/validation-review-checklist.md) y [matriz de pruebas negativas](../engineering/validation-negative-test-matrix.md); sin implementación ni pruebas técnicas ejecutadas |
 | DS-07 | Backups aislados e íntegros, objetivos RPO/RTO por clase de dato, runbooks y restauraciones periódicas con reconciliación posterior | Correctivo | 0.6; 0.7; 0.8; 10.3; 10.7 | ADR-0023, ADR-0026 | Diseñado | — |
 | E-08 | Solo rol autorizado puede enrolar, revocar o reasignar dispositivos; auditoría de cada cambio | Preventivo/Detectivo | 0.4; 0.8; 0.10; 9.5 | ADR-0021, ADR-0026 | Diseñado | — |
 | E-09 | Herramientas de IA con allowlist y permisos mínimos, sandbox, separación de datos, confirmación humana para acciones sensibles y registro | Preventivo/Detectivo | 0.3 (requisito); 8.4; 9.2; 9.4; antes de habilitar herramientas | ADR-0020, ADR-0023, ADR-0026 | Diseñado | — |

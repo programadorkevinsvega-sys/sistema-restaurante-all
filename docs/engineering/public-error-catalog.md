@@ -1,14 +1,16 @@
 # Catálogo de errores públicos
 
 **Estado:** diseño aprobado — subfase 0.5
-**Versión:** 1.0
-**Fecha:** 2026-11-25
+**Versión:** 1.1
+**Fecha:** 2026-12-21
 **Fase:** 0.5
 **Autoridad:** ADR-0019
 **Documentos relacionados:**
 
 - [Validación de entradas y contratos de datos](../architecture/input-validation-and-data-contracts.md)
 - [Plantilla de contrato de entrada](./input-contract-template.md)
+- [Matriz de pruebas negativas y fuzzing](./validation-negative-test-matrix.md)
+- [Cierre documental de la subfase 0.5](./phase-0.5-closure-record.md)
 
 ---
 
@@ -71,6 +73,7 @@ No se incluye `stack_trace`, `cause`, `sql`, `table`, `constraint` ni valor orig
 | `validation.duplicate` | 422 | INVALID_ARGUMENT | Elemento duplicado en colección |
 | `validation.null` | 400 | INVALID_ARGUMENT | Campo no nullable recibió null |
 | `validation.precision` | 422 | INVALID_ARGUMENT | Decimal con más decimales de los permitidos |
+| `validation.depth` | 400 | INVALID_ARGUMENT | Profundidad de objeto o filtro supera el máximo permitido |
 
 ### 2.2 Semántica y dominio
 
@@ -124,7 +127,7 @@ No se incluye `stack_trace`, `cause`, `sql`, `table`, `constraint` ni valor orig
 
 | Código | HTTP | gRPC | Descripción |
 |---|---|---|---|
-| `file.type_not_allowed` | 400 | INVALID_ARGUMENT | Tipo de archivo no permitido por la operación |
+| `file.type_not_allowed` | 415 | INVALID_ARGUMENT | Tipo de archivo no permitido por la operación |
 | `file.size_exceeded` | 413 | RESOURCE_EXHAUSTED | Archivo supera el tamaño máximo |
 | `file.corrupted` | 400 | INVALID_ARGUMENT | Archivo no pudo ser leído o está corrupto |
 | `file.rejected` | 400 | INVALID_ARGUMENT | Archivo rechazado por análisis de contenido |
@@ -156,8 +159,12 @@ pero la respuesta al cliente solo incluye el código y un mensaje genérico.
 ## 3. Reglas de uso
 
 - Nunca exponer `internal.error` con detalles de la causa al cliente.
-- Nunca usar `resource.not_found` cuando el recurso existe pero pertenece a otro tenant;
-  usar `resource.wrong_tenant` (403) o también 404 si se decide no revelar existencia.
+- Para recursos de otro tenant, usar `resource.wrong_tenant` (403) cuando el contrato lo permita;
+  si se decide no revelar existencia, usar `resource.not_found` (404) de forma consistente y
+  documentada por contrato. No mezclar códigos que permitan enumeración.
+- Un campo conocido de solo servidor enviado por el cliente usa `validation.readonly_field` (400);
+  un campo no declarado en el DTO usa `validation.unknown_field` (400). Ninguno se ignora en
+  escrituras HTTP salvo extensión explícitamente documentada.
 - No colapsar todos los errores de validación en `validation.required` o `internal.error`.
 - Los códigos de mensajería no salen en respuestas de API.
 - El `request_id` en la respuesta de error coincide con el `request_id` del contexto autenticado.
@@ -167,4 +174,5 @@ pero la respuesta al cliente solo incluye el código y un mensaje genérico.
 ## 4. Estado de implementación
 
 Catálogo aprobado. No existen tipos Rust, enums, middleware ni handlers implementados.
-Se implementa módulo a módulo a partir de la subfase 1.3.
+Se implementa módulo a módulo desde la primera subfase que exponga endpoints o consumidores
+(1.1 PLATFORM, 1.2 ORGANIZATION y 1.3 IDENTITY en adelante).

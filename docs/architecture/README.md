@@ -57,7 +57,8 @@ SQLx.
 - [Plantilla de contrato de entrada](../engineering/input-contract-template.md): estructura mínima por operación antes de implementar; entregable de subfase 0.5.
 - [Catálogo de errores públicos](../engineering/public-error-catalog.md): códigos estables HTTP/gRPC para todas las fronteras; entregable de subfase 0.5.
 - [Checklist de revisión de validación](../engineering/validation-review-checklist.md): ítems obligatorios antes de aprobar cualquier PR con fronteras de entrada; entregable de subfase 0.5.
-- [Matriz de pruebas negativas y fuzzing](../engineering/validation-negative-test-matrix.md): 54 casos negativos mínimos y áreas de fuzz testing; entregable de subfase 0.5.
+- [Matriz de pruebas negativas y fuzzing](../engineering/validation-negative-test-matrix.md): 60 casos negativos mínimos y áreas de fuzz testing; entregable de subfase 0.5.
+- [Cierre documental de la subfase 0.5](../engineering/phase-0.5-closure-record.md): auditoría de la política transversal de validación, coherencia de errores y mass assignment, límites y trazabilidad.
 - [ADRs](../adr/README.md): índice de decisiones aceptadas. ADR-0001 a ADR-0027 están Accepted; la aceptación no implica implementación.
 - [Requisitos](../../requisitos.md): fuente de verdad de responsabilidades de dominios y carpetas.
 - [Roadmap](../../ROADMAP.md): fases funcionales y entregables generales.

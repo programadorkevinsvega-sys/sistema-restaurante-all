@@ -273,9 +273,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Checklist de revisión de validación.
 - Matriz de pruebas negativas y fuzzing.
 
-**Pruebas:** unitarias de formatos/límites; contrato OpenAPI/Protobuf; seguridad mass assignment, inyección, SSRF, traversal, tenant cruzado y abuso; fuzz/property tests para parsers.  
-**Criterios:** todas las fronteras y tipos de entrada tienen política definida; el frontend nunca es la única validación.  
+**Pruebas:** unitarias de formatos/límites; contrato OpenAPI/Protobuf; seguridad mass assignment, inyección, SSRF, traversal, tenant cruzado y abuso; fuzz/property tests para parsers.
+**Criterios:** todas las fronteras y tipos de entrada tienen política definida; el frontend nunca es la única validación.
 **Puerta:** política y checklist disponibles antes de implementar el primer endpoint o consumidor.
+
+**Cierre documental de 0.5:** auditoría completada el 2026-12-21 y registrada en el [registro de cierre de la subfase 0.5](../engineering/phase-0.5-closure-record.md); entregables originales integrados en `main` mediante [PR #37](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/37) y auditoría actual mediante [PR #71](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/71). La política y la matriz de 60 casos negativos quedan cerradas documentalmente; validadores, DTO, middleware, manejo de errores y pruebas técnicas no están implementados y permanecen abiertos en `RR-003` para las fases funcionales desde 1.1 PLATFORM, 1.2 ORGANIZATION y 1.3 IDENTITY. Los casos de autorización y sesión de 0.4 siguen siendo diseño.
 
 ### 0.6 — Fundamentos de datos, PostgreSQL y consistencia
 

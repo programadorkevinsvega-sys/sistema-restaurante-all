@@ -1,9 +1,9 @@
 # Registro de riesgos residuales
 
 **Estado:** vigente
-**Versión:** 1.6
-**Fecha:** 2026-12-18
-**Fase:** 0.3/0.4
+**Versión:** 1.7
+**Fecha:** 2026-12-21
+**Fase:** 0.3/0.4/0.5
 **Fuente:** [Modelo de amenazas](./threat-model.md) y [Matriz de control](./threat-control-matrix.md)
 
 ---
@@ -60,13 +60,13 @@ explícita del propietario del producto.
 | Campo | Valor |
 |---|---|
 | ID amenazas | T-01, T-02, E-03, D-07 |
-| Descripción | No existe política de validación implementada en ninguna frontera (BFF, backend, gRPC, workers). |
-| Motivo | Depende de 0.5 (política transversal de validación de entradas). |
-| Tratamiento | Mitigar: establecer validación centralizada y específica por frontera en 0.5, con pruebas negativas antes de habilitar endpoints y consumers. |
-| Controles compensatorios | No hay endpoints expuestos ni datos de entrada procesados en esta etapa. |
-| Fase de cierre | 0.5 |
+| Descripción | Existe la política documental de validación de entradas de 0.5 (catálogo de reglas, plantilla de contrato, catálogo de errores, checklist y matriz de pruebas negativas), pero no hay validadores, DTO específicos, middleware ni pruebas técnicas implementadas en ninguna frontera (BFF, backend/gRPC, workers o consumidores). |
+| Motivo | Política documental cerrada en 0.5; la implementación de validadores, DTO, manejo de errores y pruebas negativas corresponde a las fases funcionales desde 1.1 PLATFORM, 1.2 ORGANIZATION y 1.3 IDENTITY; la parametrización SQL de T-01 corresponde a 0.6. |
+| Tratamiento | Mitigar: aplicar la política 0.5 en cada operación antes de exponer endpoints o consumers, con pruebas negativas, de contrato y fuzz/property según la matriz; no habilitar superficies sin evidencia ejecutada. |
+| Controles compensatorios | No hay endpoints expuestos ni datos de entrada procesados en esta etapa. La política documental, el checklist de revisión y la matriz de pruebas negativas existen, pero no sustituyen controles técnicos. |
+| Fase de cierre | 0.5 para política documental; implementación y pruebas en 1.1–1.3 y fases funcionales correspondientes; T-01 en 0.6 |
 | Propietario | @programadorkevinsvega-sys |
-| Condición de revisión | Antes de implementar cualquier endpoint o consumer |
+| Condición de revisión | Antes de implementar cualquier endpoint o consumer; y al incorporar una nueva frontera o tipo de entrada |
 
 ### RR-004 — Secretos de infraestructura (D-05 parcial)
 
@@ -130,7 +130,7 @@ explícita del propietario del producto.
 | ID amenazas | S-06, T-06, R-04, D-08, DS-06, E-08, DOM-06, DOM-07 |
 | Descripción | No existe todavía implementación verificada de enrolamiento/revocación de dispositivos, protección del almacenamiento local, integridad de cola, sincronización idempotente ni reconciliación de conflictos offline. |
 | Motivo | El diseño offline-first se implementará en 0.10 y las capacidades transversales de identidad, validación, infraestructura y auditoría dependen de 0.4, 0.5, 0.7 y 0.8. |
-| Tratamiento | Mitigar: implementar enrolamiento/revocación, protección local, integridad, idempotencia y reconciliación offline en 0.4/0.5/0.7/0.8/0.10; no habilitar sincronización productiva antes de las pruebas. |
+| Tratamiento | Mitigar: implementar enrolamiento/revocación, protección local, integridad, idempotencia y reconciliación offline conforme a la política 0.5 y las fases 0.4/0.5/0.7/0.8/0.10; no habilitar sincronización productiva antes de las pruebas. |
 | Controles compensatorios | No declarar el dispositivo autoridad de tenant, permisos, precios ni estado final; limitar datos locales y no habilitar sincronización productiva antes de los controles. Son requisitos de diseño, no controles técnicos ya desplegados. |
 | Fase de cierre | 0.4, 0.5, 0.7, 0.8 y 0.10; pruebas de flujo en las fases funcionales correspondientes. |
 | Propietario | @programadorkevinsvega-sys |

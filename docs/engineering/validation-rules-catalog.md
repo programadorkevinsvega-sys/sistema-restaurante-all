@@ -1,8 +1,8 @@
 # Catálogo de reglas y formatos de validación
 
 **Estado:** diseño aprobado — subfase 0.5
-**Versión:** 1.0
-**Fecha:** 2026-11-25
+**Versión:** 1.1
+**Fecha:** 2026-12-21
 **Fase:** 0.5
 **Autoridad:** ADR-0019, ADR-0012, ADR-0011
 **Documentos relacionados:**
@@ -11,6 +11,8 @@
 - [Plantilla de contrato de entrada](./input-contract-template.md)
 - [Catálogo de errores públicos](./public-error-catalog.md)
 - [Checklist de revisión de validación](./validation-review-checklist.md)
+- [Matriz de pruebas negativas y fuzzing](./validation-negative-test-matrix.md)
+- [Cierre documental de la subfase 0.5](./phase-0.5-closure-record.md)
 
 ---
 
@@ -188,6 +190,8 @@ No aplican las reglas generales de texto a contraseñas: no truncar, no normaliz
 | Validación DNS | Resolver y verificar que el destino efectivo no es privado/reservado |
 | Longitud | Máximo 2048 caracteres |
 | Redirecciones | Límite de saltos y verificación del destino final |
+| Redes administrativas y metadatos cloud | Rechazar loopback, RFC1918, link-local, reservadas, endpoints de metadatos cloud y redes administrativas |
+| Resolución DNS | Validar el destino efectivo en la conexión, no solo una resolución previa; impedir DNS rebinding |
 
 ### 4.3 Nombre de archivo
 
@@ -207,6 +211,53 @@ No aplican las reglas generales de texto a contraseñas: no truncar, no normaliz
 | Versión | Incluir versión para invalidar cursores ante cambios de esquema |
 | Alcance | Acotado al tenant y operación; no transferible entre tenants |
 | No es autorización | Un cursor válido no otorga acceso a recursos sin verificación de permisos |
+
+### 4.5 Archivo y contenido binario
+
+| Regla | Descripción |
+|---|---|
+| Tamaño y cantidad | Límite individual, total, cantidad y cuota por endpoint, tipo y tenant; rechazo temprano sin reservar recursos ilimitados |
+| Tipo permitido | Allowlist por caso de uso; inspeccionar contenido real; extensión y Content-Type son señales, no evidencia |
+| Firma y estructura | Validar firma/formato; rechazar corruptos, ambiguos, truncados, políglotas y contenido activo no confiable |
+| Decodificación | Parsers mantenidos con límites de dimensiones, páginas, duración, profundidad de compresión, memoria y CPU |
+| Aislamiento | Cuarentena, antivirus/sandbox y procesamiento sin privilegios, filesystem limitado y egress restringido cuando el riesgo lo justifique |
+| Almacenamiento | Nombre/ID generado por servidor, fuera de webroot y no ejecutable; el nombre del cliente nunca se usa como ruta física |
+| Acceso | Autorización en cada carga, descarga, preview, conversión y exportación; URL firmada no sustituye autorización |
+| Metadatos y ciclo de vida | Minimizar EXIF/geolocalización; no registrar contenido ni nombres sensibles; versiones, retención y legal hold según dominio |
+
+### 4.6 Filtros, orden, paginación y cursores
+
+| Regla | Descripción |
+|---|---|
+| Campos y operadores | Allowlist por endpoint; no interpolar columnas, identificadores, operadores ni fragmentos SQL; valores parametrizados |
+| Complejidad | Límite de cantidad, longitud y profundidad de filtros; rechazar expresiones no admitidas |
+| Ordenamiento | Solo campos allowlist y direcciones permitidas; orden estable con desempate por identificador |
+| Paginación | Tamaño máximo y default documentados; rechazar valores fuera de rango sin truncarlos |
+| Cursor | Opaco, versionado, íntegro (firma/hash), acotado a tenant y operación; nunca es autorización |
+| Exportaciones | Cuotas, timeouts, concurrencia y máximo de registros; autorización en el módulo propietario |
+
+### 4.7 Eventos, mensajes, Outbox/Inbox y workers
+
+| Regla | Descripción |
+|---|---|
+| Esquema y versión | Validar envelope y payload contra el contrato y una versión soportada; rechazar versión desconocida |
+| Productor y subject | Verificar identidad de servicio, productor y subject autorizados; no confiar en el origen por ser interno |
+| Contexto | Exigir `tenant_id`, IDs y contexto obligatorios; el tenant del mensaje no autoriza si no coincide con el recurso |
+| Deduplicación | Inbox por consumidor y `event_id`; verificar idempotencia antes del efecto; ACK después del commit |
+| Mensajes inválidos | Los fallos permanentes no se reintentan indefinidamente: clasificar, cuarentenar/DLQ y redrive solo con causa corregida |
+| Payload y compatibilidad | Límites de tamaño/profundidad; campos desconocidos de Protobuf no se usan para decisiones de seguridad o negocio |
+| Reintentos y replay | Backoff con jitter y límite de intentos; operaciones mutables inciertas requieren idempotencia o reconciliación |
+
+### 4.8 Importaciones y respuestas de proveedores
+
+| Regla | Descripción |
+|---|---|
+| Tratamiento | Entrada no confiable; validar antes de mapear, persistir o ejecutar cualquier efecto |
+| Esquema | Contrato y versión explícitos; rechazar estructura inesperada, campos desconocidos no admitidos y contenido ejecutable |
+| Límites | Tamaño, filas, profundidad, tiempo, memoria y concurrencia acotados; cuotas por tenant y operación |
+| Archivos importados | Aplicar las reglas de 4.5; una fila malformada se rechaza o aísla según contrato, sin escritura parcial no documentada |
+| URLs y callbacks | Aplicar 4.2 y verificación de firma cuando corresponda; respuestas externas nunca se confían por el proveedor |
+| Secretos y diagnóstico | Tokens y secretos de integración nunca se registran; redactar logs y errores conforme ADR-0015/ADR-0018 |
 
 ---
 
@@ -232,17 +283,20 @@ Solo cuando el contrato del campo lo define explícitamente:
 |---|---|
 | Recorte de espacios al inicio/fin | Solo en campos donde el contrato lo especifica |
 | Lowercase de email (dominio) | Solo si el contrato lo define; documentar |
-| NFC Unicode | Solo si el contrato lo define; nunca para contraseñas, tokens ni firmas |
+| NFC Unicode | Solo si el contrato lo define; nunca para contraseñas, tokens, secretos, firmas, claves de idempotencia ni identificadores opacos |
 | Separadores de teléfono | Solo al almacenar en formato canónico E.164 |
 
 ### 5.3 Rechazo de entradas
 
 No sanitizar entradas inválidas convirtiéndolas en aparentemente válidas. Si una entrada no cumple
-las reglas, se rechaza con el código de error correspondiente. No truncar silenciosamente.
+las reglas, se rechaza con el código de error correspondiente. No se truncan entradas ni se eliminan
+caracteres para convertir un valor inválido en uno aparentemente seguro. Cuando importe para auditoría,
+firma, consentimiento o evidencia, se conserva la distinción entre valor original y normalizado.
 
 ---
 
 ## 6. Estado de implementación
 
 Diseño aprobado. No existen validadores, middleware, DTOs ni código implementado.
-La implementación comienza módulo a módulo a partir de la subfase 1.3.
+La implementación comienza módulo a módulo en la primera subfase que exponga endpoints o
+consumidores, desde la Fase 1 (1.1 PLATFORM, 1.2 ORGANIZATION y 1.3 IDENTITY en adelante).
