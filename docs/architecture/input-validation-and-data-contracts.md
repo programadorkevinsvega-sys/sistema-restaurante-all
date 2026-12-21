@@ -2,6 +2,7 @@
 
 **Estado:** especificación técnica vigente, vinculada a ADR-0019 Accepted.
 **Ámbito:** Admin Platform Backend, Admin BFF, Public BFF, Public Backend, módulos, workers, consumidores e integraciones.
+**Entregables operativos de 0.5:** [catálogo de reglas](../engineering/validation-rules-catalog.md), [plantilla de contrato](../engineering/input-contract-template.md), [catálogo de errores](../engineering/public-error-catalog.md), [checklist de revisión](../engineering/validation-review-checklist.md) y [matriz de pruebas negativas](../engineering/validation-negative-test-matrix.md).
 
 ## 1. Principios operativos
 
@@ -174,3 +175,4 @@ No selecciona crates ni middleware, no fija límites numéricos universales, no 
 - [ADR-0009: Límites de crates y dependencias](../adr/0009-crate-boundaries-and-dependencies.md).
 - [ADR-0011: Protección de contraseñas y autenticación](../adr/0011-password-hashing-and-authentication-security.md).
 - [ADR-0015: Observabilidad integral](../adr/0015-integrated-observability-platform.md).
+- [Cierre documental de la subfase 0.5](../engineering/phase-0.5-closure-record.md).

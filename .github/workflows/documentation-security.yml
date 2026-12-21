@@ -84,6 +84,10 @@ jobs:
         run: |
           python3 scripts/docs/check_phase_0_4_security.py
 
+      - name: Validate Phase 0.5 input validation closure
+        run: |
+          python3 scripts/docs/check_phase_0_5_validation.py
+
       - name: Scan changed commits for secrets
         env:
           BASE_REF: ${{ steps.range.outputs.base }}

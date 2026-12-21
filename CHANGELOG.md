@@ -13,6 +13,8 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 - Validación automatizada de la trazabilidad de amenazas, controles, criterios, riesgos, baseline y tabletop de la subfase 0.3 en CI.
 - Cierre documental de la subfase 0.4: auditoría del modelo de identidad y autorización, contexto autenticado, RBAC/ABAC, aislamiento, sesiones, step-up, soporte excepcional y seguridad de contraseñas.
 - Validación automatizada de la coherencia documental del cierre de la subfase 0.4 en CI.
+- Cierre documental de la subfase 0.5: auditoría de la política transversal de validación de entradas, corrección de mass assignment, errores HTTP/gRPC, normalización, filtros/paginación, archivos, eventos, workers, importaciones y respuestas de proveedores.
+- Validación automatizada de la coherencia documental del cierre de la subfase 0.5 en CI mediante `check_phase_0_5_validation.py`.
 - Workflow de cadena de suministro en CI con SCA (`cargo-deny`), SBOM CycloneDX por crate (`cargo-cyclonedx`) y atestaciones keyless de procedencia/SBOM en `main` (`actions/attest`).
 
 ### Changed
@@ -30,6 +32,7 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 - Registro documental del cierre de la subfase 0.1 y enlaces de índices y plan maestro.
 - Riesgo residual faltante para DOM-01, DOM-02 y DOM-05; trazabilidad de amenazas y riesgos normalizada por riesgo.
 - Cierre de 0.4 enlazado a PR #53 y #54, con RLS verificada en CI y pendientes de entorno desplegado correctamente delimitados.
+- Cierre de 0.5 enlazado a PR #37 y al PR de cierre; matriz de pruebas negativas ampliada de 54 a 60 casos y alineada con el catálogo de errores y los casos de mass assignment de 0.4.
 - Estado de implementación de ADR-0022 corregido a `Accepted`, coherente con su encabezado y el índice de ADR.
 
 ### Security
@@ -37,6 +40,7 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 - SCA, SBOM y atestaciones de procedencia/SBOM incorporados en `.github/workflows/supply-chain.yml`; atestaciones solo en `main` con `id-token: write` y `attestations: write`, sin secretos ni despliegue. Primera ejecución verificada en `main` (run 50855207319, commit `a7fb7cc`) y atestaciones de los cuatro binarios verificadas con `gh attestation verify`; pendientes checks obligatorios y verificación antes de desplegar.
 - Riesgos residuales de integridad de precios, inventario y versionado de recetas registrados en `RR-016`; todas las amenazas altas/críticas quedan vinculadas a un riesgo residual.
 - Cierre documental de 0.4 sin declarar implementados autenticación, RBAC/ABAC, aserciones firmadas, KMS/mTLS, revocación efectiva ni RLS en entorno desplegado; la evidencia de PR #54 se limita a PostgreSQL 15 limpio y pruebas RLS seleccionadas.
+- Cierre documental de 0.5 sin declarar implementados validadores, DTO, middleware, contratos, pruebas técnicas ni controles desplegados; la política y los 60 casos negativos quedan definidos y trazados, con `RR-003` abierto para las fases funcionales.
 - Alertas de vulnerabilidades y actualizaciones de seguridad de Dependabot habilitadas; actualizaciones de versiones agrupadas configuradas para Cargo y GitHub Actions.
 - Secret scanning y push protection habilitados; resultados revisados sin hallazgos abiertos en la verificación de la subfase 0.2.
 - Protección de `main` verificada con rechazo real de push directo y force-push; detección de un secreto ficticio en CI y recuperación de un fallo de CI documentadas en el cierre de 0.2.

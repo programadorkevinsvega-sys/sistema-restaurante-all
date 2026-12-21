@@ -1,10 +1,11 @@
 # Casos negativos de autorización
 
 **Estado:** diseño aprobado — subfase 0.4
-**Versión:** 1.1
-**Fecha:** 2026-11-25
+**Versión:** 1.2
+**Fecha:** 2026-12-21
 **Fase:** 0.4
 **Autoridad:** ADR-0021, ADR-0023
+**Actualización 0.5:** los casos de mass assignment se alinean con [ADR-0019](../adr/0019-input-validation-and-data-integrity.md) y la política de validación de entradas; las escrituras rechazan campos de solo servidor o desconocidos.
 **Documentos relacionados:**
 
 - [Modelo de identidad y autorización](./identity-and-authorization-model.md)
@@ -42,7 +43,7 @@ cualquier endpoint, operación gRPC, worker o consumidor.
 | ID | Escenario | Configuración | Resultado esperado |
 |---|---|---|---|
 | NEG-T-01 | Usuario del tenant A solicita recurso que pertenece al tenant B usando un ID válido | `tenant_id` en contexto = A; `resource.tenant_id` = B | 403 / `PERMISSION_DENIED`; sin datos del recurso |
-| NEG-T-02 | Usuario envía `tenant_id` del tenant B en el payload intentando saltarse el contexto | Contexto autenticado = tenant A; payload tiene `tenant_id` = B | El módulo usa el contexto, ignora el payload; resultado como NEG-T-01 |
+| NEG-T-02 | Usuario envía `tenant_id` del tenant B en el payload intentando saltarse el contexto | Contexto autenticado = tenant A; payload tiene `tenant_id` = B | 400 `validation.readonly_field` en escritura; si el contrato admite selector, debe coincidir con el contexto y la autorización; nunca usa el payload como autoridad |
 | NEG-T-03 | Worker procesa mensaje con `tenant_id` que no coincide con el recurso de la operación | Mensaje.tenant_id ≠ recurso.tenant_id | Rechazo del mensaje; sin efecto; evento en AUDIT |
 | NEG-T-04 | Usuario enumera IDs secuencialmente para acceder a recursos de otros tenants | IDs incrementales o UUIDs adivinados | 403 o 404 consistente; sin diferencia de timing que revele existencia |
 | NEG-T-05 | Administrador de tenant A intenta listar usuarios del tenant B | Rol `tenant_admin` en tenant A | 403; sin datos del tenant B |
@@ -89,11 +90,11 @@ cualquier endpoint, operación gRPC, worker o consumidor.
 
 | ID | Escenario | Configuración | Resultado esperado |
 |---|---|---|---|
-| NEG-M-01 | Payload HTTP incluye `tenant_id` intentando cambiar el tenant del recurso | Campo extra en JSON de escritura | Campo ignorado; operación usa `tenant_id` del contexto |
-| NEG-M-02 | Payload incluye `user_id` intentando cambiar el propietario del recurso | Campo extra en JSON | Campo ignorado o error 400 si el DTO lo rechaza explícitamente |
-| NEG-M-03 | Payload incluye `roles` o `permissions` en creación de pedido | Campo no esperado en DTO | Rechazado con 400 (campo desconocido) |
-| NEG-M-04 | Payload incluye `price` calculado en un endpoint que lo calcula el servidor | Campo ignorado en precio de línea de pedido | Precio recalculado por el servidor; payload ignorado |
-| NEG-M-05 | gRPC incluye campos de `AuthenticatedContext` en el mensaje de negocio | `tenant_id` en el body Protobuf del comando | Ignorado; solo se usa el contexto del header gRPC |
+| NEG-M-01 | Payload HTTP incluye `tenant_id` intentando cambiar el tenant del recurso | Campo extra en JSON de escritura | 400 `validation.readonly_field`; sin efecto; el contexto sigue siendo la autoridad |
+| NEG-M-02 | Payload incluye `user_id` intentando cambiar el propietario del recurso | Campo extra en JSON | 400 `validation.readonly_field`; sin efecto |
+| NEG-M-03 | Payload incluye `roles` o `permissions` en creación de pedido | Campo no esperado en DTO | 400 `validation.readonly_field` o `validation.unknown_field`; sin asignación |
+| NEG-M-04 | Payload incluye `price` calculado en un endpoint que lo calcula el servidor | Campo en precio de línea de pedido | 400 `validation.readonly_field`; el servidor no acepta precio del cliente |
+| NEG-M-05 | gRPC incluye campos de `AuthenticatedContext` en el mensaje de negocio | `tenant_id` en el body Protobuf del comando | Rechazo `INVALID_ARGUMENT` si el contrato prohíbe el campo; nunca se usa como autoridad; solo se usa el contexto autenticado |
 
 ---
 

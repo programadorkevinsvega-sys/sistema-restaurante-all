@@ -1,8 +1,8 @@
 # Matriz de pruebas negativas y fuzzing
 
 **Estado:** diseño aprobado — subfase 0.5
-**Versión:** 1.0
-**Fecha:** 2026-11-25
+**Versión:** 1.1
+**Fecha:** 2026-12-21
 **Fase:** 0.5
 **Autoridad:** ADR-0019
 **Documentos relacionados:**
@@ -11,6 +11,7 @@
 - [Catálogo de errores públicos](./public-error-catalog.md)
 - [Checklist de revisión de validación](./validation-review-checklist.md)
 - [Casos negativos de autorización](../security/authorization-negative-cases.md)
+- [Cierre documental de la subfase 0.5](./phase-0.5-closure-record.md)
 
 ---
 
@@ -61,7 +62,7 @@ mass assignment, inyección y abuso.
 | NEG-V-18 | Número menor que mínimo | `-1` en campo min 0 | 422 `validation.range.min` |
 | NEG-V-19 | Número mayor que máximo | `10000000` en campo max 999999 | 422 `validation.range.max` |
 | NEG-V-20 | Decimal con más precisión de la permitida | `"19.999"` en campo de 2 decimales | 422 `validation.precision` |
-| NEG-V-21 | Entero con overflow | `9999999999999999999` | 400 `validation.range.max` |
+| NEG-V-21 | Entero con overflow | `9999999999999999999` | 422 `validation.range.max` |
 
 ### 2.4 Colecciones y anidamiento
 
@@ -69,20 +70,20 @@ mass assignment, inyección y abuso.
 |---|---|---|---|
 | NEG-V-22 | Array con más elementos del máximo | 101 items en campo max 100 | 400 `validation.cardinality.max` |
 | NEG-V-23 | Array vacío cuando mínimo es 1 | `[]` en campo min 1 | 400 `validation.cardinality.min` |
-| NEG-V-24 | Duplicados en array que los prohíbe | `[A, A, B]` | 400 `validation.duplicate` |
-| NEG-V-25 | JSON con profundidad mayor a la permitida | Objeto 11 niveles en campo max 10 | 400 `validation.type` |
+| NEG-V-24 | Duplicados en array que los prohíbe | `[A, A, B]` | 422 `validation.duplicate` |
+| NEG-V-25 | JSON con profundidad mayor a la permitida | Objeto 11 niveles en campo max 10 | 400 `validation.depth` |
 | NEG-V-26 | Payload JSON muy grande | Body de 100 MB | 413 `limit.payload_too_large` |
 
 ### 2.5 Mass assignment
 
 | ID | Caso | Entrada adversa | Resultado esperado |
 |---|---|---|---|
-| NEG-V-27 | `tenant_id` en body de creación | Campo extra en JSON | Ignorado; usa contexto autenticado |
-| NEG-V-28 | `created_at` en body de creación | Campo extra en JSON | 400 `validation.unknown_field` o ignorado; documentado por contrato |
-| NEG-V-29 | `status` interno en body | Estado de flujo interno en campo | 400 `validation.unknown_field` |
-| NEG-V-30 | `role` o `permissions` en body de usuario | Campo de privilegio extra | 400 `validation.unknown_field` |
-| NEG-V-31 | `price` calculado por servidor enviado en body | Precio en body de pedido | Ignorado; servidor recalcula |
-| NEG-V-32 | Campo de auditoría `approved_by` en body | Campo de auditoría en body | 400 `validation.unknown_field` |
+| NEG-V-27 | `tenant_id` en body de creación | Campo extra en JSON | 400 `validation.readonly_field`; sin efecto; el contexto sigue siendo la autoridad |
+| NEG-V-28 | `created_at` en body de creación | Campo extra en JSON | 400 `validation.readonly_field`; sin efecto |
+| NEG-V-29 | `status` interno en body | Estado de flujo interno en campo | 400 `validation.readonly_field`; sin efecto |
+| NEG-V-30 | `role` o `permissions` en body de usuario | Campo de privilegio extra | 400 `validation.readonly_field`; sin efecto |
+| NEG-V-31 | `price` calculado por servidor enviado en body | Precio en body de pedido | 400 `validation.readonly_field`; el servidor no acepta precio del cliente |
+| NEG-V-32 | Campo de auditoría `approved_by` en body | Campo de auditoría en body | 400 `validation.readonly_field`; sin efecto |
 
 ### 2.6 Inyección
 
@@ -100,10 +101,10 @@ mass assignment, inyección y abuso.
 | ID | Caso | Entrada adversa | Resultado esperado |
 |---|---|---|---|
 | NEG-V-39 | Archivo que supera el tamaño máximo | Archivo de 51 MB en límite de 50 MB | 413 `file.size_exceeded` |
-| NEG-V-40 | Extensión permitida con contenido real diferente | `.jpg` que es en realidad un `.exe` | 400 `file.type_not_allowed` |
+| NEG-V-40 | Extensión permitida con contenido real diferente | `.jpg` que es en realidad un `.exe` | 415 `file.type_not_allowed` |
 | NEG-V-41 | Archivo ZIP bomb | ZIP que expande a cientos de GB | 400 `file.corrupted` o `limit.payload_too_large` |
 | NEG-V-42 | Nombre de archivo con path traversal | `"../../secret.txt"` | 400 `validation.format` |
-| NEG-V-43 | Content-Type falso | Declara `image/jpeg`, envía `text/html` | 400 `file.type_not_allowed` |
+| NEG-V-43 | Content-Type falso | Declara `image/jpeg`, envía `text/html` | 415 `file.type_not_allowed` |
 
 ### 2.8 Idempotencia
 
@@ -125,11 +126,32 @@ mass assignment, inyección y abuso.
 
 | ID | Caso | Entrada adversa | Resultado esperado |
 |---|---|---|---|
-| NEG-V-50 | `page_size` superior al máximo | `page_size=10000` en límite de 100 | 400 `validation.range.max` o truncado al máximo |
+| NEG-V-50 | `page_size` superior al máximo | `page_size=10000` en límite de 100 | 422 `validation.range.max`; sin truncado |
 | NEG-V-51 | Cursor manipulado | Cursor con bytes aleatorios | 400 `validation.format` |
-| NEG-V-52 | Campo de ordenamiento no permitido | `sort=password_hash` | 400 `validation.enum` |
-| NEG-V-53 | Profundidad de filtro excesiva | Filtro anidado 15 niveles | 400 |
+| NEG-V-52 | Campo de ordenamiento o filtro no permitido | `sort=password_hash` | 400 `validation.enum` |
+| NEG-V-53 | Profundidad de filtro excesiva | Filtro anidado 15 niveles | 400 `validation.depth` |
 | NEG-V-54 | Inyección en cursor opaco | Cursor con SQL codificado en base64 | 400; sin ejecución SQL |
+
+### 2.11 Mensajería y workers
+
+| ID | Caso | Entrada adversa | Resultado esperado |
+|---|---|---|---|
+| NEG-V-55 | Evento con esquema o versión no soportada | Mensaje con versión desconocida | Rechazo, cuarentena/DLQ (`message.schema_invalid` o `message.version_unsupported`), sin efecto |
+| NEG-V-56 | Evento sin contexto o productor no autorizado | Mensaje sin `tenant_id` o de subject no autorizado | Rechazo, cuarentena/DLQ (`message.context_missing`), sin efecto |
+| NEG-V-57 | Mensaje duplicado o reintento | Mismo `event_id` ya procesado | Deduplicación por Inbox (`message.duplicate`); sin efecto duplicado; ACK tras commit |
+
+### 2.12 Proveedores e importaciones
+
+| ID | Caso | Entrada adversa | Resultado esperado |
+|---|---|---|---|
+| NEG-V-58 | Respuesta de proveedor inesperada o excesiva | JSON con campos desconocidos, esquema roto o tamaño excesivo | Rechazo o cuarentena; no se mapea ni persiste; sin filtración de secretos |
+| NEG-V-59 | Importación con fila malformada o traversal | Fila con campo desconocido o nombre `../../x` | Rechazo/aislamiento de fila o lote según contrato; sin escritura parcial no documentada |
+
+### 2.13 Normalización
+
+| ID | Caso | Entrada adversa | Resultado esperado |
+|---|---|---|---|
+| NEG-V-60 | Normalización prohibida en valor opaco | Contraseña, token, firma, idempotency key o ID opaco con mayúsculas/espacios/Unicode | Se conserva exactamente; sin lowercase, trim ni normalización Unicode; no se registra el valor |
 
 ---
 
@@ -145,6 +167,7 @@ Las siguientes áreas requieren fuzz testing o property-based testing además de
 | Parseo de archivos | Headers corrompidos, contenido truncado, formatos políglotas |
 | Expresiones de búsqueda | Strings con operadores, SQL, regex costosas |
 | Campos decimal | Strings que no son números, NaN, Infinity, notación científica |
+| Respuestas de proveedores e importaciones | Esquemas inesperados, campos desconocidos, filas malformadas y tamaños excesivos |
 
 Los fuzz targets se implementan por módulo y se integran en CI cuando exista el código correspondiente.
 
@@ -168,4 +191,5 @@ Un fallo bloquea el merge independientemente del resto de las pruebas.
 ## 5. Estado de implementación
 
 Diseño aprobado. Las pruebas no están escritas ni ejecutadas.
-Se implementan módulo a módulo a partir de la subfase 1.3, en paralelo con cada operación.
+Se implementan módulo a módulo desde la primera subfase que exponga operaciones
+(1.1 PLATFORM, 1.2 ORGANIZATION y 1.3 IDENTITY en adelante), en paralelo con cada operación.
