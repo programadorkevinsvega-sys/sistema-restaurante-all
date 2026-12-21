@@ -1,6 +1,6 @@
 # Cierre documental de subfase 0.4 — identidad, autorización y aislamiento
 
-**Estado:** auditoría documental completada; integración inicial en `main` mediante [PR #53](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/53); integración de esta auditoría pendiente de PR.
+**Estado:** auditoría documental completada; integración inicial en `main` mediante [PR #53](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/53); integración de esta auditoría mediante [PR #67](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/67).
 **Alcance:** consolidación y auditoría de diseño; no implementación técnica.
 **Fecha de auditoría:** 2026-12-18.
 **Regla de SQL:** no modificar archivos `.sql` de `migrations`, no crear migraciones ni alterar schemas, tablas, columnas, índices, triggers, constraints, roles o políticas existentes.
@@ -119,7 +119,7 @@ Cada decisión pendiente debe tener propietario, análisis de riesgo, valor/cont
 - [Validador de 0.4](../../scripts/docs/check_phase_0_4_security.py) y [workflow documental](../../.github/workflows/documentation-security.yml).
 - PR de cierre inicial: [#53](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/53).
 - PR de verificación RLS: [#54](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/54).
-- PR de auditoría de cierre: pendiente de registro.
+- PR de auditoría de cierre: [#67](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/67).
 
 ## 8. Prohibiciones y límites de este cierre
 
