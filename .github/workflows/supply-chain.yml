@@ -56,8 +56,6 @@ jobs:
       - name: Generate SBOMs and checksums
         run: |
           set -euo pipefail
-          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
-          export SOURCE_DATE_EPOCH
           mkdir -p dist/bin dist/sbom
           cargo cyclonedx \
             --manifest-path Cargo.toml \
@@ -68,6 +66,19 @@ jobs:
             cp "target/release/${crate}" "dist/bin/${crate}"
             mv "apps/${crate}/sbom.cdx.json" "dist/sbom/${crate}.cdx.json"
           done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          for path in sorted(Path("dist/sbom").glob("*.cdx.json")):
+              data = json.loads(path.read_text(encoding="utf-8"))
+              if (
+                  data.get("bomFormat") != "CycloneDX"
+                  or not data.get("specVersion")
+                  or not data.get("serialNumber")
+              ):
+                  raise SystemExit(f"invalid CycloneDX SBOM: {path}")
+          PY
           (cd dist && sha256sum bin/* sbom/* > SHA256SUMS && sha256sum -c SHA256SUMS)
 
       - name: Upload artifacts and SBOMs
