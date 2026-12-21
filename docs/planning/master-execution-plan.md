@@ -228,7 +228,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir autorización en el backend propietario, incluyendo workers y consumidores.
 
 **Dependencias:** 0.1 y 0.3.  
-**Documentos/ADR:** ADR-0008, 0011, 0020, 0021; ADR-0010 y 0012.  
+**Documentos/ADR:** ADR-0001, 0004, 0007, 0008, 0010, 0011, 0012, 0020, 0021, 0022 y 0023.
 
 #### Entregables
 
@@ -237,12 +237,15 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Contrato de contexto autenticado.
 - Diseño de aislamiento por módulo y proceso.
 - Casos negativos de autorización.
+- Especificación de sesiones, revocación y autenticación reforzada.
+- Diseño de acceso privilegiado y soporte excepcional.
+- Especificación de seguridad de contraseñas y autenticación.
 
 **Pruebas:** unitarias de políticas; integración con contexto/RLS; seguridad BOLA/IDOR, tenant cruzado, escalada horizontal/vertical y worker con contexto inválido.  
 **Criterios:** ningún ID o tenant enviado por cliente constituye autoridad; cada módulo propietario toma la decisión final.  
 **Puerta:** modelo aprobado y pruebas negativas definidas antes de construir operaciones protegidas.
 
-**Cierre documental de 0.4:** alcanzado mediante PR de cierre dedicado tras auditar el conjunto de especificaciones de identidad, contexto autenticado, RBAC/ABAC, aislamiento, sesiones, revocación, step-up y soporte excepcional. El cierre es de diseño: los casos negativos están definidos, pero no ejecutados; middleware, contratos Protobuf generados, RLS aplicada, sesiones operativas, aserciones firmadas, KMS/mTLS, revocación efectiva y pruebas técnicas permanecen pendientes en sus fases de implementación. Las decisiones de parámetros y contratos operativos pendientes se registran en el documento de cierre de 0.4 y bloquean habilitar los controles hasta resolverlas.
+**Cierre documental de 0.4:** auditoría completada el 2026-12-18 y registrada en el [registro de cierre de la subfase 0.4](../security/phase-0.4-closure-record.md); cierre inicial integrado en `main` mediante [PR #53](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/53) y verificación RLS en PostgreSQL limpio mediante [PR #54](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/54). El cierre es de diseño: los casos negativos de autorización, sesión, step-up y soporte están definidos pero no ejecutados en su totalidad; las pruebas RLS de PR #54 se ejecutan en CI sobre PostgreSQL limpio. Middleware, contratos Protobuf generados, RLS en entorno desplegado, sesiones operativas, aserciones firmadas, KMS/mTLS, revocación efectiva y pruebas técnicas permanecen pendientes en sus fases de implementación. Las decisiones de parámetros y contratos operativos pendientes se registran en el documento de cierre de 0.4 y bloquean habilitar los controles hasta resolverlas.
 
 ### 0.5 — Política transversal de validación de entradas
 

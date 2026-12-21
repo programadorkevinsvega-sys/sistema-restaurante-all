@@ -1,7 +1,7 @@
 # Matriz amenaza / control / fase / evidencia
 
 **Estado:** vigente
-**Versión:** 1.3
+**Versión:** 1.4
 **Fecha:** 2026-12-18
 **Fase:** 0.3
 **Fuente de amenazas:** [Modelo de amenazas](./threat-model.md)
@@ -58,7 +58,7 @@ Un control en estado Diseñado significa que existe la decisión pero no el cód
 
 | ID amenaza | Control | Tipo | Fase | ADR | Estado | Evidencia |
 |---|---|---|---|---|---|---|
-| D-01 | Aislamiento multi-tenant en PostgreSQL mediante RLS y rol por módulo; validación de tenant en cada operación de módulo propietario | Preventivo | 0.4; 0.6 | ADR-0021 | Diseñado | — |
+| D-01 | Aislamiento multi-tenant en PostgreSQL mediante RLS y rol por módulo; validación de tenant en cada operación de módulo propietario | Preventivo | 0.4; 0.6 | ADR-0021 | En implementación | [PR #54](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/54): 21 SQL históricos aplicados en PostgreSQL 15 limpio; RLS habilitado/forzado y política `tenant_isolation` en 477 tablas de 19 schemas; pruebas negativas IDENTITY/ORGANIZATION/CATALOG y helpers de contexto. Falta traslado canónico, roles runtime/migrator, middleware y pruebas por endpoint |
 | D-01 | Pruebas de cruce de tenant en cada endpoint y operación | Detectivo | 0.4 | ADR-0021 | Diseñado | — |
 | D-02 | RBAC + ABAC evaluado en módulo propietario; sin autorización delegada al BFF | Preventivo | 0.4 | ADR-0021 | Diseñado | — |
 | D-03 | Logs sin contraseñas, tokens, datos de pago ni payload personal; redacción automática | Preventivo | 0.8 | ADR-0015, ADR-0026 | Diseñado | — |

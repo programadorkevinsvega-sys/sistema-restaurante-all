@@ -1,8 +1,8 @@
 # Acceso privilegiado y soporte excepcional sobre datos de tenant
 
-**Estado:** propuesta de diseño para revisión — subfase 0.4  
-**Versión:** 1.0  
-**Fecha:** 2026-11-25  
+**Estado:** diseño aprobado — subfase 0.4\
+**Versión:** 1.1\
+**Fecha:** 2026-11-25\
 **Autoridad:** ADR-0020, ADR-0021, ADR-0023  
 **Propietario de la concesión:** PLATFORM — Admin Platform Backend  
 **Propietario de la autorización del recurso:** módulo de negocio correspondiente — Public Backend
@@ -228,7 +228,7 @@ Estas decisiones no se resuelven mediante valores inventados en esta especificac
 
 ## 12. Estado de implementación
 
-Propuesta documental para revisión. No existen aún flujo de solicitud/aprobación, contrato de
+Diseño aprobado. No existen aún flujo de solicitud/aprobación, contrato de
 concesión, validación entre PLATFORM y módulos, mecanismo de revocación, eventos AUDIT ni pruebas
 automatizadas. Los escenarios son criterios de diseño; no se han ejecutado.
 

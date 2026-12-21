@@ -49,6 +49,9 @@ SQLx.
 - [Contrato de contexto autenticado](../security/authenticated-context-contract.md): campos, semántica y reglas de propagación del contexto entre procesos y módulos; entregable de subfase 0.4.
 - [Diseño de aislamiento por módulo y proceso](../security/isolation-design.md): schemas PostgreSQL, roles, RLS, pools, mensajería y verificación; entregable de subfase 0.4.
 - [Casos negativos de autorización](../security/authorization-negative-cases.md): escenarios de rechazo obligatorios para todo endpoint y operación protegida; entregable de subfase 0.4.
+- [Acceso privilegiado y soporte excepcional](../security/privileged-access-and-exceptional-support.md): ciclo de vida, aprobación, validación y revocación de concesiones excepcionales; entregable de subfase 0.4.
+- [Sesiones, revocación y autenticación reforzada](../security/session-revocation-and-step-up-authentication.md): rotación, revocación, step-up y evidencia independiente; entregable de subfase 0.4.
+- [Cierre documental de la subfase 0.4](../security/phase-0.4-closure-record.md): auditoría, evidencia RLS de PR #54, límites y decisiones pendientes del diseño de identidad y autorización.
 - [Validación de entradas y contratos de datos](./input-validation-and-data-contracts.md): especificación técnica vigente conforme a ADR-0019 Accepted; no representa validadores ni middleware implementados.
 - [Catálogo de reglas y formatos de validación](../engineering/validation-rules-catalog.md): reglas mínimas por tipo de dato; entregable de subfase 0.5.
 - [Plantilla de contrato de entrada](../engineering/input-contract-template.md): estructura mínima por operación antes de implementar; entregable de subfase 0.5.
