@@ -1,7 +1,7 @@
 # Registro de riesgos residuales
 
 **Estado:** vigente
-**Versión:** 1.5
+**Versión:** 1.6
 **Fecha:** 2026-12-18
 **Fase:** 0.3/0.4
 **Fuente:** [Modelo de amenazas](./threat-model.md) y [Matriz de control](./threat-control-matrix.md)
@@ -35,23 +35,23 @@ explícita del propietario del producto.
 |---|---|
 | ID amenazas | S-01, S-03, E-06, E-07 |
 | Descripción | No existe implementación de autenticación, gestión de sesiones, rotación de tokens ni controles de navegador (CSP, cookies seguras). |
-| Motivo | La subfase 0.4 está pendiente. No se construye código de autenticación antes de que el modelo de identidad y autorización esté aprobado. |
-| Tratamiento | Mitigar: implementar autenticación, sesiones seguras, rotación y controles de navegador en 0.4; mantener las superficies no expuestas hasta verificarlo. |
+| Motivo | El diseño de 0.4 está cerrado documentalmente, pero la implementación de autenticación, sesiones y controles web está pendiente en las fases funcionales. |
+| Tratamiento | Mitigar: implementar autenticación, sesiones seguras, rotación, revocación, MFA y controles de navegador en 1.3; mantener las superficies no expuestas hasta verificarlo. |
 | Controles compensatorios | El repositorio no tiene superficies públicas desplegadas. No hay endpoints expuestos en esta etapa. |
-| Fase de cierre | 0.4 — Identidad, autorización y aislamiento |
+| Fase de cierre | 1.3 — IDENTITY: usuarios, autenticación y sesiones |
 | Propietario | @programadorkevinsvega-sys |
-| Condición de revisión | Si se expone cualquier endpoint antes de completar 0.4 |
+| Condición de revisión | Si se expone cualquier endpoint, sesión o control web antes de completar 1.3 |
 
 ### RR-002 — Aislamiento multi-tenant y RBAC (D-01, D-02, E-01, E-02, E-04)
 
 | Campo | Valor |
 |---|---|
 | ID amenazas | D-01, D-02, E-01, E-02, E-04, DOM-04, DOM-07 |
-| Descripción | Existe DDL histórico RLS en determinados módulos/tablas, pero no se ha acreditado su aplicación ni cobertura completa; tampoco provisión de roles runtime/migrator, lógica ejecutable RBAC/ABAC, aislamiento efectivo entre sucursales ni resolución confiable del ámbito del dispositivo. |
-| Motivo | Modelo y contrato en 0.4; distribución canónica de SQL, reconciliación de referencias cross-schema, roles y verificación de RLS en 0.6 y fases funcionales. |
-| Tratamiento | Mitigar: inventariar DDL sin reescribir históricos ahora; trasladar/corregir SQL mediante cambios autorizados, provisionar roles y probar RLS/autorización antes de exponer datos. |
-| Controles compensatorios | No hay base de datos en producción ni datos reales expuestos en esta etapa. |
-| Fase de cierre | Diseño: 0.4. SQL/roles/RLS y pruebas: 0.6 y fases funcionales correspondientes. |
+| Descripción | El diseño de 0.4 está cerrado y PR #54 acreditó en PostgreSQL 15 limpio la aplicación de los 21 SQL históricos y RLS habilitado/forzado con política en 477 tablas tenant-scoped de 19 schemas. No acredita traslado canónico del SQL, corrección de referencias cross-schema, provisión de roles runtime/migrator en entorno real, middleware RBAC/ABAC, aislamiento funcional entre sucursales ni resolución del ámbito del dispositivo. |
+| Motivo | Distribución canónica de SQL, reconciliación de referencias cross-schema, roles y verificación en entorno desplegado en 0.6; lógica RBAC/ABAC y pruebas por módulo en 1.4 y fases funcionales. |
+| Tratamiento | Mitigar: conservar el SQL histórico sin reescribirlo ahora; trasladar/corregir mediante cambios autorizados, provisionar roles y probar RLS/autorización antes de exponer datos. |
+| Controles compensatorios | No hay base de datos en producción ni datos reales expuestos en esta etapa; la cobertura RLS se verifica en CI sobre PostgreSQL limpio. |
+| Fase de cierre | Diseño: 0.4 cerrado. SQL canónico/roles/verificación desplegada: 0.6. RBAC/ABAC y pruebas funcionales: 1.4 y fases funcionales correspondientes. |
 | Propietario | @programadorkevinsvega-sys |
 | Condición de revisión | Antes de trasladar/corregir SQL, aplicar migraciones, provisionar roles o exponer datos; revisar cambios en tablas tenant-scoped |
 

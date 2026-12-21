@@ -1,9 +1,9 @@
 # Sesiones, revocación y autenticación reforzada
 
-**Estado:** propuesta de diseño para revisión — subfase 0.4  
-**Versión:** 1.0  
-**Fecha:** 2026-11-25  
-**Autoridad:** ADR-0008, ADR-0011, ADR-0020, ADR-0021 y ADR-0022  
+**Estado:** diseño aprobado — subfase 0.4\
+**Versión:** 1.1\
+**Fecha:** 2026-11-25\
+**Autoridad:** ADR-0008, ADR-0011, ADR-0020, ADR-0021 y ADR-0022\
 **Propietarios:** IDENTITY (sesiones de usuarios tenant) y PLATFORM (sesiones de operadores SaaS)
 
 **Documentos relacionados:**
@@ -288,8 +288,8 @@ Cada decisión deberá tener propietario, justificación de riesgo, valor verifi
 
 ## 11. Estado de implementación y puerta
 
-Esta propuesta no implementa autenticación, sesiones, rotación, revocación, step-up, cookies, contratos, middleware, auditoría, cachés ni infraestructura. No modifica archivos SQL ni crea migraciones.
+Este diseño no implementa autenticación, sesiones, rotación, revocación, step-up, cookies, contratos, middleware, auditoría, cachés ni infraestructura. No modifica archivos SQL ni crea migraciones.
 
 Antes de implementar deben aprobarse las decisiones del apartado 10, cerrar los contratos versionados y mapear los casos negativos a pruebas automatizadas. La implementación funcional de IDENTITY/PLATFORM y los controles web se ejecutará en sus fases correspondientes, respetando ownership y dependencias del plan maestro.
 
-La puerta documental de 0.4 solo podrá cerrarse cuando el diseño sea aprobado y las pruebas negativas estén definidas. La puerta técnica posterior exige pruebas ejecutadas con evidencia; este documento no las acredita.
+La puerta documental de 0.4 queda cerrada con este diseño y los casos negativos definidos; véase el [registro de cierre de 0.4](./phase-0.4-closure-record.md). La puerta técnica posterior exige pruebas ejecutadas con evidencia; este documento no las acredita.

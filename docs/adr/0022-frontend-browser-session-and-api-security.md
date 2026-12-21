@@ -86,4 +86,4 @@ Inventariar aplicaciones/orígenes/scripts; definir flujos web con ADR-0011/0018
 
 ## Estado de implementación
 
-Proposed. No afirma que CSP, CSRF, CORS, cookies, cabeceras o controles frontend estén implementados.
+Accepted. No afirma que CSP, CSRF, CORS, cookies, cabeceras o controles frontend estén implementados.
