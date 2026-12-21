@@ -146,7 +146,7 @@ El cliente POS y el dispositivo son una superficie distinta de los cuatro proces
 | Backups/WAL/PITR | Cifrado, acceso separado, aislamiento/inmutabilidad cuando aplique, integridad y restauración probada | ADR-0010, ADR-0023, ADR-0026 | Diseñado | |
 | Object storage | Privado por defecto, autorización en descarga, URLs firmadas acotadas, cuarentena/validación y retención | ADR-0027 | Diseñado | |
 | IA/proveedores | Minimización, clasificación, contrato/retención revisados, aislamiento de contexto y herramientas de mínimo privilegio | ADR-0018, ADR-0020, ADR-0023, ADR-0026 | Diseñado | |
-| CI/CD | Permisos mínimos por job, acciones verificadas, separación PR/build/deploy, artefactos trazables | ADR-0024 | En implementación | Ruleset `protect-main` con PR y dos checks obligatorios; Actions GitHub-owned con pinning SHA y token `read`; workflows sin secretos; sin pipeline de build/deploy ni SCA/SBOM/firma |
+| CI/CD | Permisos mínimos por job, acciones verificadas, separación PR/build/deploy, artefactos trazables | ADR-0024 | En implementación | Ruleset `protect-main` con PR y checks obligatorios; Actions GitHub-owned con pinning SHA y token `read`; workflows sin secretos; `supply-chain.yml` con SCA, SBOM y atestaciones keyless en `main`; sin publicación ni despliegue |
 
 ## Notas de actualización
 

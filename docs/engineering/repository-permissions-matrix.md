@@ -1,6 +1,6 @@
 # Matriz de permisos de repositorio y CI
 
-**Estado observado:** 2026-12-17, mediante la API de GitHub y la configuración del repositorio.\
+**Estado observado:** 2026-12-17, mediante la API de GitHub y la configuración del repositorio; controles de cadena de suministro incorporados en el workflow el 2026-12-21, pendientes de primera ejecución en `main` y de verificación de atestaciones.\
 **Alcance:** acceso al repositorio `programadorkevinsvega-sys/sistema-restaurante-all`, workflows de Actions, secretos de Actions/Dependabot, environments y claves de despliegue.\
 **Regla:** esta matriz no contiene secretos ni valores de tokens. Una capacidad documentada no se presenta como identidad de despliegue ni como permiso de producción.
 
@@ -25,7 +25,7 @@ La API de colaboradores devolvió un único actor (`programadorkevinsvega-sys`, 
 | Pinning obligatorio de acciones | Sí | `sha_pinning_required: true`; los workflows deben referenciar acciones por SHA completo |
 | Permiso por defecto del `GITHUB_TOKEN` | Solo lectura | `default_workflow_permissions: read`; `can_approve_pull_request_reviews: false` |
 | Permisos declarados en cada workflow | No impuestos automáticamente | Prueba temporal #64: un workflow dummy con `permissions: write-all` y solo `echo` se ejecutó pese al permiso por defecto; no hubo escrituras y se cerró sin fusionar. La revisión del diff debe rechazar elevaciones; los workflows versionados declaran `contents: read` |
-| Workflow con escritura o despliegue | No existe | Todos los workflows actuales declaran `permissions: contents: read` y no usan secretos de despliegue |
+| Workflow con escritura limitada | Solo atestación en `main` | `.github/workflows/supply-chain.yml`: `sca` y `build-sbom` usan `contents: read`; el job `attest` solo se ejecuta en `main` con `id-token: write` y `attestations: write`, sin secretos ni despliegue |
 | Aprobación de workflows de forks | Sin secretos de repositorio | Los workflows de validación no reciben secretos ni permisos de escritura; el repositorio es público |
 | Secretos de Actions | Ninguno | `total_count: 0` en `GET /repos/.../actions/secrets` |
 | Secretos de Dependabot | Ninguno | `total_count: 0` en `GET /repos/.../dependabot/secrets` |
@@ -39,8 +39,9 @@ La API de colaboradores devolvió un único actor (`programadorkevinsvega-sys`, 
 | `.github/workflows/documentation-security.yml` | `pull_request`, `push` a `main`, `workflow_dispatch` | `contents: read` | Ninguno | Validación no privilegiada de Markdown, enlaces, ownership 0.1, Gitleaks; no despliega | `Markdown and secret validation` (obligatorio en `protect-main`) |
 | `.github/workflows/rust-workspace.yml` | `pull_request`, `push` a `main`, `workflow_dispatch` | `contents: read` | Ninguno | Validación no privilegiada de formato, check y tests del workspace | `Format, check and test Cargo workspace` (obligatorio en `protect-main`) |
 | `.github/workflows/phase-0-4-database-security.yml` | `pull_request` y `push` a `main` filtrados por `migrations/**`, `scripts/security/**` y el propio workflow; `workflow_dispatch` | `contents: read` | Ninguno | Prueba de seguridad de base de datos con servicio PostgreSQL; no despliega | `PostgreSQL migrations and RLS enforcement`; check condicionado por rutas, no obligatorio globalmente |
+| `.github/workflows/supply-chain.yml` | `pull_request`, `push` a `main`, `workflow_dispatch` | `contents: read`; job `attest` en `main` con `id-token: write` y `attestations: write` | Ninguno | SCA con `cargo-deny`, build release, SBOM CycloneDX y atestaciones de procedencia/SBOM con `actions/attest`; no publica ni despliega | `SCA with cargo-deny`, `Build and SBOM`; `Attest artifacts and SBOM` solo en `main`; no incluidos aún como obligatorios en `protect-main` |
 
-No existe workflow de build de imagen, publicación, firma, release ni despliegue. Por tanto no hay identidad de despliegue productiva ni environment privilegiado que evaluar; su incorporación exigirá separar la validación no privilegiada del job de despliegue, usar environment protegido y credenciales de corta duración conforme a ADR-0024. El job documental usa una imagen Docker por tag versionado en un contexto sin secretos; no es un pipeline privilegiado.
+No existe workflow de build de imagen, publicación, release ni despliegue. El workflow de cadena de suministro construye binarios release y emite atestaciones keyless en `main`, pero no publica artefactos ni despliega; su incorporación a despliegue exigirá separar validación y publicación, usar environment protegido y credenciales de corta duración conforme a ADR-0024. El job documental usa una imagen Docker por tag versionado en un contexto sin secretos; no es un pipeline privilegiado.
 
 ## 4. Secretos, dependencias y cadena de suministro
 
@@ -53,7 +54,7 @@ No existe workflow de build de imagen, publicación, firma, release ni despliegu
 | Dependabot security updates | Habilitado | `dependabot_security_updates.status: enabled` |
 | Dependabot version updates | Configurado | `.github/dependabot.yml` para Cargo y GitHub Actions, semanal, agrupado para minor/patch y con límite de PRs abiertos |
 | Gitleaks | Activo en CI documental | Escanea commits cambiados en el PR; no sustituye SCA ni revisión de dependencias |
-| SCA / SBOM / procedencia y firma de artefactos | No implementado | Corresponde a una fase posterior de cadena de suministro y despliegue; no se declara activo |
+| SCA / SBOM / procedencia y firma de artefactos | Implementado en CI, pendiente de primera ejecución en `main` | `.github/workflows/supply-chain.yml` usa `cargo-deny` 0.22.3 con `deny.toml`, `cargo-cyclonedx` 0.5.10 para SBOM CycloneDX 1.6 por crate y `actions/attest` fijado por SHA para procedencia y SBOM en `main`; sin secretos, sin registro de imágenes y sin despliegue |
 
 ## 5. Reglas de administración
 
@@ -72,3 +73,5 @@ No existe workflow de build de imagen, publicación, firma, release ni despliegu
 - [Workflow documental y de secretos](../../.github/workflows/documentation-security.yml)
 - [Workflow del workspace Rust](../../.github/workflows/rust-workspace.yml)
 - [Workflow de seguridad de base de datos](../../.github/workflows/phase-0-4-database-security.yml)
+- [Workflow de cadena de suministro](../../.github/workflows/supply-chain.yml)
+- [Política de dependencias de cargo-deny](../../deny.toml)

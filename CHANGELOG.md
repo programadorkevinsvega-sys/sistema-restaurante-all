@@ -13,6 +13,7 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 - Validación automatizada de la trazabilidad de amenazas, controles, criterios, riesgos, baseline y tabletop de la subfase 0.3 en CI.
 - Cierre documental de la subfase 0.4: auditoría del modelo de identidad y autorización, contexto autenticado, RBAC/ABAC, aislamiento, sesiones, step-up, soporte excepcional y seguridad de contraseñas.
 - Validación automatizada de la coherencia documental del cierre de la subfase 0.4 en CI.
+- Workflow de cadena de suministro en CI con SCA (`cargo-deny`), SBOM CycloneDX por crate (`cargo-cyclonedx`) y atestaciones keyless de procedencia/SBOM en `main` (`actions/attest`).
 
 ### Changed
 
@@ -33,6 +34,7 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 
 ### Security
 
+- SCA, SBOM y atestaciones de procedencia/SBOM incorporados en `.github/workflows/supply-chain.yml`; atestaciones solo en `main` con `id-token: write` y `attestations: write`, sin secretos ni despliegue. Pendientes de primera ejecución en `main`, checks obligatorios y verificación antes de desplegar.
 - Riesgos residuales de integridad de precios, inventario y versionado de recetas registrados en `RR-016`; todas las amenazas altas/críticas quedan vinculadas a un riesgo residual.
 - Cierre documental de 0.4 sin declarar implementados autenticación, RBAC/ABAC, aserciones firmadas, KMS/mTLS, revocación efectiva ni RLS en entorno desplegado; la evidencia de PR #54 se limita a PostgreSQL 15 limpio y pruebas RLS seleccionadas.
 - Alertas de vulnerabilidades y actualizaciones de seguridad de Dependabot habilitadas; actualizaciones de versiones agrupadas configuradas para Cargo y GitHub Actions.

@@ -1,0 +1,128 @@
+name: Software Supply Chain
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supply-chain-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sca:
+    name: SCA with cargo-deny
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install stable Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Install cargo-deny
+        run: cargo install --locked cargo-deny --version 0.22.3
+
+      - name: Check dependencies, advisories, licenses and sources
+        run: cargo deny --locked check
+
+  build-sbom:
+    name: Build and SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Install stable Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Install cargo-cyclonedx
+        run: cargo install --locked cargo-cyclonedx --version 0.5.10
+
+      - name: Build release artifacts
+        run: cargo build --workspace --release --locked
+
+      - name: Generate SBOMs and checksums
+        run: |
+          set -euo pipefail
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
+          mkdir -p dist/bin dist/sbom
+          cargo cyclonedx \
+            --manifest-path Cargo.toml \
+            --format json \
+            --spec-version 1.6 \
+            --override-filename sbom.cdx
+          for crate in admin-bff admin-platform-backend public-backend public-bff; do
+            cp "target/release/${crate}" "dist/bin/${crate}"
+            mv "apps/${crate}/sbom.cdx.json" "dist/sbom/${crate}.cdx.json"
+          done
+          (cd dist && sha256sum bin/* sbom/* > SHA256SUMS && sha256sum -c SHA256SUMS)
+
+      - name: Upload artifacts and SBOMs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: supply-chain-${{ github.run_id }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  attest:
+    name: Attest artifacts and SBOM
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: build-sbom
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download artifacts and SBOMs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: supply-chain-${{ github.run_id }}
+          path: dist
+
+      - name: Verify artifact checksums
+        run: (cd dist && sha256sum -c SHA256SUMS)
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: dist/bin/*
+
+      - name: Attest SBOM for admin-bff
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: dist/bin/admin-bff
+          sbom-path: dist/sbom/admin-bff.cdx.json
+
+      - name: Attest SBOM for admin-platform-backend
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: dist/bin/admin-platform-backend
+          sbom-path: dist/sbom/admin-platform-backend.cdx.json
+
+      - name: Attest SBOM for public-backend
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: dist/bin/public-backend
+          sbom-path: dist/sbom/public-backend.cdx.json
+
+      - name: Attest SBOM for public-bff
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: dist/bin/public-bff
+          sbom-path: dist/sbom/public-bff.cdx.json
