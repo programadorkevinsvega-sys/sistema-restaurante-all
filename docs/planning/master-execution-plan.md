@@ -184,7 +184,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Puerta:** reglas verificadas en GitHub y evidencia conservada; no basta con documentación.
 
-**Cierre documental de 0.2:** evidencia completa y probada el 2026-12-17/18 en [registro de cierre de la subfase 0.2](../engineering/phase-0.2-closure-record.md); integrado mediante [PR #60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60). La ampliación del 2026-12-21 incorpora SCA, SBOM y atestaciones de procedencia/SBOM en `.github/workflows/supply-chain.yml`, pendientes de primera ejecución en `main` y de checks obligatorios. No acredita publicación inmutable, despliegue productivo ni revisión independiente (RR-007/RR-013 permanecen abiertos).
+**Cierre documental de 0.2:** evidencia completa y probada el 2026-12-17/18 en [registro de cierre de la subfase 0.2](../engineering/phase-0.2-closure-record.md); integrado mediante [PR #60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60). La ampliación del 2026-12-21 incorpora SCA, SBOM y atestaciones de procedencia/SBOM en `.github/workflows/supply-chain.yml`, con primera ejecución verificada en `main` (run 50855207319, commit `a7fb7cc`) y checks aún pendientes de incorporar al Ruleset. No acredita publicación inmutable, despliegue productivo ni revisión independiente (RR-007/RR-013 permanecen abiertos).
 
 ### 0.3 — Modelo de amenazas y requisitos de seguridad
 

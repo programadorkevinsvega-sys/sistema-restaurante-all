@@ -83,6 +83,7 @@ El estado de MFA/2FA de la cuenta no se puede verificar mediante el dato públic
 - La rama `main` aparece con `protected: true`; no existe branch protection clásica (404) porque la cobertura se realiza mediante Ruleset.
 - La matriz de permisos registra las consultas a colaboradores, Actions, secrets, environments, claves y estado de secret scanning/Dependabot.
 - Las pruebas controladas (autorizadas) confirmaron en 2026-12-18 que un push directo y un force-push a `main` son rechazados por GitHub con `GH013` (`Changes must be made through a pull request`, `Cannot force-push to this branch`, checks obligatorios); `main` permaneció en `c5d8272`. El workflow dummy con `permissions: write-all` del PR temporal #64 se ejecutó, confirmando que la revisión del diff debe rechazar permisos excesivos; no se fusionó y la rama se eliminó. Detalle en el [cierre de 0.2](./phase-0.2-closure-record.md).
+- La primera ejecución de `supply-chain.yml` en `main` (run 50855207319, commit `a7fb7cc`) terminó en `success`; `gh attestation verify` confirmó procedencia SLSA y SBOM CycloneDX de los cuatro binarios. Sus checks aún no están en `required_status_checks`; su incorporación al Ruleset requiere autorización separada.
 
 **Criterio de cierre:** Ruleset activo y alineado con el modelo solo-maintainer; checks reales obligatorios probados; PR obligatorio, resolución de conversaciones, bloqueo de force-push/borrado y bypass vacío verificados; permisos revisados; evidencia almacenada. La revisión independiente se activará cuando se incorpore un segundo colaborador autorizado.
 

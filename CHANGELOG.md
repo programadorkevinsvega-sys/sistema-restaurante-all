@@ -34,7 +34,7 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 
 ### Security
 
-- SCA, SBOM y atestaciones de procedencia/SBOM incorporados en `.github/workflows/supply-chain.yml`; atestaciones solo en `main` con `id-token: write` y `attestations: write`, sin secretos ni despliegue. Pendientes de primera ejecución en `main`, checks obligatorios y verificación antes de desplegar.
+- SCA, SBOM y atestaciones de procedencia/SBOM incorporados en `.github/workflows/supply-chain.yml`; atestaciones solo en `main` con `id-token: write` y `attestations: write`, sin secretos ni despliegue. Primera ejecución verificada en `main` (run 50855207319, commit `a7fb7cc`) y atestaciones de los cuatro binarios verificadas con `gh attestation verify`; pendientes checks obligatorios y verificación antes de desplegar.
 - Riesgos residuales de integridad de precios, inventario y versionado de recetas registrados en `RR-016`; todas las amenazas altas/críticas quedan vinculadas a un riesgo residual.
 - Cierre documental de 0.4 sin declarar implementados autenticación, RBAC/ABAC, aserciones firmadas, KMS/mTLS, revocación efectiva ni RLS en entorno desplegado; la evidencia de PR #54 se limita a PostgreSQL 15 limpio y pruebas RLS seleccionadas.
 - Alertas de vulnerabilidades y actualizaciones de seguridad de Dependabot habilitadas; actualizaciones de versiones agrupadas configuradas para Cargo y GitHub Actions.
