@@ -100,6 +100,7 @@ def main() -> int:
         "60 casos",
         "RR-003",
         "PR #37",
+        "PR #71",
         "2026-12-21",
         "No se implementaron validadores",
         "Decisión aceptada; no implementada",

@@ -32,7 +32,7 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 - Registro documental del cierre de la subfase 0.1 y enlaces de índices y plan maestro.
 - Riesgo residual faltante para DOM-01, DOM-02 y DOM-05; trazabilidad de amenazas y riesgos normalizada por riesgo.
 - Cierre de 0.4 enlazado a PR #53 y #54, con RLS verificada en CI y pendientes de entorno desplegado correctamente delimitados.
-- Cierre de 0.5 enlazado a PR #37 y al PR de cierre; matriz de pruebas negativas ampliada de 54 a 60 casos y alineada con el catálogo de errores y los casos de mass assignment de 0.4.
+- Cierre de 0.5 enlazado a PR #37 y [PR #71](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/71); matriz de pruebas negativas ampliada de 54 a 60 casos y alineada con el catálogo de errores y los casos de mass assignment de 0.4.
 - Estado de implementación de ADR-0022 corregido a `Accepted`, coherente con su encabezado y el índice de ADR.
 
 ### Security

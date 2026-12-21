@@ -1,6 +1,6 @@
 # Cierre documental de subfase 0.5 — política transversal de validación de entradas
 
-**Estado:** auditoría documental completada; entregables originales integrados en `main` mediante [PR #37](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/37) (commit `1370c0e`, 2026-11-25); cierre y auditoría actuales integrados mediante el PR de cierre de 0.5.\
+**Estado:** auditoría documental completada; entregables originales integrados en `main` mediante [PR #37](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/37) (commit `1370c0e`, 2026-11-25); cierre y auditoría actuales integrados mediante [PR #71](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/71).\
 **Alcance:** consolidación y auditoría documental de la política transversal de validación de entradas; no implementación técnica.\
 **Fecha de auditoría:** 2026-12-21.\
 **Regla de SQL:** no se modifican, crean, mueven ni ejecutan migraciones, schemas, roles, tablas, políticas o consultas.
@@ -74,7 +74,7 @@ Validación local en la rama de cierre:
 - `python3 scripts/docs/check_phase_0_4_security.py`: sin regresiones de 0.4.
 - `git diff --check`: sin errores de espacios ni conflictos.
 
-El CI del PR de cierre ejecutará el validador de 0.5 dentro del check obligatorio `Markdown and secret validation`; el resultado se registrará en el PR y en la evidencia de integración.
+El CI del PR #71 ejecutará el validador de 0.5 dentro del check obligatorio `Markdown and secret validation`; el resultado se registrará en el PR y en la evidencia de integración.
 
 ## 5. Límites y riesgos residuales
 
@@ -110,6 +110,7 @@ El CI del PR de cierre ejecutará el validador de 0.5 dentro del check obligator
 - [Casos negativos de autorización](../security/authorization-negative-cases.md), mass assignment alineado con 0.5.
 - [Validador de 0.5](../../scripts/docs/check_phase_0_5_validation.py) y [workflow documental](../../.github/workflows/documentation-security.yml).
 - Entregables originales: PR [#37](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/37), commit `1370c0e`.
+- Cierre y auditoría actuales: PR [#71](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/71).
 
 ## 8. Prohibiciones y límites de este cierre
 
