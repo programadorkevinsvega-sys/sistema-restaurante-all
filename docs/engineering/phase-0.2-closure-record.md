@@ -1,6 +1,6 @@
 # Cierre documental de subfase 0.2 — gobernanza documental y desarrollo seguro
 
-**Estado:** cierre documental original con evidencia verificada e integración en `main` mediante [PR #60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60); ampliación de cadena de suministro incorporada en el workflow el 2026-12-21, pendiente de primera ejecución en `main` y de verificación de atestaciones.\
+**Estado:** cierre documental original con evidencia verificada e integración en `main` mediante [PR #60](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/60); ampliación de cadena de suministro incorporada el 2026-12-21 y primera ejecución verificada en `main` (run 50855207319, commit `a7fb7cc`).\
 **Alcance:** gobernanza del repositorio, protección de `main`, flujo de contribución y revisión, permisos de repositorio/CI, dependencias, secretos y checklist de PR seguro; ampliación posterior: SCA, SBOM y atestaciones de procedencia/SBOM de los binarios release en CI. No incluye código de producto, publicación inmutable, despliegue productivo ni revisión independiente.\
 **Fecha de observación:** 2026-12-17; pruebas controladas ejecutadas el 2026-12-17/18.\
 **Regla de SQL:** no se modifican, crean, mueven ni ejecutan migraciones, schemas, roles, tablas, políticas o consultas.
@@ -59,13 +59,13 @@ Pruebas ejecutadas sobre el repositorio real; las ramas temporales se cerraron s
 | `main` no acepta cambios fuera del flujo protegido | Cumplido y probado | Ruleset activo; push directo y force-push rechazados con `GH013`; `main` permaneció en `c5d8272`; PR #60 sujeto al Ruleset |
 | Workflows con permisos mínimos y sin secretos expuestos a código no confiable | Cumplido para los workflows versionados; límite de plataforma registrado | Todos los workflows declaran `contents: read` y no usan secretos; el job `attest` de `supply-chain.yml` eleva solo `id-token: write` y `attestations: write` en `main`; están sujetos a Actions GitHub-owned con pinning SHA; la prueba #64 demostró que GitHub no bloquea automáticamente un `write-all` declarado en un PR, por lo que la revisión del diff es obligatoria |
 | CODEOWNERS no se presenta como enforcement sin reglas que exijan revisión | Cumplido | `require_code_owner_review: false`; gobernanza y setup lo explicitan; revisión independiente pospuesta a segundo colaborador |
-| Política de dependencias y vulnerabilidades definida y parcialmente automatizada | Cumplido con límites | Dependabot configurado y alertas habilitadas; SCA/SBOM/atestaciones incorporados en `supply-chain.yml`, pendientes de primera ejecución en `main`, de checks obligatorios y de verificación previa a despliegue; RR-013 permanece abierto |
+| Política de dependencias y vulnerabilidades definida y parcialmente automatizada | Cumplido con límites | Dependabot configurado y alertas habilitadas; SCA/SBOM/atestaciones incorporados y ejecutados en `supply-chain.yml` (run 50855207319); pendientes checks obligatorios y verificación previa a despliegue; RR-013 permanece abierto |
 | Evidencia conservada en el repositorio y en el PR | Cumplido | Documentos actualizados, enlaces de ejecuciones y resultados de pruebas registrados; PR #60 con CI obligatorio |
 
 ## 6. Decisiones, límites y riesgos residuales
 
 - La revisión independiente no es posible con un único mantenedor; se mantiene `RR-007` con controles compensatorios verificados y se reevaluará al incorporar un segundo colaborador autorizado, momento en que se actualizarán Ruleset y CODEOWNERS.
-- `RR-013` permanece abierto para la primera ejecución verificada de SCA/SBOM/atestaciones en `main`, la incorporación de sus checks al Ruleset, publicación inmutable, runner de despliegue aislado y environments productivos protegidos. La gobernanza de 0.2 no sustituye esos controles.
+- `RR-013` permanece abierto para la incorporación de los checks de cadena de suministro al Ruleset, publicación inmutable, runner de despliegue aislado y environments productivos protegidos. La gobernanza de 0.2 no sustituye esos controles.
 - Los secretos operativos siguen pendientes de gestor externo y rotación/revocación (`RR-004`); Gitleaks y secret scanning son controles complementarios. La prueba con un valor sintético de baja entropía no fue detectada; Gitleaks solo bloqueó la API key ficticia de alta entropía. Los escáneres no garantizan detectar todo secreto y no sustituyen la revisión.
 - GitHub no impone automáticamente que un workflow declare permisos mínimos: un workflow dummy con `write-all` se ejecutó en el PR temporal #64 y se cerró sin fusionar. Los workflows versionados sí declaran `contents: read`, usan solo acciones GitHub-owned fijadas por SHA y no tienen secretos/environments; la revisión propia estructurada del diff debe rechazar cualquier elevación de permisos.
 - Patrones no proveedor y validity checks de secret scanning están deshabilitados; MFA no se verificó por API. Se registran como límites, no como controles activos.
@@ -98,7 +98,7 @@ El 2026-12-21 se incorporó `.github/workflows/supply-chain.yml` para cubrir los
 
 Límites y verificación pendiente:
 
-- El workflow se ejecutará en PR para `SCA with cargo-deny` y `Build and SBOM`; la atestación solo se ejecuta en `main`, por lo que su primera ejecución real debe verificarse después de fusionar.
+- El workflow se ejecutó en PR para `SCA with cargo-deny` y `Build and SBOM`; en `main` (run 50855207319) pasaron SCA, build/SBOM y `Attest artifacts and SBOM`. `gh attestation verify` confirmó las atestaciones de procedencia (`https://slsa.dev/provenance/v1`) y SBOM CycloneDX (`https://cyclonedx.org/bom`) de los cuatro binarios contra el repositorio, el workflow `supply-chain.yml`, el commit `a7fb7cc` y `refs/heads/main`.
 - Los checks nuevos no están todavía en `required_status_checks` de `protect-main`; añadirlos requiere una actualización autorizada del Ruleset.
 - No hay publicación inmutable, escaneo de imágenes/SO, environment protegido ni despliegue; `RR-013` permanece abierto.
 - La verificación de atestaciones con `gh attestation verify` antes de desplegar queda pendiente de un pipeline de despliegue.

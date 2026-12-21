@@ -1,6 +1,6 @@
 # Matriz de permisos de repositorio y CI
 
-**Estado observado:** 2026-12-17, mediante la API de GitHub y la configuración del repositorio; controles de cadena de suministro incorporados en el workflow el 2026-12-21, pendientes de primera ejecución en `main` y de verificación de atestaciones.\
+**Estado observado:** 2026-12-17, mediante la API de GitHub y la configuración del repositorio; controles de cadena de suministro incorporados el 2026-12-21 y primera ejecución verificada en `main` (run 50855207319, commit `a7fb7cc`).\
 **Alcance:** acceso al repositorio `programadorkevinsvega-sys/sistema-restaurante-all`, workflows de Actions, secretos de Actions/Dependabot, environments y claves de despliegue.\
 **Regla:** esta matriz no contiene secretos ni valores de tokens. Una capacidad documentada no se presenta como identidad de despliegue ni como permiso de producción.
 
@@ -54,7 +54,7 @@ No existe workflow de build de imagen, publicación, release ni despliegue. El w
 | Dependabot security updates | Habilitado | `dependabot_security_updates.status: enabled` |
 | Dependabot version updates | Configurado | `.github/dependabot.yml` para Cargo y GitHub Actions, semanal, agrupado para minor/patch y con límite de PRs abiertos |
 | Gitleaks | Activo en CI documental | Escanea commits cambiados en el PR; no sustituye SCA ni revisión de dependencias |
-| SCA / SBOM / procedencia y firma de artefactos | Implementado en CI, pendiente de primera ejecución en `main` | `.github/workflows/supply-chain.yml` usa `cargo-deny` 0.22.3 con `deny.toml`, `cargo-cyclonedx` 0.5.10 para SBOM CycloneDX 1.6 por crate y `actions/attest` fijado por SHA para procedencia y SBOM en `main`; sin secretos, sin registro de imágenes y sin despliegue |
+| SCA / SBOM / procedencia y firma de artefactos | Implementado y verificado en `main` (run 50855207319) | `.github/workflows/supply-chain.yml` usa `cargo-deny` 0.22.3 con `deny.toml`, `cargo-cyclonedx` 0.5.10 para SBOM CycloneDX 1.6 por crate y `actions/attest` fijado por SHA para procedencia y SBOM en `main`; `gh attestation verify` confirmó procedencia y SBOM CycloneDX de los cuatro binarios; sin secretos, sin registro de imágenes y sin despliegue |
 
 ## 5. Reglas de administración
 
