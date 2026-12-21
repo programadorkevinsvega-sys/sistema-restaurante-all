@@ -81,8 +81,8 @@ No selecciona herramientas, runners, registries, formato SBOM concreto ni plataf
 
 ## Plan futuro
 
-Auditar permisos; definir matriz por workflow/environment; integrar escaneo; establecer SBOM/procedencia; firmar/verificar artefactos; aplicar gates; definir proceso de vulnerabilidades; probar workflow comprometido y secreto expuesto.
+Auditar permisos; definir matriz por workflow/environment; integrar escaneo; completar verificación de SBOM/procedencia y atestaciones antes de publicar/desplegar; establecer publicación inmutable y gates; definir proceso de vulnerabilidades; probar workflow comprometido y secreto expuesto.
 
 ## Estado de implementación
 
-La decisión arquitectónica está **Accepted**; su implementación permanece pendiente y se ejecuta por subfases del plan maestro. La política operativa se desarrolla en [Gobernanza del repositorio y contribución segura](../engineering/repository-governance-and-secure-contribution.md). La aceptación del ADR no demuestra que existan Rulesets, workflows reforzados, análisis de dependencias, SBOM, procedencia, firmas, runners aislados ni despliegues protegidos.
+La decisión arquitectónica está **Accepted**; su implementación es parcial y se ejecuta por subfases del plan maestro. La política operativa se desarrolla en [Gobernanza del repositorio y contribución segura](../engineering/repository-governance-and-secure-contribution.md). El workflow `.github/workflows/supply-chain.yml` incorpora SCA con `cargo-deny`, SBOM CycloneDX por crate y atestaciones de procedencia/SBOM con `actions/attest` en `main`; su primera ejecución en `main`, la incorporación de sus checks al Ruleset y la verificación de atestaciones antes de despliegue permanecen pendientes. La implementación de SCA/SBOM/atestaciones no demuestra por sí sola que existan runners aislados, environments productivos protegidos, publicación inmutable ni despliegues protegidos.

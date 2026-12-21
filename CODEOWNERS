@@ -5,6 +5,7 @@
 /GEMINI.md @programadorkevinsvega-sys
 /Cargo.toml @programadorkevinsvega-sys
 /Cargo.lock @programadorkevinsvega-sys
+/deny.toml @programadorkevinsvega-sys
 /docs/ @programadorkevinsvega-sys
 /scripts/ @programadorkevinsvega-sys
 /infrastructure/ @programadorkevinsvega-sys

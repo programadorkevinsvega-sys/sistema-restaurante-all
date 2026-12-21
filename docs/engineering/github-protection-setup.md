@@ -15,7 +15,7 @@ La matriz completa de actores, permisos, workflows, secretos y limitaciones est�
 | Revisión de Code Owners | ✅ Alineada con modelo solo-maintainer | API del Ruleset: `require_code_owner_review: false`, `required_approving_review_count: 0`, `required_reviewers: []` |
 | Checks obligatorios | ✅ Activo | `Markdown and secret validation` y `Format, check and test Cargo workspace`, ambos observados en ejecuciones `success` de PR #59; `strict_required_status_checks_policy: true` |
 | CODEOWNERS | ✅ Presente y ampliado | `/CODEOWNERS` cubre `.github/`, código, migraciones, infraestructura, scripts, documentación y archivos normativos raíz |
-| Workflows de validación | ✅ Presentes | `.github/workflows/documentation-security.yml`, `rust-workspace.yml` y `phase-0-4-database-security.yml`, todos con `permissions: contents: read` |
+| Workflows de validación | ✅ Presentes | `.github/workflows/documentation-security.yml`, `rust-workspace.yml`, `phase-0-4-database-security.yml` y `supply-chain.yml`; los tres primeros y los jobs `sca`/`build-sbom` usan `contents: read`; el job `attest` de `supply-chain.yml` solo se ejecuta en `main` con `id-token: write` y `attestations: write` |
 | Force push bloqueado | ✅ Activo | Regla `non_fast_forward` en el Ruleset |
 | Restricción de borrado | ✅ Activo | Regla `deletion` en el Ruleset |
 | Permisos de Actions | ✅ Restringidos | `allowed_actions: selected`; solo GitHub-owned; `sha_pinning_required: true`; token por defecto `read` |
@@ -66,8 +66,9 @@ Workflows activos y permisos:
 - `.github/workflows/documentation-security.yml`: `contents: read`; valida Markdown, enlaces/anclas, ownership 0.1 y secretos con Gitleaks. Check obligatorio: `Markdown and secret validation`.
 - `.github/workflows/rust-workspace.yml`: `contents: read`; ejecuta `cargo fmt --check`, `cargo check --workspace --all-targets --locked` y `cargo test --workspace --all-targets --locked`. Check obligatorio: `Format, check and test Cargo workspace`.
 - `.github/workflows/phase-0-4-database-security.yml`: `contents: read`; prueba PostgreSQL/RLS cuando cambian rutas de base de datos; check `PostgreSQL migrations and RLS enforcement`, no obligatorio global por filtro de rutas.
+- `.github/workflows/supply-chain.yml`: `contents: read` en `sca` y `build-sbom`; ejecuta SCA con `cargo-deny`, build release, SBOM CycloneDX y atestaciones de procedencia/SBOM en `main` con `id-token: write` y `attestations: write` en el job `attest`; checks `SCA with cargo-deny`, `Build and SBOM` y `Attest artifacts and SBOM` (este último solo en `main`), todavía no obligatorios en `protect-main`.
 
-Todos los workflows usan checkout fijado por SHA de acción, no reciben secretos y no tienen permisos de escritura ni de despliegue. Las acciones permitidas están restringidas a GitHub-owned y el pinning por SHA es obligatorio. No existe workflow de build/publicación/release/despliegue. Cuando se introduzca uno, separar validación de PR y despliegue; usar permisos mínimos por job, environments protegidos, aprobaciones y credenciales temporales. Nunca exponer secretos de producción a código de PR/fork no confiable.
+Los workflows usan acciones GitHub-owned fijadas por SHA, no reciben secretos y no tienen permisos de despliegue. El job `attest` de cadena de suministro es la única elevación de permisos: emite atestaciones keyless en `main` sin secretos ni publicación. No existe workflow de publicación, release ni despliegue. Cuando se introduzca uno, separar validación de PR y despliegue; usar permisos mínimos por job, environments protegidos, aprobaciones y credenciales temporales. Nunca exponer secretos de producción a código de PR/fork no confiable.
 
 ## 5. Permisos, colaboradores y despliegue
 

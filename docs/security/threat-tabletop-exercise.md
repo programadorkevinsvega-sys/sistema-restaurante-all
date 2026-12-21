@@ -56,7 +56,7 @@ Este documento no afirma que los controles estén implementados. Un paso que dep
 - **Contención:** detener publicación; revocar/rotar el secreto por canal seguro; revisar permisos y ejecuciones; no asumir que borrar el commit revoca el secreto.
 - **Evidencia:** ubicación, tipo, alcance, hora, rotación/revocación y builds afectados; nunca el valor secreto.
 - **Recuperación:** reconstruir artefactos confiables, revisar dependencias/workflows y cerrar exposición.
-- **Brecha/riesgo:** Gitleaks está en CI; gestor externo, SBOM, procedencia y pipeline de despliegue aún no se acreditan.
+- **Brecha/riesgo:** Gitleaks está en CI y `supply-chain.yml` incorpora SCA/SBOM y atestaciones keyless en `main`; gestor externo de secretos, verificación de atestaciones antes de despliegue y pipeline de despliegue aún no se acreditan.
 - **Referencia:** RR-004, RR-013.
 
 ### TT-05 — Manipulación de callback de proveedor de pagos
