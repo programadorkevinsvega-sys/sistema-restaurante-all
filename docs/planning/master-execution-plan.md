@@ -279,7 +279,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Cierre documental de 0.5:** auditoría completada el 2026-12-21 y registrada en el [registro de cierre de la subfase 0.5](../engineering/phase-0.5-closure-record.md); entregables originales integrados en `main` mediante [PR #37](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/37) y auditoría actual mediante [PR #71](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/71). La política y la matriz de 60 casos negativos quedan cerradas documentalmente; validadores, DTO, middleware, manejo de errores y pruebas técnicas no están implementados y permanecen abiertos en `RR-003` para las fases funcionales desde 1.1 PLATFORM, 1.2 ORGANIZATION y 1.3 IDENTITY. Los casos de autorización y sesión de 0.4 siguen siendo diseño.
 
-**Cierre documental de 0.6:** auditoría completada el 2026-12-22. Los siete entregables de datos, PostgreSQL HA, presupuesto de conexiones, UUIDv7, Outbox/Inbox/Saga y backup/PITR existen y son coherentes. Estados de implementación corregidos para reflejar la infraestructura de staging real (PostgreSQL en VM `postgres` con 5 roles de proceso y certificados mTLS; Redis y NATS en VM `redis` con ACL, autorización TLS y certificados; secretos en AWS Secrets Manager; rotación automática trimestral). No acredita pools SQLx configurados, tablas de módulo, RLS activo ni producción desplegada.
+### 0.6 — Fundamentos de datos, PostgreSQL y consistencia
 
 #### Tareas
 
