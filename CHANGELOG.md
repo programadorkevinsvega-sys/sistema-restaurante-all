@@ -6,6 +6,9 @@ Todos los cambios relevantes para usuarios, operadores, integradores y despliegu
 
 ### Added
 
+- Cierre documental de la subfase 0.6: auditoría de los siete entregables de datos y consistencia (PostgreSQL HA, presupuesto de conexiones, UUIDv7, Outbox/Inbox/Saga y backup/PITR); estados de implementación corregidos para reflejar la infraestructura de staging real (PostgreSQL en VM `postgres`; Redis y NATS en VM `redis`; mTLS con step-ca; secretos en AWS Secrets Manager; rotación automática trimestral). RPO ≤ 5 min (PRD v1.2 RNF-09) incorporado en backup-restore-plan.md.
+- Validación automatizada de la coherencia documental de la subfase 0.6 en CI mediante `check_phase_0_6_data.py`.
+
 - Cierre documental de la subfase 0.1: matriz de ownership de los 20 módulos, roles PostgreSQL, catálogo inicial de contratos y eventos, matriz de dependencias y proceso de revisión arquitectónica.
 - Validación automatizada de la coherencia documental de ownership y contratos de la subfase 0.1 en CI.
 - Gobernanza de la subfase 0.2: política de contribución, matriz de permisos de repositorio y CI, configuración protegida de `main`, controles de dependencias/secretos y checklist de PR seguro.

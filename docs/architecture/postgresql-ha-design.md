@@ -144,6 +144,23 @@ La semántica del negocio determina el routing, no el verbo SQL.
 
 ## 7. Estado de implementación
 
-Diseño aprobado. No existen nodos desplegados, roles creados, políticas RLS activas,
-pools configurados ni credenciales emitidas. La implementación comienza en la fase de
-despliegue de infraestructura (subfase 0.7).
+**Diseño aprobado. Implementación parcial en staging; producción pendiente.**
+
+En staging (`restaurant-os/staging/*`, cuenta AWS `939529920494`, región `us-east-1`):
+
+- PostgreSQL desplegado en la VM `postgres`; base de datos `restaurant_os` y roles de proceso
+  (`restaurant_migrator`, `restaurant_admin_platform`, `restaurant_admin_bff`,
+  `restaurant_public_backend`, `restaurant_public_bff`) creados y verificados por
+  `scripts/infrastructure/verify-restaurant-os-postgres.sh`.
+- Certificados mTLS por rol PostgreSQL en `/etc/ensambria/credentials/restaurant-os/postgresql/<rol>/`
+  emitidos por la PKI interna (`step-ca`, VM `secretos`); renovación automática diaria desde
+  la VM `redis`. Host PostgreSQL publicado vía Tailscale (`100.124.217.53`).
+- Secretos de las credenciales de cada proceso en AWS Secrets Manager (`restaurant-os/staging/postgres/*`);
+  host, puerto y base en SSM SecureString.
+- Rotación automática trimestral de los 5 roles ejecutada desde `servidor-dev` con el usuario IAM
+  `restaurant-os-secret-rotator`.
+
+Pendiente en staging: pools SQLx configurados en los binarios de aplicación, RLS activo sobre
+las tablas de módulo, historial SQLx y migraciones canónicas aplicadas en la base `restaurant_os`.
+
+Producción: sin infraestructura PostgreSQL desplegada ni credenciales emitidas.

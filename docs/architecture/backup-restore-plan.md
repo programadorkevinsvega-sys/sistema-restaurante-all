@@ -44,11 +44,11 @@ La frecuencia exacta, retención y ventanas de backup se dimensionan por entorno
 
 | Entorno | Backup base | Archivado WAL | Mínimo PITR |
 |---|---|---|---|
-| Producción | A definir por política de datos y regulación | Continuo | A definir por RPO aprobado |
+| Producción | ≥ 30 días (PRD v1.2 RNF-09 [APROBADO-PRD]) | Continuo | RPO ≤ 5 minutos (PRD v1.2 RNF-09 [APROBADO-PRD]) |
 | Staging | Menor retención | Continuo | Suficiente para pruebas |
 | Desarrollo | Sin backup formal | No requerido | No aplica |
 
-Los valores exactos se aprueban como parte de la política de retención de datos conforme a ADR-0014 y ADR-0018.
+Los valores exactos se confirman con pruebas antes de producción conforme a la política de retención de datos (ADR-0014 y ADR-0018). El valor PRD v1.2 RNF-09 es la línea base aprobada; puede ajustarse con evidencia operativa.
 
 ### 3.3 Almacenamiento de backups
 
@@ -143,6 +143,12 @@ Los backups contienen datos de todos los tenants activos e inactivos durante el 
 
 ## 9. Estado de implementación
 
-Diseño aprobado. No existen herramientas de backup configuradas, cron jobs activos,
-destinos de almacenamiento provisionados ni runbooks ejecutados. La implementación
-comienza en la subfase 0.7 junto con la infraestructura.
+**Diseño aprobado. Implementación pendiente.**
+
+No existen herramientas de backup configuradas, cron jobs activos ni runbooks ejecutados.
+La infraestructura PostgreSQL de staging (VM `postgres`, base `restaurant_os`) está
+disponible para comenzar las pruebas de backup y PITR. Los valores aprobados del PRD v1.2
+(RNF-09: RPO ≤ 5 min, retención ≥ 30 días, restauración de prueba mensual en producción)
+son la línea base a verificar con pruebas antes de producción.
+
+Producción: sin herramientas de backup desplegadas ni runbooks ejecutados.

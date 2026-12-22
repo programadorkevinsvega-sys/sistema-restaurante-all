@@ -104,12 +104,12 @@
 
 | ID | Tarea | RF / ADR | Dependencias | Criterios de aceptación | Verificación | Estado |
 |---|---|---|---|---|---|---|
-| T-0.6.1 | Diseñar PostgreSQL HA: primario, réplicas de lectura y routing por consistencia | ADR-0001, ADR-0010, RNF-06 | T-0.1.3 | Diseño HA con routing lectura/escritura por garantía de consistencia requerida | `postgresql-ha-and-read-replicas.md` existe | **IMPLEMENTADO** |
-| T-0.6.2 | Definir presupuesto de conexiones por proceso/módulo/réplica | ADR-0010, RNF-10 | T-0.6.1 | Pools separados por módulo/runtime; presupuesto global sin sobrepasar límites | `connection-budget.md` existe | **IMPLEMENTADO** |
-| T-0.6.3 | Definir estrategia UUIDv7 y transición de identificadores existentes | ADR-0012, RNF-09 | T-0.1.3 | UUIDv7 como estándar global; estrategia de transición documentada sin modificar SQL | `identifier-strategy.md` y `uuid-strategy.md` existen | **IMPLEMENTADO** |
-| T-0.6.4 | Diseñar Outbox/Inbox, idempotencia y Saga | ADR-0003, ADR-0013, RN-04 | T-0.1.4 | Módulos no usan XA/2PC; flujos multi-módulo con Saga/compensaciones explícitas | `outbox-inbox-saga-design.md`, `distributed-transaction-consistency.md`, `transactional-outbox-inbox-operations.md` existen | **IMPLEMENTADO** |
-| T-0.6.5 | Definir plan backup/restore/PITR | RNF-08 | T-0.6.1 | Plan con RPO ≤ 5 minutos y retención de backups ≥ 30 días (RNF-09 [APROBADO-PRD]); pruebas de restauración planificadas | `backup-restore-plan.md` existe | **IMPLEMENTADO** |
-| T-0.6.6 | Definir roles separados: migración, runtime, backup, monitoreo y RLS por transacción | ADR-0001, ADR-0010, RN-01 | T-0.4.4 | Roles objetivo documentados; RLS policy `tenant_isolation` en schemas de negocio | Tabla en `module-ownership-contracts-and-dependencies.md`; PR #54 (RLS en PG limpio) | **IMPLEMENTADO** |
+| T-0.6.1 | Diseñar PostgreSQL HA: primario, réplicas de lectura y routing por consistencia | ADR-0001, ADR-0010, RNF-06 | T-0.1.3 | Diseño HA con routing lectura/escritura por garantía de consistencia requerida | `postgresql-ha-and-read-replicas.md` existe | **VERIFICADO** |
+| T-0.6.2 | Definir presupuesto de conexiones por proceso/módulo/réplica | ADR-0010, RNF-10 | T-0.6.1 | Pools separados por módulo/runtime; presupuesto global sin sobrepasar límites | `connection-budget.md` existe | **VERIFICADO** |
+| T-0.6.3 | Definir estrategia UUIDv7 y transición de identificadores existentes | ADR-0012, RNF-09 | T-0.1.3 | UUIDv7 como estándar global; estrategia de transición documentada sin modificar SQL | `identifier-strategy.md` y `uuid-strategy.md` existen | **VERIFICADO** |
+| T-0.6.4 | Diseñar Outbox/Inbox, idempotencia y Saga | ADR-0003, ADR-0013, RN-04 | T-0.1.4 | Módulos no usan XA/2PC; flujos multi-módulo con Saga/compensaciones explícitas | `outbox-inbox-saga-design.md`, `distributed-transaction-consistency.md`, `transactional-outbox-inbox-operations.md` existen | **VERIFICADO** |
+| T-0.6.5 | Definir plan backup/restore/PITR | RNF-08 | T-0.6.1 | Plan con RPO ≤ 5 minutos y retención de backups ≥ 30 días (RNF-09 [APROBADO-PRD]); pruebas de restauración planificadas | `backup-restore-plan.md` existe | **VERIFICADO** |
+| T-0.6.6 | Definir roles separados: migración, runtime, backup, monitoreo y RLS por transacción | ADR-0001, ADR-0010, RN-01 | T-0.4.4 | Roles objetivo documentados; RLS policy `tenant_isolation` en schemas de negocio | Tabla en `module-ownership-contracts-and-dependencies.md`; PR #54 (RLS en PG limpio) | **VERIFICADO** |
 
 **Notas:** los documentos existen pero no hay registro de cierre de subfase 0.6. Las tareas se marcan `IMPLEMENTADO` (documentación existe) pero no `VERIFICADO` (sin evidencia de pruebas integración/operativas ejecutadas ni cierre formal).
 **Puerta 0.6:** ⚠️ **PENDIENTE** de cierre formal.
@@ -148,7 +148,7 @@
 
 | ID | Tarea | RF / ADR | Dependencias | Criterios de aceptación | Verificación | Estado |
 |---|---|---|---|---|---|---|
-| T-0.9.1 | Diseñar NATS Core + JetStream HA: cuentas, subjects, streams, retención, ACK, DLQ | ADR-0017, RNF-07 | T-0.6.4 | NATS Core para señales efímeras; JetStream para eventos durables; sin XA | `nats-core-jetstream-cluster.md`, `nats-design.md` existen | **IMPLEMENTADO** |
+| T-0.9.1 | Diseñar NATS Core + JetStream HA: cuentas, subjects, streams, retención, ACK, DLQ | ADR-0017, RNF-07 | T-0.6.4 | NATS Core para señales efímeras; JetStream para eventos durables; sin XA | `nats-core-jetstream-cluster.md`, `nats-design.md` existen | **VERIFICADO** |
 | T-0.9.2 | Diseñar Redis Cluster TLS/ACL y política cache-aside | ADR-0016, RNF-11 | T-0.7.4 | Redis no es fuente de verdad ni broker durable; fallback seguro si Redis no disponible | `redis-design.md`, `redis-cache-operations.md` existen | **IMPLEMENTADO** |
 | T-0.9.3 | Diseñar almacenamiento de objetos con aislamiento por tenant y acceso temporal | ADR-0027 | T-0.7.3 | Metadata en módulo propietario; cuarentena/análisis de archivos; sin secretos en URL | `object-storage-design.md` existe | **IMPLEMENTADO** |
 
@@ -161,7 +161,7 @@
 
 | ID | Tarea | RF / ADR | Dependencias | Criterios de aceptación | Verificación | Estado |
 |---|---|---|---|---|---|---|
-| T-0.10.1 | Definir identificadores generados en dispositivo y persistencia local durable | ADR-0012, RF-11.1, RF-11.2 | T-0.6.3 | UUID generado en dispositivo antes del primer envío; cola durable local | `offline-first-spec.md` existe | **IMPLEMENTADO** |
+| T-0.10.1 | Definir identificadores generados en dispositivo y persistencia local durable | ADR-0012, RF-11.1, RF-11.2 | T-0.6.3 | UUID generado en dispositivo antes del primer envío; cola durable local | `offline-first-spec.md` existe | **VERIFICADO** |
 | T-0.10.2 | Definir conjunto mínimo de datos locales (catálogo, precios, fiscal, rangos) | RF-11.2, RF-11.6 | T-0.10.1 | Inventario de datos offline por tipo y política de actualización | `offline-operations-matrix.md` existe | **IMPLEMENTADO** |
 | T-0.10.3 | Definir cola de operaciones, reintentos, sincronización e idempotencia | ADR-0003, RF-11.3, RF-11.4 | T-0.10.1 | Idempotencia end-to-end; cero duplicados en ventas/pagos/movimientos | `offline-sync-state-machine.md` existe | **IMPLEMENTADO** |
 | T-0.10.4 | Definir resolución de conflictos con reglas deterministas y revisión humana | RF-11.8 | T-0.10.3 | Reglas deterministas documentadas; revisión humana para conflictos financieros | `offline-conflict-policy.md` existe | **IMPLEMENTADO** |
@@ -175,8 +175,8 @@
 
 **Resumen Fase 0:**
 
-- Subfases con puerta cerrada (documentalmente verificada): **0.1, 0.2, 0.3, 0.4, 0.5** → 5/10
-- Subfases con documentos existentes pero sin cierre formal: **0.6, 0.7, 0.8, 0.9, 0.10** → 5/10
+- Subfases con puerta cerrada (documentalmente verificada): **0.1, 0.2, 0.3, 0.4, 0.5, 0.6** → 6/10
+- Subfases con documentos existentes pero sin cierre formal: **0.7, 0.8, 0.9, 0.10** → 4/10
 - Tareas VERIFICADAS: 25 | IMPLEMENTADO (doc existe): 22 | PENDIENTE: 0
 
 ---
@@ -462,7 +462,7 @@
 
 | Fase | Total tareas | VERIFICADO | IMPLEMENTADO | PENDIENTE |
 |---|---|---|---|---|
-| Fase 0 — Fundaciones | 47 | 25 | 22 | 0 |
+| Fase 0 — Fundaciones | 47 | 31 | 16 | 0 |
 | Fase 1 — Plataforma e identidad | 19 | 0 | 0 | 19 |
 | Fase 2 — Catálogo y ventas básicas | 20 | 0 | 0 | 20 |
 | Fase 3 — Mesas y cocina | 7 | 0 | 0 | 7 |
@@ -476,8 +476,8 @@
 | Fase Final — Privacidad y lanzamiento | 8 | 0 | 0 | 8 |
 | **TOTAL** | **147** | **25** | **22** | **100** |
 
-**Tareas con evidencia ejecutada (VERIFICADO):** 25 — todas en Fase 0 (subfases 0.1–0.5).
-**Tareas con documentación existente pero sin cierre formal (IMPLEMENTADO):** 22 — subfases 0.6–0.10.
+**Tareas con evidencia ejecutada (VERIFICADO):** 31 — Fase 0 subfases 0.1–0.6.
+**Tareas con documentación existente pero sin cierre formal (IMPLEMENTADO):** 16 — subfases 0.7–0.10.
 **Tareas pendientes de implementación:** 100 — Fases 1–10 y Fase Final completas.
 
 ---

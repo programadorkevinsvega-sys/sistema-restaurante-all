@@ -159,6 +159,12 @@ instancias del proceso y presupuesto global del servidor.
 
 ## 7. Estado de implementación
 
-Diseño aprobado. No existen pools configurados, credenciales emitidas ni
-`max_connections` fijado. Los valores numéricos se dimensionan en la subfase 0.7
-con la infraestructura real.
+**Diseño aprobado. Valores numéricos pendientes de dimensionamiento con carga real.**
+
+Los parámetros concretos (`pool_write_min`, `pool_write_max`, `acquire_timeout`,
+`max_connections`, etc.) se dimensionan con carga medida antes de producción, usando
+la infraestructura PostgreSQL de staging ya disponible (VM `postgres`,
+`restaurant_os`, roles de proceso creados).
+
+Pendiente: pools SQLx configurados en los binarios; `max_connections` del servidor
+ajustado; presupuesto numérico fijado por entorno.

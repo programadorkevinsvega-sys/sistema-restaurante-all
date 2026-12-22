@@ -23,6 +23,7 @@ SQLx.
 - [Diseño de crates y dependencias](./crate-architecture.md): diseño técnico aceptado mediante ADR-0009.
 - [Matriz de ownership, contratos y dependencias](./module-ownership-contracts-and-dependencies.md): catálogo de los 20 módulos, sus procesos propietarios, schemas históricos, roles, rutas de contratos, catálogo inicial de eventos y reglas de dependencias; subfase 0.1 cerrada documentalmente.
 - [Cierre documental de la subfase 0.1](./phase-0.1-closure-record.md): evidencia, criterios verificables y límites del cierre de arquitectura, ownership y contratos.
+- [Cierre documental de la subfase 0.6](./phase-0.6-closure-record.md): auditoría de los entregables de datos, PostgreSQL HA, Outbox/Inbox/Saga y backup/PITR; estados de implementación corregidos para reflejar la infraestructura de staging real (PostgreSQL, Redis, NATS en VMs dedicadas).
 - [Estrategia técnica de identificadores UUIDv7 y PostgreSQL](./identifier-strategy.md): política vigente de UUIDv7 vinculada a ADR-0012 Accepted; no significa que la generación o migración esté implementada.
 - [Diseño de PostgreSQL HA y réplicas](./postgresql-ha-design.md): topología, schemas, roles, RLS y routing; entregable de subfase 0.6.
 - [Presupuesto de conexiones](./connection-budget.md): estructura de pools por proceso/módulo/réplica y parámetros a dimensionar; entregable de subfase 0.6.

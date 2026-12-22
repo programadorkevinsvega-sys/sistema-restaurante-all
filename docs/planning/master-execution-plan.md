@@ -1,11 +1,11 @@
 # Plan maestro de ejecución detallado — Restaurant OS
 
-**Estado:** planificación documental  
-**Versión:** 1.0  
-**Fecha:** 2026-11-25  
-**Ámbito:** fases funcionales 0–10 y fase final de privacidad, cumplimiento legal y lanzamiento  
-**Fuente funcional:** [ROADMAP.md](../../ROADMAP.md)  
-**Propiedad de dominios:** [requisitos.md](../../requisitos.md)  
+**Estado:** planificación documental
+**Versión:** 1.0
+**Fecha:** 2026-11-25
+**Ámbito:** fases funcionales 0–10 y fase final de privacidad, cumplimiento legal y lanzamiento
+**Fuente funcional:** [ROADMAP.md](../../ROADMAP.md)
+**Propiedad de dominios:** [requisitos.md](../../requisitos.md)
 **Orden de lotes funcionales:** [promt.md](../../promt.md)
 
 ---
@@ -98,7 +98,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** dejar preparada la arquitectura, gobernanza, seguridad base, entornos y capacidades transversales antes de construir los flujos funcionales.
 
-**Dependencias:** decisiones arquitectónicas aceptadas; matriz de dominios en requisitos.md; topología y contratos documentados.  
+**Dependencias:** decisiones arquitectónicas aceptadas; matriz de dominios en requisitos.md; topología y contratos documentados.
 **Lotes relacionados:** lote 0 de PLATFORM como fundación SaaS y preparación de los lotes funcionales posteriores.
 
 ### 0.1 — Cierre de arquitectura, ownership y contratos
@@ -115,8 +115,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Identificar dependencias funcionales entre módulos sin inventar un grafo: cada dependencia futura debe justificarse por caso de uso y contrato.
 - Definir el proceso de revisión de cambios de arquitectura y desviaciones.
 
-**Dependencias técnicas/funcionales:** ADR-0001, ADR-0002, ADR-0005, ADR-0007, ADR-0008 y ADR-0009; requisitos.md y promt.md. ADR-0005 conserva las reglas de contratos gRPC que siguen vigentes; la topología de cuatro procesos y la comunicación actual se rigen por ADR-0007.  
-**Documentos/ADR:** ADR-0001, 0002, 0005, 0007, 0008 y 0009; engineering-standard.md; restaurant-os-architecture.md; crate-architecture.md; [Matriz de ownership, contratos y dependencias](../architecture/module-ownership-contracts-and-dependencies.md).  
+**Dependencias técnicas/funcionales:** ADR-0001, ADR-0002, ADR-0005, ADR-0007, ADR-0008 y ADR-0009; requisitos.md y promt.md. ADR-0005 conserva las reglas de contratos gRPC que siguen vigentes; la topología de cuatro procesos y la comunicación actual se rigen por ADR-0007.
+**Documentos/ADR:** ADR-0001, 0002, 0005, 0007, 0008 y 0009; engineering-standard.md; restaurant-os-architecture.md; crate-architecture.md; [Matriz de ownership, contratos y dependencias](../architecture/module-ownership-contracts-and-dependencies.md).
 
 #### Entregables
 
@@ -159,7 +159,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir cómo se documentan excepciones, bypasses y cambios de emergencia.
 - Mantener secretos fuera de repositorio, logs, imágenes y artefactos.
 
-**Dependencias:** 0.1.  
+**Dependencias:** 0.1.
 **Documentos/ADR:** ADR-0020, ADR-0024; [Gobernanza del repositorio y contribución segura](../engineering/repository-governance-and-secure-contribution.md); [Configuración de protección de main](../engineering/github-protection-setup.md); [Matriz de permisos de repositorio y CI](../engineering/repository-permissions-matrix.md); [Estándar de calidad documental](../engineering/documentation-quality-and-security-standard.md); [Reglas de implementación](../engineering/implementation-rules.md); [Cierre documental de 0.2](../engineering/phase-0.2-closure-record.md).
 
 #### Entregables
@@ -198,7 +198,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mantener riesgos residuales con propietario, tratamiento, fecha/condición de revisión y trazabilidad completa.
 - Preparar y registrar escenarios tabletop con detección, contención, evidencia, recuperación y brechas.
 
-**Dependencias:** 0.1.  
+**Dependencias:** 0.1.
 **Documentos/ADR:** ADR-0020 a ADR-0027; ADR-0011, 0015, 0018 y 0019.
 
 #### Entregables
@@ -209,8 +209,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Baseline de seguridad por proceso, workers y clientes POS/offline: [security-baseline-per-process.md](../security/security-baseline-per-process.md).
 - Registro de escenarios y revisión de escritorio: [threat-tabletop-exercise.md](../security/threat-tabletop-exercise.md).
 
-**Pruebas:** revisión de amenazas y tabletop de escenarios; no sustituye pruebas técnicas posteriores. Los criterios del catálogo se convierten en pruebas automatizadas/evidencia durante las subfases asignadas. El registro distingue escenarios diseñados, walkthrough documental y ejecución técnica real.  
-**Criterios:** todas las superficies críticas tienen amenazas y controles asignados; no hay amenazas altas/críticas sin control asignado y riesgo residual trazable; no se declara verificado ningún control sin evidencia reproducible.  
+**Pruebas:** revisión de amenazas y tabletop de escenarios; no sustituye pruebas técnicas posteriores. Los criterios del catálogo se convierten en pruebas automatizadas/evidencia durante las subfases asignadas. El registro distingue escenarios diseñados, walkthrough documental y ejecución técnica real.
+**Criterios:** todas las superficies críticas tienen amenazas y controles asignados; no hay amenazas altas/críticas sin control asignado y riesgo residual trazable; no se declara verificado ningún control sin evidencia reproducible.
 **Puerta:** modelo revisado, matriz trazable a riesgos y tareas concretas del plan, baseline por proceso y registro de tabletop completados; las pruebas técnicas permanecen asignadas a sus subfases de implementación.
 
 **Cierre documental de 0.3:** auditoría completada el 2026-12-18 y registrada en el [registro de cierre de la subfase 0.3](../security/phase-0.3-closure-record.md); integración en `main` mediante [PR #66](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/66). No acredita implementación de controles ni pruebas técnicas; estas permanecen asignadas a sus subfases.
@@ -227,7 +227,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir revocación, sesiones, elevación de privilegios y acceso excepcional de soporte.
 - Definir autorización en el backend propietario, incluyendo workers y consumidores.
 
-**Dependencias:** 0.1 y 0.3.  
+**Dependencias:** 0.1 y 0.3.
 **Documentos/ADR:** ADR-0001, 0004, 0007, 0008, 0010, 0011, 0012, 0020, 0021, 0022 y 0023.
 
 #### Entregables
@@ -241,8 +241,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Diseño de acceso privilegiado y soporte excepcional.
 - Especificación de seguridad de contraseñas y autenticación.
 
-**Pruebas:** unitarias de políticas; integración con contexto/RLS; seguridad BOLA/IDOR, tenant cruzado, escalada horizontal/vertical y worker con contexto inválido.  
-**Criterios:** ningún ID o tenant enviado por cliente constituye autoridad; cada módulo propietario toma la decisión final.  
+**Pruebas:** unitarias de políticas; integración con contexto/RLS; seguridad BOLA/IDOR, tenant cruzado, escalada horizontal/vertical y worker con contexto inválido.
+**Criterios:** ningún ID o tenant enviado por cliente constituye autoridad; cada módulo propietario toma la decisión final.
 **Puerta:** modelo aprobado y pruebas negativas definidas antes de construir operaciones protegidas.
 
 **Cierre documental de 0.4:** auditoría completada el 2026-12-18 y registrada en el [registro de cierre de la subfase 0.4](../security/phase-0.4-closure-record.md); cierre inicial integrado en `main` mediante [PR #53](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/53) y verificación RLS en PostgreSQL limpio mediante [PR #54](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/54). El cierre es de diseño: los casos negativos de autorización, sesión, step-up y soporte están definidos pero no ejecutados en su totalidad; las pruebas RLS de PR #54 se ejecutan en CI sobre PostgreSQL limpio. Middleware, contratos Protobuf generados, RLS en entorno desplegado, sesiones operativas, aserciones firmadas, KMS/mTLS, revocación efectiva y pruebas técnicas permanecen pendientes en sus fases de implementación. Las decisiones de parámetros y contratos operativos pendientes se registran en el documento de cierre de 0.4 y bloquean habilitar los controles hasta resolverlas.
@@ -262,8 +262,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir validación de eventos, workers, Outbox/Inbox e idempotencia.
 - Mantener autorización y validación de estado como controles separados.
 
-**Dependencias:** 0.1, 0.3 y 0.4.  
-**Documentos/ADR:** ADR-0019 Accepted; ADR-0002, 0009, 0011, 0012, 0015, 0018, 0020, 0021, 0022, 0025 y 0027; ../architecture/input-validation-and-data-contracts.md.  
+**Dependencias:** 0.1, 0.3 y 0.4.
+**Documentos/ADR:** ADR-0019 Accepted; ADR-0002, 0009, 0011, 0012, 0015, 0018, 0020, 0021, 0022, 0025 y 0027; ../architecture/input-validation-and-data-contracts.md.
 
 #### Entregables
 
@@ -279,7 +279,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Cierre documental de 0.5:** auditoría completada el 2026-12-21 y registrada en el [registro de cierre de la subfase 0.5](../engineering/phase-0.5-closure-record.md); entregables originales integrados en `main` mediante [PR #37](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/37) y auditoría actual mediante [PR #71](https://github.com/programadorkevinsvega-sys/sistema-restaurante-all/pull/71). La política y la matriz de 60 casos negativos quedan cerradas documentalmente; validadores, DTO, middleware, manejo de errores y pruebas técnicas no están implementados y permanecen abiertos en `RR-003` para las fases funcionales desde 1.1 PLATFORM, 1.2 ORGANIZATION y 1.3 IDENTITY. Los casos de autorización y sesión de 0.4 siguen siendo diseño.
 
-### 0.6 — Fundamentos de datos, PostgreSQL y consistencia
+**Cierre documental de 0.6:** auditoría completada el 2026-12-22. Los siete entregables de datos, PostgreSQL HA, presupuesto de conexiones, UUIDv7, Outbox/Inbox/Saga y backup/PITR existen y son coherentes. Estados de implementación corregidos para reflejar la infraestructura de staging real (PostgreSQL en VM `postgres` con 5 roles de proceso y certificados mTLS; Redis y NATS en VM `redis` con ACL, autorización TLS y certificados; secretos en AWS Secrets Manager; rotación automática trimestral). No acredita pools SQLx configurados, tablas de módulo, RLS activo ni producción desplegada.
 
 #### Tareas
 
@@ -293,8 +293,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir backups, WAL, PITR y pruebas de restauración.
 - Definir retención de datos técnicos y de negocio según ownership.
 
-**Dependencias:** 0.1 y 0.4.  
-**Documentos/ADR:** ADR-0001, 0003, 0010, 0012, 0013, 0014; identifier-strategy.md; postgresql-ha-and-read-replicas.md; distributed-transaction-consistency.md; transactional-outbox-inbox-operations.md.  
+**Dependencias:** 0.1 y 0.4.
+**Documentos/ADR:** ADR-0001, 0003, 0010, 0012, 0013, 0014; identifier-strategy.md; postgresql-ha-and-read-replicas.md; distributed-transaction-consistency.md; transactional-outbox-inbox-operations.md.
 
 #### Entregables
 
@@ -304,8 +304,8 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Diseño Outbox/Inbox/Saga.
 - Plan backup/restore/PITR.
 
-**Pruebas:** integración transaccional; aislamiento RLS; concurrencia; idempotencia; restore completo y PITR en entorno aislado.  
-**Criterios:** un módulo no accede a tablas ajenas; las lecturas críticas no se enrutan a réplicas sin garantía de consistencia; la réplica no se considera backup.  
+**Pruebas:** integración transaccional; aislamiento RLS; concurrencia; idempotencia; restore completo y PITR en entorno aislado.
+**Criterios:** un módulo no accede a tablas ajenas; las lecturas críticas no se enrutan a réplicas sin garantía de consistencia; la réplica no se considera backup.
 **Puerta:** diseños revisados y pruebas operativas planificadas; sin cambios SQL anticipados.
 
 ### 0.7 — Infraestructura, red, secretos y criptografía
@@ -321,11 +321,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir cifrado, gestión de claves y respaldos.
 - Definir hardening y configuración segura por entorno.
 
-**Dependencias:** 0.3, 0.4 y 0.6.  
-**Documentos/ADR:** ADR-0020, 0023; ADR-0012, 0015, 0016 y 0017.  
-**Entregables:** modelo de red, matriz de flujos permitidos, política de secretos, baseline de contenedores, política TLS/criptográfica y runbooks de rotación.  
-**Pruebas:** escaneo de configuración e imágenes; pruebas de certificados, expiración y rotación; validación de puertos expuestos y egress; restauración de secretos.  
-**Criterios:** no hay secretos compartidos entre los cuatro procesos ni servicios de datos expuestos públicamente sin justificación.  
+**Dependencias:** 0.3, 0.4 y 0.6.
+**Documentos/ADR:** ADR-0020, 0023; ADR-0012, 0015, 0016 y 0017.
+**Entregables:** modelo de red, matriz de flujos permitidos, política de secretos, baseline de contenedores, política TLS/criptográfica y runbooks de rotación.
+**Pruebas:** escaneo de configuración e imágenes; pruebas de certificados, expiración y rotación; validación de puertos expuestos y egress; restauración de secretos.
+**Criterios:** no hay secretos compartidos entre los cuatro procesos ni servicios de datos expuestos públicamente sin justificación.
 **Puerta:** arquitectura de infraestructura y controles verificables listos para despliegue controlado.
 
 ### 0.8 — Observabilidad, auditoría y respuesta a incidentes
@@ -341,11 +341,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir proceso de respuesta: detección, triage, contención, erradicación, recuperación y lecciones.
 - Definir ejercicios de incidentes y comunicación con tenants.
 
-**Dependencias:** 0.3, 0.4, 0.6 y 0.7.  
-**Documentos/ADR:** ADR-0004, 0015, 0020, 0026; ADR-0018.  
-**Entregables:** estrategia de observabilidad; catálogo de eventos auditables; matriz de alertas; runbooks; plan de respuesta y ejercicios.  
-**Pruebas:** integración de propagación de trazas; verificación de redacción; alertas sintéticas; tabletop y simulación de incidente.  
-**Criterios:** cada evento sensible tiene evidencia mínima y propietario; logs no sustituyen auditoría.  
+**Dependencias:** 0.3, 0.4, 0.6 y 0.7.
+**Documentos/ADR:** ADR-0004, 0015, 0020, 0026; ADR-0018.
+**Entregables:** estrategia de observabilidad; catálogo de eventos auditables; matriz de alertas; runbooks; plan de respuesta y ejercicios.
+**Pruebas:** integración de propagación de trazas; verificación de redacción; alertas sintéticas; tabletop y simulación de incidente.
+**Criterios:** cada evento sensible tiene evidencia mínima y propietario; logs no sustituyen auditoría.
 **Puerta:** señales críticas, runbooks y responsabilidades definidos antes de operar servicios.
 
 ### 0.9 — Plataforma de mensajería, caché y almacenamiento
@@ -359,11 +359,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir límites de tamaño, tipos, análisis, descargas y ciclo de vida.
 - Definir fallback seguro cuando Redis o proveedores no estén disponibles.
 
-**Dependencias:** 0.6, 0.7 y 0.8.  
-**Documentos/ADR:** ADR-0003, 0013, 0015, 0016, 0017, 0023, 0025, 0027; redis-cache-operations.md; nats-core-jetstream-cluster.md.  
-**Entregables:** diseño de NATS, Redis y object storage; contratos de eventos; política de caché; flujo seguro de archivos.  
-**Pruebas:** failover, replay, duplicados, invalidación, cache stampede, TLS/ACL, archivos maliciosos, traversal y acceso entre tenants.  
-**Criterios:** Redis no es fuente de verdad ni broker durable; JetStream no promete exactly-once; metadata y autorización de archivos permanecen en módulos propietarios.  
+**Dependencias:** 0.6, 0.7 y 0.8.
+**Documentos/ADR:** ADR-0003, 0013, 0015, 0016, 0017, 0023, 0025, 0027; redis-cache-operations.md; nats-core-jetstream-cluster.md.
+**Entregables:** diseño de NATS, Redis y object storage; contratos de eventos; política de caché; flujo seguro de archivos.
+**Pruebas:** failover, replay, duplicados, invalidación, cache stampede, TLS/ACL, archivos maliciosos, traversal y acceso entre tenants.
+**Criterios:** Redis no es fuente de verdad ni broker durable; JetStream no promete exactly-once; metadata y autorización de archivos permanecen en módulos propietarios.
 **Puerta:** contratos y pruebas de resiliencia definidos antes de conectar los dominios.
 
 ### 0.10 — Fundamentos offline-first del POS
@@ -379,11 +379,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir protección de datos locales, cifrado, sesión, revocación y limpieza al cambiar tenant/usuario.
 - Definir telemetría de sincronización sin registrar payloads sensibles.
 
-**Dependencias:** 0.4, 0.5, 0.6 y 0.8.  
-**Documentos/ADR:** ADR-0003, 0011, 0012, 0013, 0015, 0018, 0019, 0021, 0022, 0025.  
-**Entregables:** especificación offline-first, máquina de estados de sincronización, política de conflictos, matriz de operaciones permitidas offline.  
-**Pruebas:** unitarias de idempotencia/estados; integración de reconexión; seguridad de almacenamiento local y cambio de tenant; E2E de venta offline, reinicio y sincronización sin duplicados.  
-**Criterios:** operaciones no autorizadas offline se bloquean; ningún reintento duplica venta, pago o movimiento; el dispositivo no emite documentos fiscales sin numeración vigente asignada.  
+**Dependencias:** 0.4, 0.5, 0.6 y 0.8.
+**Documentos/ADR:** ADR-0003, 0011, 0012, 0013, 0015, 0018, 0019, 0021, 0022, 0025.
+**Entregables:** especificación offline-first, máquina de estados de sincronización, política de conflictos, matriz de operaciones permitidas offline.
+**Pruebas:** unitarias de idempotencia/estados; integración de reconexión; seguridad de almacenamiento local y cambio de tenant; E2E de venta offline, reinicio y sincronización sin duplicados.
+**Criterios:** operaciones no autorizadas offline se bloquean; ningún reintento duplica venta, pago o movimiento; el dispositivo no emite documentos fiscales sin numeración vigente asignada.
 **Puerta:** contrato offline y casos de aceptación definidos antes de implementar el POS.
 
 **Salida de Fase 0:** arquitectura, contratos, seguridad, datos, infraestructura, observabilidad y estrategia offline documentados y revisados. No implica que el software o la infraestructura estén desplegados.
@@ -394,7 +394,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** habilitar ciclo de vida SaaS, organizaciones, sucursales, usuarios, autenticación, autorización y configuración base.
 
-**Dependencias:** Fase 0; subfases 0.1–0.10.  
+**Dependencias:** Fase 0; subfases 0.1–0.10.
 **Lotes relacionados:** lote 0 PLATFORM, lote 1 ORGANIZATION y lote 2 IDENTITY.
 
 ### 1.1 — PLATFORM y ciclo de vida SaaS
@@ -410,11 +410,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aplicar conservación de datos de clientes al eliminar tenant conforme ADR-0014.
 - No permitir que PLATFORM borre directamente schemas de otros módulos.
 
-**Dependencias:** 0.4, 0.5, 0.6, 0.8.  
-**Documentos/ADR:** ADR-0008, 0014, 0020, 0021, 0025, 0026.  
-**Entregables:** PLATFORM operativo; ciclo de vida tenant; planes/capacidades; procedimiento de baja; auditoría de administración SaaS.  
-**Pruebas:** unitarias de estados y límites; integración de baja por lotes/reanudación; seguridad de aislamiento y soporte temporal; E2E alta/suspensión/reactivación.  
-**Criterios:** PLATFORM no posee datos de negocio; la baja no elimina automáticamente perfiles ni facturas de clientes; operaciones son idempotentes y auditables.  
+**Dependencias:** 0.4, 0.5, 0.6, 0.8.
+**Documentos/ADR:** ADR-0008, 0014, 0020, 0021, 0025, 0026.
+**Entregables:** PLATFORM operativo; ciclo de vida tenant; planes/capacidades; procedimiento de baja; auditoría de administración SaaS.
+**Pruebas:** unitarias de estados y límites; integración de baja por lotes/reanudación; seguridad de aislamiento y soporte temporal; E2E alta/suspensión/reactivación.
+**Criterios:** PLATFORM no posee datos de negocio; la baja no elimina automáticamente perfiles ni facturas de clientes; operaciones son idempotentes y auditables.
 **Puerta:** ciclo de vida tenant probado sin acceso cruzado ni borrado fuera de ownership.
 
 ### 1.2 — ORGANIZATION: estructura empresarial
@@ -428,11 +428,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir herencia central y excepciones locales sin sobrescribir el maestro.
 - Mantener límites de relaciones entre tenants y empresas legales.
 
-**Dependencias:** 1.1 y 0.4.  
-**Documentos/ADR:** ADR-0001, 0008, 0019, 0020, 0021.  
-**Entregables:** estructura empresarial y sucursales; configuración regional; matriz de herencia/excepciones.  
-**Pruebas:** unitarias de jerarquía y reglas; integración de unicidad y relaciones; seguridad tenant/sucursal cruzada; E2E crear empresa y sucursales.  
-**Criterios:** una sucursal pertenece a su ámbito empresarial correcto; no se permiten relaciones cruzadas entre tenants; la zona horaria es explícita; suspender/desactivar bloquea nuevas operaciones según estado sin eliminar históricos.  
+**Dependencias:** 1.1 y 0.4.
+**Documentos/ADR:** ADR-0001, 0008, 0019, 0020, 0021.
+**Entregables:** estructura empresarial y sucursales; configuración regional; matriz de herencia/excepciones.
+**Pruebas:** unitarias de jerarquía y reglas; integración de unicidad y relaciones; seguridad tenant/sucursal cruzada; E2E crear empresa y sucursales.
+**Criterios:** una sucursal pertenece a su ámbito empresarial correcto; no se permiten relaciones cruzadas entre tenants; la zona horaria es explícita; suspender/desactivar bloquea nuevas operaciones según estado sin eliminar históricos.
 **Puerta:** jerarquía y aislamiento verificados.
 
 ### 1.3 — IDENTITY: usuarios, autenticación y sesiones
@@ -450,11 +450,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - No almacenar tokens de larga duración en localStorage/sessionStorage.
 - Limpiar estado local y cachés privadas al cerrar sesión o cambiar tenant.
 
-**Dependencias:** 1.1, 1.2, 0.4 y 0.5.  
-**Documentos/ADR:** ADR-0011, 0019, 0020, 0021, 0022, 0024, 0026.  
-**Entregables:** flujos de identidad y sesión; política de cookies; recuperación de cuenta; revocación y auditoría.  
-**Pruebas:** unitarias de políticas; integración de login/refresh/logout/revocación; seguridad CSRF, XSS, fijación/robo de sesión y enumeración; E2E autenticación y cambio de tenant.  
-**Criterios:** cambio de tenant vuelve a validar membresía y permisos; sesión revocada no puede reutilizarse; cookies tienen atributos seguros; errores no filtran existencia sensible.  
+**Dependencias:** 1.1, 1.2, 0.4 y 0.5.
+**Documentos/ADR:** ADR-0011, 0019, 0020, 0021, 0022, 0024, 0026.
+**Entregables:** flujos de identidad y sesión; política de cookies; recuperación de cuenta; revocación y auditoría.
+**Pruebas:** unitarias de políticas; integración de login/refresh/logout/revocación; seguridad CSRF, XSS, fijación/robo de sesión y enumeración; E2E autenticación y cambio de tenant.
+**Criterios:** cambio de tenant vuelve a validar membresía y permisos; sesión revocada no puede reutilizarse; cookies tienen atributos seguros; errores no filtran existencia sensible.
 **Puerta:** pruebas de sesión y autorización superadas.
 
 ### 1.4 — Autorización RBAC/ABAC y contexto confiable
@@ -469,11 +469,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Implementar acceso excepcional de soporte temporal y auditable.
 - Definir revocación y coherencia de cachés de autorización.
 
-**Dependencias:** 1.2 y 1.3.  
-**Documentos/ADR:** ADR-0020, 0021, 0022, 0025, 0026; ADR-0016.  
-**Entregables:** motor/políticas RBAC/ABAC por módulo; matriz de permisos; pruebas negativas automatizadas; runbook de revocación.  
-**Pruebas:** unitarias de política; integración con backend propietario; seguridad BOLA/IDOR, escalada y tenant cruzado; E2E con roles distintos.  
-**Criterios:** ocultar botones no cuenta como autorización; IDs válidos de otro tenant se rechazan; workers revalidan identidad/contexto; administradores SaaS no obtienen acceso operativo automático.  
+**Dependencias:** 1.2 y 1.3.
+**Documentos/ADR:** ADR-0020, 0021, 0022, 0025, 0026; ADR-0016.
+**Entregables:** motor/políticas RBAC/ABAC por módulo; matriz de permisos; pruebas negativas automatizadas; runbook de revocación.
+**Pruebas:** unitarias de política; integración con backend propietario; seguridad BOLA/IDOR, escalada y tenant cruzado; E2E con roles distintos.
+**Criterios:** ocultar botones no cuenta como autorización; IDs válidos de otro tenant se rechazan; workers revalidan identidad/contexto; administradores SaaS no obtienen acceso operativo automático.
 **Puerta:** cobertura negativa de permisos y aislamiento aprobada.
 
 ### 1.5 — Configuración operativa inicial
@@ -489,11 +489,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Registrar dispositivos POS, impresoras, lectores, cajones, pantallas de cocina y terminales de pago; mantener estado, sucursal y caja asociados.
 - Asignar rangos fiscales autorizados y no solapados a sucursal, punto de venta y dispositivo cuando corresponda.
 
-**Dependencias:** 1.2 y 1.4; los módulos propietarios correspondientes deben exponer sus contratos.  
-**Documentos/ADR:** ADR-0008, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** configuración inicial por sucursal; inventario de dispositivos; asignación fiscal controlada.  
-**Pruebas:** unitarias de herencia; integración de rangos no solapados; seguridad de modificación privilegiada; E2E activar sucursal y terminal.  
-**Criterios:** cada configuración tiene propietario y ámbito; no se asignan rangos fiscales duplicados; los cambios sensibles quedan auditados.  
+**Dependencias:** 1.2 y 1.4; los módulos propietarios correspondientes deben exponer sus contratos.
+**Documentos/ADR:** ADR-0008, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** configuración inicial por sucursal; inventario de dispositivos; asignación fiscal controlada.
+**Pruebas:** unitarias de herencia; integración de rangos no solapados; seguridad de modificación privilegiada; E2E activar sucursal y terminal.
+**Criterios:** cada configuración tiene propietario y ámbito; no se asignan rangos fiscales duplicados; los cambios sensibles quedan auditados.
 **Puerta:** una sucursal puede quedar configurada sin alterar otras.
 
 **Salida de Fase 1:** PLATFORM, estructura empresarial, identidad, permisos y configuración inicial disponibles y verificadas.
@@ -504,7 +504,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** entregar el primer flujo de venta y cobro en una sucursal, con POS y operación offline limitada.
 
-**Dependencias:** Fase 1; contratos de CATALOG, SALES, PAYMENTS y CASH; base offline de 0.10.  
+**Dependencias:** Fase 1; contratos de CATALOG, SALES, PAYMENTS y CASH; base offline de 0.10.
 **Lotes relacionados:** lotes 3, 7, 8 y 9; el lote gastronómico se coordina con Fase 3.
 
 ### 2.1 — CATALOG: productos comerciales
@@ -518,11 +518,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Versionar publicaciones y cambios comerciales.
 - No trasladar recetas o menús gastronómicos al ownership de CATALOG.
 
-**Dependencias:** 1.2, 1.4 y 1.5.  
-**Documentos/ADR:** ADR-0008, 0009, 0019, 0020, 0021, 0027.  
-**Entregables:** catálogo comercial; precios por sucursal; gestión de medios; historial/versiones.  
-**Pruebas:** unitarias de precios/variantes; integración de persistencia propietaria; seguridad mass assignment y acceso a imágenes; E2E alta/edición/publicación.  
-**Criterios:** una excepción local no modifica el catálogo maestro; productos y agrupaciones genéricas son propiedad de CATALOG.  
+**Dependencias:** 1.2, 1.4 y 1.5.
+**Documentos/ADR:** ADR-0008, 0009, 0019, 0020, 0021, 0027.
+**Entregables:** catálogo comercial; precios por sucursal; gestión de medios; historial/versiones.
+**Pruebas:** unitarias de precios/variantes; integración de persistencia propietaria; seguridad mass assignment y acceso a imágenes; E2E alta/edición/publicación.
+**Criterios:** una excepción local no modifica el catálogo maestro; productos y agrupaciones genéricas son propiedad de CATALOG.
 **Puerta:** catálogo publicado y aislado por tenant/sucursal.
 
 ### 2.2 — SALES: pedidos y cuentas
@@ -537,11 +537,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aplicar idempotencia a comandos POS.
 - Conservar secuencia/versionado del agregado para concurrencia y eventos.
 
-**Dependencias:** 2.1 y 1.4; recursos de ORGANIZATION.  
-**Documentos/ADR:** ADR-0003, 0013, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** ciclo de pedido/cuenta; comandos versionados; historial del módulo; contratos OpenAPI/Protobuf aplicables.  
-**Pruebas:** unitarias de máquina de estados; integración de transacciones y concurrencia; seguridad de manipulación de precios/tenant; E2E pedido completo.  
-**Criterios:** un pedido no duplica efectos ante reintentos; descuentos/anulaciones requieren permiso; pago y fiscalización no se confunden con estado del pedido.  
+**Dependencias:** 2.1 y 1.4; recursos de ORGANIZATION.
+**Documentos/ADR:** ADR-0003, 0013, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** ciclo de pedido/cuenta; comandos versionados; historial del módulo; contratos OpenAPI/Protobuf aplicables.
+**Pruebas:** unitarias de máquina de estados; integración de transacciones y concurrencia; seguridad de manipulación de precios/tenant; E2E pedido completo.
+**Criterios:** un pedido no duplica efectos ante reintentos; descuentos/anulaciones requieren permiso; pago y fiscalización no se confunden con estado del pedido.
 **Puerta:** flujo de pedido consistente con eventos e idempotencia.
 
 ### 2.3 — PAYMENTS: cobros y devoluciones
@@ -555,11 +555,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Separar credenciales de proveedores por entorno y finalidad.
 - Evitar registrar datos de tarjeta o secretos.
 
-**Dependencias:** 2.2, 1.4 y 0.8.  
-**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0023, 0025, 0026.  
-**Entregables:** ciclo de pago; integración de proveedor bajo contrato; conciliación y trazabilidad; política de reintentos.  
-**Pruebas:** unitarias de estados; integración de callbacks duplicados/fuera de orden; seguridad de firma, replay y credenciales; E2E cobro, fallo, timeout y devolución.  
-**Criterios:** ninguna repetición produce doble cobro; resultado incierto se reconcilia antes de repetir; datos sensibles no aparecen en logs.  
+**Dependencias:** 2.2, 1.4 y 0.8.
+**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0023, 0025, 0026.
+**Entregables:** ciclo de pago; integración de proveedor bajo contrato; conciliación y trazabilidad; política de reintentos.
+**Pruebas:** unitarias de estados; integración de callbacks duplicados/fuera de orden; seguridad de firma, replay y credenciales; E2E cobro, fallo, timeout y devolución.
+**Criterios:** ninguna repetición produce doble cobro; resultado incierto se reconcilia antes de repetir; datos sensibles no aparecen en logs.
 **Puerta:** pagos y devoluciones idempotentes y auditables.
 
 ### 2.4 — CASH: apertura, movimientos y cierre
@@ -572,11 +572,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aplicar permisos, límites y doble aprobación cuando corresponda.
 - Evitar edición destructiva de movimientos; corregir mediante operaciones trazables.
 
-**Dependencias:** 1.4 y 2.2; integración con PAYMENTS.  
-**Documentos/ADR:** ADR-0013, 0015, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** ciclo de caja; arqueo; diferencias; auditoría.  
-**Pruebas:** unitarias de saldo y cierre; integración de concurrencia; seguridad de segregación de funciones; E2E apertura-venta-cierre.  
-**Criterios:** saldo reconstruible desde movimientos; diferencias no se ocultan; caja de una sucursal no se consulta desde otra sin permiso.  
+**Dependencias:** 1.4 y 2.2; integración con PAYMENTS.
+**Documentos/ADR:** ADR-0013, 0015, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** ciclo de caja; arqueo; diferencias; auditoría.
+**Pruebas:** unitarias de saldo y cierre; integración de concurrencia; seguridad de segregación de funciones; E2E apertura-venta-cierre.
+**Criterios:** saldo reconstruible desde movimientos; diferencias no se ocultan; caja de una sucursal no se consulta desde otra sin permiso.
 **Puerta:** caja concilia en recorridos normales y concurrentes.
 
 ### 2.5 — POS web/PWA y seguridad de borde
@@ -591,11 +591,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aislar cachés y datos locales por usuario/tenant.
 - Evitar secretos en bundles y almacenamiento web inseguro.
 
-**Dependencias:** 1.3, 1.4, 2.1–2.4.  
-**Documentos/ADR:** ADR-0019, 0020, 0021, 0022, 0025; ADR-0024 para supply chain.  
-**Entregables:** POS funcional; configuración segura de BFF; catálogo de errores; pruebas E2E.  
-**Pruebas:** unitarias de componentes críticos; integración HTTP/WebSocket; seguridad XSS/CSRF/CORS/sesión/rate limit; E2E por rol y sucursal.  
-**Criterios:** las operaciones se autorizan en backend propietario; no hay secretos en frontend; controles de borde no reemplazan controles internos.  
+**Dependencias:** 1.3, 1.4, 2.1–2.4.
+**Documentos/ADR:** ADR-0019, 0020, 0021, 0022, 0025; ADR-0024 para supply chain.
+**Entregables:** POS funcional; configuración segura de BFF; catálogo de errores; pruebas E2E.
+**Pruebas:** unitarias de componentes críticos; integración HTTP/WebSocket; seguridad XSS/CSRF/CORS/sesión/rate limit; E2E por rol y sucursal.
+**Criterios:** las operaciones se autorizan en backend propietario; no hay secretos en frontend; controles de borde no reemplazan controles internos.
 **Puerta:** recorridos POS y pruebas de navegador superados.
 
 ### 2.6 — Offline-first: venta y caja habilitadas
@@ -616,11 +616,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Resolver conflictos mediante reglas deterministas y revisión humana cuando afecten datos financieros.
 - Limpiar datos privados ante logout, revocación o cambio de tenant.
 
-**Dependencias:** 0.10, 2.2, 2.3, 2.4 y 2.5.  
-**Documentos/ADR:** ADR-0003, 0012, 0013, 0018, 0019, 0021, 0022, 0025.  
-**Entregables:** sincronización local; recuperación tras reinicio; política offline por operación.  
-**Pruebas:** unitarias de deduplicación/estados; integración de recarga, reinicio, cola durable, impresión y reconexión; seguridad de almacenamiento local y aislamiento por sucursal/tenant; E2E de venta, caja, cliente básico, devolución autorizada, dos terminales, conflicto y sincronización manual/automática.  
-**Criterios:** cero duplicados en ventas/pagos/movimientos/devoluciones durante pruebas; recuperación completa de cola; ninguna operación offline no autorizada; no se emiten documentos fiscales sin numeración válida.  
+**Dependencias:** 0.10, 2.2, 2.3, 2.4 y 2.5.
+**Documentos/ADR:** ADR-0003, 0012, 0013, 0018, 0019, 0021, 0022, 0025.
+**Entregables:** sincronización local; recuperación tras reinicio; política offline por operación.
+**Pruebas:** unitarias de deduplicación/estados; integración de recarga, reinicio, cola durable, impresión y reconexión; seguridad de almacenamiento local y aislamiento por sucursal/tenant; E2E de venta, caja, cliente básico, devolución autorizada, dos terminales, conflicto y sincronización manual/automática.
+**Criterios:** cero duplicados en ventas/pagos/movimientos/devoluciones durante pruebas; recuperación completa de cola; ninguna operación offline no autorizada; no se emiten documentos fiscales sin numeración válida.
 **Puerta:** pruebas de desconexión prolongada y reconexión sin pérdida ni duplicación.
 
 **Salida de Fase 2:** una sucursal puede registrar pedidos, cobrar, operar caja y recuperar operaciones offline autorizadas.
@@ -631,7 +631,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** conectar servicio, mesas, reservas, comandas y preparación sin alterar ownership de dominios.
 
-**Dependencias:** Fase 2; ORGANIZATION, SALES y contratos de Restaurant vertical.  
+**Dependencias:** Fase 2; ORGANIZATION, SALES y contratos de Restaurant vertical.
 **Lotes relacionados:** lote 6 (menú/recetas/producción) coordinado con Fase 4; capacidades de servicio de Restaurant vertical.
 
 ### 3.1 — Recursos de servicio y mesas
@@ -644,11 +644,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Gestionar reservas, lista de espera, no presentados y notificaciones.
 - Mantener relación entre recurso físico, pedido y cuenta sin duplicar ownership.
 
-**Dependencias:** 1.2, 1.4 y 2.2.  
-**Documentos/ADR:** requisitos.md; ADR-0008, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** mapa de mesas; estados; reservas y lista de espera; auditoría de cambios.  
-**Pruebas:** unitarias de estados/capacidad; integración de concurrencia; seguridad de acceso por sucursal; E2E reserva-asignación-cuenta.  
-**Criterios:** no se asigna una mesa simultáneamente a cuentas incompatibles; transferencias quedan trazadas.  
+**Dependencias:** 1.2, 1.4 y 2.2.
+**Documentos/ADR:** requisitos.md; ADR-0008, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** mapa de mesas; estados; reservas y lista de espera; auditoría de cambios.
+**Pruebas:** unitarias de estados/capacidad; integración de concurrencia; seguridad de acceso por sucursal; E2E reserva-asignación-cuenta.
+**Criterios:** no se asigna una mesa simultáneamente a cuentas incompatibles; transferencias quedan trazadas.
 **Puerta:** escenarios concurrentes de reserva y asignación superados.
 
 ### 3.2 — Menús gastronómicos y modificadores
@@ -661,11 +661,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Versionar cambios y conservar la configuración efectiva al crear pedido.
 - Validar compatibilidad entre menú, producto, sucursal e inventario sin consultas cruzadas a schemas.
 
-**Dependencias:** 2.1, 3.1 y contratos de CATALOG.  
-**Documentos/ADR:** requisitos.md; ADR-0008, 0009, 0013, 0019, 0020, 0021.  
-**Entregables:** menús gastronómicos; reglas de disponibilidad; versiones aplicadas a pedidos.  
-**Pruebas:** unitarias de reglas; integración por contratos; seguridad de edición por tenant/sucursal; E2E publicación y pedido.  
-**Criterios:** CATALOG conserva productos/agrupaciones genéricas; menús y reglas gastronómicas permanecen en el dominio vertical propietario.  
+**Dependencias:** 2.1, 3.1 y contratos de CATALOG.
+**Documentos/ADR:** requisitos.md; ADR-0008, 0009, 0013, 0019, 0020, 0021.
+**Entregables:** menús gastronómicos; reglas de disponibilidad; versiones aplicadas a pedidos.
+**Pruebas:** unitarias de reglas; integración por contratos; seguridad de edición por tenant/sucursal; E2E publicación y pedido.
+**Criterios:** CATALOG conserva productos/agrupaciones genéricas; menús y reglas gastronómicas permanecen en el dominio vertical propietario.
 **Puerta:** pedido reproduce la versión de menú y modificadores que aceptó el cliente.
 
 ### 3.3 — KITCHEN: comandas y estaciones
@@ -680,11 +680,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Manejar duplicados, eventos fuera de orden y recuperación.
 - Mantener historial propio del módulo.
 
-**Dependencias:** 2.2, 3.1 y 3.2.  
-**Documentos/ADR:** ADR-0003, 0004, 0013, 0015, 0017, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** KDS; estaciones; ciclo de comanda; alertas y métricas de preparación.  
-**Pruebas:** unitarias de estados; integración JetStream/Outbox/Inbox; seguridad de mensajes no autorizados; E2E pedido-comanda-preparación-entrega.  
-**Criterios:** reentrega de evento no duplica comanda; secuencia por agregado detecta huecos; el estado de cocina no modifica directamente el schema de SALES.  
+**Dependencias:** 2.2, 3.1 y 3.2.
+**Documentos/ADR:** ADR-0003, 0004, 0013, 0015, 0017, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** KDS; estaciones; ciclo de comanda; alertas y métricas de preparación.
+**Pruebas:** unitarias de estados; integración JetStream/Outbox/Inbox; seguridad de mensajes no autorizados; E2E pedido-comanda-preparación-entrega.
+**Criterios:** reentrega de evento no duplica comanda; secuencia por agregado detecta huecos; el estado de cocina no modifica directamente el schema de SALES.
 **Puerta:** recuperación y duplicados probados sin perder comandas.
 
 ### 3.4 — Tiempos, notificaciones y operación en tiempo real
@@ -697,11 +697,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Proteger WebSockets, canales y mensajes por tenant/sucursal.
 - Definir degradación ante desconexión de clientes KDS.
 
-**Dependencias:** 3.3 y 0.8.  
-**Documentos/ADR:** ADR-0015, 0017, 0018, 0020–0026.  
-**Entregables:** métricas de servicio; notificaciones; panel de demoras; runbook de desconexión.  
-**Pruebas:** integración de eventos; seguridad de autorización de canales; carga de conexiones; E2E de alerta y recuperación.  
-**Criterios:** ningún usuario recibe eventos de otra sucursal/tenant; notificaciones no alteran estado de negocio.  
+**Dependencias:** 3.3 y 0.8.
+**Documentos/ADR:** ADR-0015, 0017, 0018, 0020–0026.
+**Entregables:** métricas de servicio; notificaciones; panel de demoras; runbook de desconexión.
+**Pruebas:** integración de eventos; seguridad de autorización de canales; carga de conexiones; E2E de alerta y recuperación.
+**Criterios:** ningún usuario recibe eventos de otra sucursal/tenant; notificaciones no alteran estado de negocio.
 **Puerta:** tiempos y alertas medibles con aislamiento probado.
 
 **Salida de Fase 3:** operación coordinada entre servicio, mesas y cocina con trazabilidad e idempotencia.
@@ -712,7 +712,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** controlar existencias, movimientos, recetas, costos, lotes, producción y mermas.
 
-**Dependencias:** Fases 1–3; CATALOG y SALES; interfaces de INVENTORY y PRODUCTION.  
+**Dependencias:** Fases 1–3; CATALOG y SALES; interfaces de INVENTORY y PRODUCTION.
 **Lotes relacionados:** lote 4 INVENTORY y lote 6 PRODUCTION/KITCHEN.
 
 ### 4.1 — INVENTORY: ledger y existencias
@@ -727,11 +727,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mantener inventario en tránsito y transferencias con estados.
 - Aplicar permisos y doble aprobación a ajustes sensibles.
 
-**Dependencias:** 1.2, 1.4 y CATALOG.  
-**Documentos/ADR:** ADR-0001, 0010, 0012, 0013, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** ledger; saldo proyectado; lotes/vencimientos; conteos; transferencias.  
-**Pruebas:** unitarias de saldo; integración de transacciones/concurrencia; seguridad de manipulación y tenant cruzado; E2E recepción-consumo-ajuste.  
-**Criterios:** saldo reconstruible desde movimientos; no hay edición destructiva; cada movimiento conserva actor, causa y contexto.  
+**Dependencias:** 1.2, 1.4 y CATALOG.
+**Documentos/ADR:** ADR-0001, 0010, 0012, 0013, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** ledger; saldo proyectado; lotes/vencimientos; conteos; transferencias.
+**Pruebas:** unitarias de saldo; integración de transacciones/concurrencia; seguridad de manipulación y tenant cruzado; E2E recepción-consumo-ajuste.
+**Criterios:** saldo reconstruible desde movimientos; no hay edición destructiva; cada movimiento conserva actor, causa y contexto.
 **Puerta:** conciliación de ledger y concurrencia superadas.
 
 ### 4.2 — PRODUCTION: recetas y subrecetas versionadas
@@ -744,11 +744,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mantener fichas técnicas y reglas de sustitución explícitas.
 - No asignar recetas a CATALOG ni almacenar movimientos físicos fuera de INVENTORY.
 
-**Dependencias:** 2.1, 3.2 y 4.1.  
-**Documentos/ADR:** requisitos.md; ADR-0008, 0009, 0012, 0019, 0020, 0021.  
-**Entregables:** recetas versionadas; costos y rendimientos; reglas de vigencia.  
-**Pruebas:** unitarias de conversiones/costos; integración con contratos INVENTORY; seguridad de edición por ámbito; E2E receta-publicación-consumo.  
-**Criterios:** cada pedido usa versión efectiva; costo y cantidades reproducibles; PRODUCTION no escribe directamente en schema INVENTORY.  
+**Dependencias:** 2.1, 3.2 y 4.1.
+**Documentos/ADR:** requisitos.md; ADR-0008, 0009, 0012, 0019, 0020, 0021.
+**Entregables:** recetas versionadas; costos y rendimientos; reglas de vigencia.
+**Pruebas:** unitarias de conversiones/costos; integración con contratos INVENTORY; seguridad de edición por ámbito; E2E receta-publicación-consumo.
+**Criterios:** cada pedido usa versión efectiva; costo y cantidades reproducibles; PRODUCTION no escribe directamente en schema INVENTORY.
 **Puerta:** cálculo de receta validado con casos de borde y precisión decimal.
 
 ### 4.3 — Producción, lotes y consumo de inventario
@@ -761,11 +761,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Implementar operaciones idempotentes y recuperables.
 - Coordinar pasos multi-módulo con Saga cuando corresponda.
 
-**Dependencias:** 4.1 y 4.2.  
-**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** órdenes de producción; lotes; trazabilidad de consumo/salida; proceso de reconciliación.  
-**Pruebas:** unitarias de estado; integración de Saga/Outbox/Inbox; seguridad de permisos; E2E producción con fallo parcial y recuperación.  
-**Criterios:** una repetición no duplica consumos ni salidas; las compensaciones son operaciones de negocio explícitas.  
+**Dependencias:** 4.1 y 4.2.
+**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** órdenes de producción; lotes; trazabilidad de consumo/salida; proceso de reconciliación.
+**Pruebas:** unitarias de estado; integración de Saga/Outbox/Inbox; seguridad de permisos; E2E producción con fallo parcial y recuperación.
+**Criterios:** una repetición no duplica consumos ni salidas; las compensaciones son operaciones de negocio explícitas.
 **Puerta:** recuperación ante fallos parciales demostrada.
 
 ### 4.4 — Mermas, vencimientos y costeo
@@ -778,11 +778,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Medir rotación y diferencias de inventario.
 - Proteger exportaciones y reportes de inventario.
 
-**Dependencias:** 4.1–4.3.  
-**Documentos/ADR:** ADR-0015, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** reportes de merma; alertas; costos; trazabilidad por sucursal.  
-**Pruebas:** unitarias de cálculo; integración de alertas; seguridad de exportaciones; E2E de vencimiento/merma/ajuste.  
-**Criterios:** métricas reproducibles desde movimientos y versiones de receta.  
+**Dependencias:** 4.1–4.3.
+**Documentos/ADR:** ADR-0015, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** reportes de merma; alertas; costos; trazabilidad por sucursal.
+**Pruebas:** unitarias de cálculo; integración de alertas; seguridad de exportaciones; E2E de vencimiento/merma/ajuste.
+**Criterios:** métricas reproducibles desde movimientos y versiones de receta.
 **Puerta:** conciliación de costos y mermas aprobada.
 
 **Salida de Fase 4:** inventario y producción trazables, con costos y consumos verificables.
@@ -793,7 +793,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** automatizar abastecimiento, compras, recepciones, facturas y transferencias.
 
-**Dependencias:** Fase 4 y proveedores de pago/facturación cuando aplique.  
+**Dependencias:** Fase 4 y proveedores de pago/facturación cuando aplique.
 **Lotes relacionados:** lote 5 PROCUREMENT.
 
 ### 5.1 — PROCUREMENT: proveedores y catálogo de abastecimiento
@@ -808,11 +808,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aplicar verificación de identidad y autorización en cambios sensibles.
 - Gestionar archivos mediante el flujo seguro de ADR-0027.
 
-**Dependencias:** 1.2, 1.4 y 4.1.  
-**Documentos/ADR:** ADR-0008, 0019, 0020, 0021, 0026, 0027.  
-**Entregables:** ficha de proveedor; historial de precios; documentos y condiciones.  
-**Pruebas:** unitarias de validación; integración de archivos; seguridad de acceso y datos entre tenants; E2E alta/actualización proveedor.  
-**Criterios:** proveedor y documentos pertenecen al módulo/tenant correcto; no se confía en archivos ni respuestas externas.  
+**Dependencias:** 1.2, 1.4 y 4.1.
+**Documentos/ADR:** ADR-0008, 0019, 0020, 0021, 0026, 0027.
+**Entregables:** ficha de proveedor; historial de precios; documentos y condiciones.
+**Pruebas:** unitarias de validación; integración de archivos; seguridad de acceso y datos entre tenants; E2E alta/actualización proveedor.
+**Criterios:** proveedor y documentos pertenecen al módulo/tenant correcto; no se confía en archivos ni respuestas externas.
 **Puerta:** alta y consulta segura de proveedores verificadas.
 
 ### 5.2 — Solicitudes, cotizaciones y órdenes de compra
@@ -826,11 +826,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Soportar compras centralizadas y por sucursal.
 - Evitar que una orden aprobada cambie silenciosamente.
 
-**Dependencias:** 5.1, 4.1 y 1.4.  
-**Documentos/ADR:** ADR-0013, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** flujo de solicitud/cotización/orden; reglas de aprobación; auditoría.  
-**Pruebas:** unitarias de aprobación; integración de concurrencia/versionado; seguridad de segregación de funciones; E2E solicitud-aprobación-orden.  
-**Criterios:** autor no aprueba su propia operación cuando la política exige separación; cambios quedan versionados.  
+**Dependencias:** 5.1, 4.1 y 1.4.
+**Documentos/ADR:** ADR-0013, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** flujo de solicitud/cotización/orden; reglas de aprobación; auditoría.
+**Pruebas:** unitarias de aprobación; integración de concurrencia/versionado; seguridad de segregación de funciones; E2E solicitud-aprobación-orden.
+**Criterios:** autor no aprueba su propia operación cuando la política exige separación; cambios quedan versionados.
 **Puerta:** flujo de aprobación y autorización superado.
 
 ### 5.3 — Recepción, conciliación y cuentas por pagar
@@ -844,11 +844,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Integrar movimientos con INVENTORY mediante contratos.
 - Aplicar Saga para operaciones multi-módulo durables.
 
-**Dependencias:** 5.2, 4.1, FINANCE y BILLING según sus contratos.  
-**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026, 0027.  
-**Entregables:** recepción; conciliación de tres vías; cuentas por pagar; evidencia documental.  
-**Pruebas:** unitarias de conciliación; integración de contratos y Saga; seguridad de documentos; E2E orden-recepción-factura-pago.  
-**Criterios:** diferencias quedan registradas; no hay doble recepción ni factura duplicada; cada módulo escribe únicamente sus datos.  
+**Dependencias:** 5.2, 4.1, FINANCE y BILLING según sus contratos.
+**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026, 0027.
+**Entregables:** recepción; conciliación de tres vías; cuentas por pagar; evidencia documental.
+**Pruebas:** unitarias de conciliación; integración de contratos y Saga; seguridad de documentos; E2E orden-recepción-factura-pago.
+**Criterios:** diferencias quedan registradas; no hay doble recepción ni factura duplicada; cada módulo escribe únicamente sus datos.
 **Puerta:** conciliación y recuperación ante fallo parcial demostradas.
 
 ### 5.4 — Transferencias entre sucursales
@@ -861,11 +861,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Conservar responsables y evidencia.
 - Coordinar INVENTORY sin compartir tablas.
 
-**Dependencias:** 4.1 y 5.2.  
-**Documentos/ADR:** ADR-0013, 0019, 0020, 0021, 0025, 0026, 0027.  
-**Entregables:** ciclo de transferencia; trazabilidad; conciliación de diferencias.  
-**Pruebas:** unitarias de estados; integración de movimientos; seguridad entre sucursales; E2E despacho-recepción con diferencia.  
-**Criterios:** una transferencia no crea ni elimina stock sin movimiento trazable; diferencias no se ocultan.  
+**Dependencias:** 4.1 y 5.2.
+**Documentos/ADR:** ADR-0013, 0019, 0020, 0021, 0025, 0026, 0027.
+**Entregables:** ciclo de transferencia; trazabilidad; conciliación de diferencias.
+**Pruebas:** unitarias de estados; integración de movimientos; seguridad entre sucursales; E2E despacho-recepción con diferencia.
+**Criterios:** una transferencia no crea ni elimina stock sin movimiento trazable; diferencias no se ocultan.
 **Puerta:** escenarios normales, duplicados y fallos parciales superados.
 
 **Salida de Fase 5:** abastecimiento y recepción integrados con inventario y aprobación auditable.
@@ -876,7 +876,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** gestionar workforce y relaciones con clientes con controles de privacidad y consentimiento.
 
-**Dependencias:** Fases 1–5; ORGANIZATION, IDENTITY, CUSTOMERS y WORKFORCE.  
+**Dependencias:** Fases 1–5; ORGANIZATION, IDENTITY, CUSTOMERS y WORKFORCE.
 **Lotes relacionados:** lote 10 CUSTOMERS; WORKFORCE como capacidad empresarial.
 
 ### 6.1 — WORKFORCE: empleados, cargos y contratos
@@ -889,11 +889,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Proteger datos personales y limitar acceso.
 - Gestionar solicitudes y ciclo de vida documental.
 
-**Dependencias:** 1.2, 1.3 y 1.4.  
-**Documentos/ADR:** ADR-0018, 0019, 0020, 0021, 0026, 0027.  
-**Entregables:** fichas de empleados; contratos; permisos; inventario de datos tratados.  
-**Pruebas:** unitarias de reglas; integración de documentos; seguridad de acceso mínimo y tenant; E2E alta/cambio/baja.  
-**Criterios:** los datos laborales no se exponen a roles no autorizados; accesos y cambios sensibles quedan auditados.  
+**Dependencias:** 1.2, 1.3 y 1.4.
+**Documentos/ADR:** ADR-0018, 0019, 0020, 0021, 0026, 0027.
+**Entregables:** fichas de empleados; contratos; permisos; inventario de datos tratados.
+**Pruebas:** unitarias de reglas; integración de documentos; seguridad de acceso mínimo y tenant; E2E alta/cambio/baja.
+**Criterios:** los datos laborales no se exponen a roles no autorizados; accesos y cambios sensibles quedan auditados.
 **Puerta:** ciclo de empleado y protección de documentos validados.
 
 ### 6.2 — Turnos, asistencia, ausencias y compensaciones
@@ -908,11 +908,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Registrar correcciones con motivo, actor y evidencia.
 - Definir reportes con datos mínimos necesarios.
 
-**Dependencias:** 6.1, CASH y SALES cuando corresponda.  
-**Documentos/ADR:** ADR-0013, 0015, 0018, 0019, 0020, 0021, 0026.  
-**Entregables:** calendario laboral; asistencia; reglas de cálculo; historial de correcciones.  
-**Pruebas:** unitarias de cálculos; integración de concurrencia; seguridad de privilegios; E2E turnos/asistencia/corrección.  
-**Criterios:** cálculos reproducibles y cambios auditados; acceso limitado por responsabilidad.  
+**Dependencias:** 6.1, CASH y SALES cuando corresponda.
+**Documentos/ADR:** ADR-0013, 0015, 0018, 0019, 0020, 0021, 0026.
+**Entregables:** calendario laboral; asistencia; reglas de cálculo; historial de correcciones.
+**Pruebas:** unitarias de cálculos; integración de concurrencia; seguridad de privilegios; E2E turnos/asistencia/corrección.
+**Criterios:** cálculos reproducibles y cambios auditados; acceso limitado por responsabilidad.
 **Puerta:** pruebas de cálculo y autorización superadas.
 
 ### 6.3 — CUSTOMERS: perfiles e historial
@@ -926,11 +926,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir separación entre perfil, relación comercial y datos propios del tenant.
 - Implementar derechos y solicitudes con enrutamiento al módulo responsable.
 
-**Dependencias:** 1.3, 1.4, 2.2 y 0.8.  
-**Documentos/ADR:** ADR-0014, 0018, 0019, 0020, 0021, 0026.  
-**Entregables:** perfil cliente; historial; flujo de derechos; registro de solicitudes.  
-**Pruebas:** unitarias de reglas de perfil; integración de ownership; seguridad de acceso y eliminación; E2E solicitud de acceso/rectificación/eliminación.  
-**Criterios:** baja de tenant no destruye datos de cliente que deben conservarse; eliminación individual se distingue de baja de tenant; legal hold y retención se respetan.  
+**Dependencias:** 1.3, 1.4, 2.2 y 0.8.
+**Documentos/ADR:** ADR-0014, 0018, 0019, 0020, 0021, 0026.
+**Entregables:** perfil cliente; historial; flujo de derechos; registro de solicitudes.
+**Pruebas:** unitarias de reglas de perfil; integración de ownership; seguridad de acceso y eliminación; E2E solicitud de acceso/rectificación/eliminación.
+**Criterios:** baja de tenant no destruye datos de cliente que deben conservarse; eliminación individual se distingue de baja de tenant; legal hold y retención se respetan.
 **Puerta:** flujos de derechos y conservación validados.
 
 ### 6.4 — Fidelización, campañas y consentimientos
@@ -946,11 +946,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Registrar versión del aviso, elección, timestamp y contexto mínimo.
 - Aplicar límites de campañas para evitar abuso y exposición masiva.
 
-**Dependencias:** 6.3, 0.5 y 0.8.  
-**Documentos/ADR:** ADR-0018, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** fidelización; centro de preferencias; evidencia de consentimiento; flujo de baja de comunicaciones.  
-**Pruebas:** unitarias de acumulación y reglas; integración de revocación; seguridad de exportación/segmentación; E2E revocar y verificar bloqueo de campaña.  
-**Criterios:** revocación efectiva antes de nuevas comunicaciones; consentimiento de marketing no se mezcla con términos o cookies.  
+**Dependencias:** 6.3, 0.5 y 0.8.
+**Documentos/ADR:** ADR-0018, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** fidelización; centro de preferencias; evidencia de consentimiento; flujo de baja de comunicaciones.
+**Pruebas:** unitarias de acumulación y reglas; integración de revocación; seguridad de exportación/segmentación; E2E revocar y verificar bloqueo de campaña.
+**Criterios:** revocación efectiva antes de nuevas comunicaciones; consentimiento de marketing no se mezcla con términos o cookies.
 **Puerta:** evidencia de elección y revocación reproducible.
 
 **Salida de Fase 6:** empleados y clientes gestionados con autorización, privacidad y trazabilidad.
@@ -961,7 +961,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** convertir operaciones en registros financieros y fiscales consistentes y auditables.
 
-**Dependencias:** Fases 2, 4, 5 y 6; SALES, PAYMENTS, CASH, BILLING y FINANCE.  
+**Dependencias:** Fases 2, 4, 5 y 6; SALES, PAYMENTS, CASH, BILLING y FINANCE.
 **Lotes relacionados:** capacidades financieras y fiscales vinculadas a los lotes 7–9.
 
 ### 7.1 — BILLING: documentos fiscales y numeración
@@ -976,11 +976,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Gestionar operación fiscal offline solo con numeración previamente autorizada.
 - Validar firmas, callbacks y respuestas externas.
 
-**Dependencias:** 1.2, 1.5, 2.2 y 2.3.  
-**Documentos/ADR:** ADR-0003, 0013, 0014, 0018, 0019, 0020, 0021, 0023, 0025, 0026, 0027.  
-**Entregables:** ciclo fiscal; numeración; documentos y acuses; reconciliación de estados.  
-**Pruebas:** unitarias de cálculo y estados; integración de proveedor; seguridad de firma/replay/archivos; E2E emisión, rechazo, nota y contingencia.  
-**Criterios:** no se confunde pago con factura; numeración no se solapa; documento retenido conserva evidencia; errores externos se reconcilian.  
+**Dependencias:** 1.2, 1.5, 2.2 y 2.3.
+**Documentos/ADR:** ADR-0003, 0013, 0014, 0018, 0019, 0020, 0021, 0023, 0025, 0026, 0027.
+**Entregables:** ciclo fiscal; numeración; documentos y acuses; reconciliación de estados.
+**Pruebas:** unitarias de cálculo y estados; integración de proveedor; seguridad de firma/replay/archivos; E2E emisión, rechazo, nota y contingencia.
+**Criterios:** no se confunde pago con factura; numeración no se solapa; documento retenido conserva evidencia; errores externos se reconcilian.
 **Puerta:** pruebas fiscales y de contingencia aprobadas para jurisdicción habilitada.
 
 ### 7.2 — FINANCE: libro, asientos y periodos
@@ -998,11 +998,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mantener referencias de origen y trazabilidad.
 - No modificar históricos cerrados mediante edición destructiva.
 
-**Dependencias:** 2.3, 2.4, 4.1, 5.3, 6.1, 6.2 y 7.1.  
-**Documentos/ADR:** ADR-0001, 0013, 0015, 0018, 0019, 0020, 0021, 0026.  
-**Entregables:** libro contable; plan de cuentas; centros de costo; cierres y reversos.  
-**Pruebas:** unitarias de balance; integración de transacciones; seguridad de aprobación/cierre; E2E asiento desde venta y reverso.  
-**Criterios:** asientos balanceados; reversos trazables; periodos cerrados no se alteran silenciosamente; nómina y compensaciones son reproducibles y conciliables; reaperturas y prorrateos conservan motivo, aprobación y evidencia.  
+**Dependencias:** 2.3, 2.4, 4.1, 5.3, 6.1, 6.2 y 7.1.
+**Documentos/ADR:** ADR-0001, 0013, 0015, 0018, 0019, 0020, 0021, 0026.
+**Entregables:** libro contable; plan de cuentas; centros de costo; cierres y reversos.
+**Pruebas:** unitarias de balance; integración de transacciones; seguridad de aprobación/cierre; E2E asiento desde venta y reverso.
+**Criterios:** asientos balanceados; reversos trazables; periodos cerrados no se alteran silenciosamente; nómina y compensaciones son reproducibles y conciliables; reaperturas y prorrateos conservan motivo, aprobación y evidencia.
 **Puerta:** conciliación y cierre reproducibles.
 
 ### 7.3 — CASH y tesorería: conciliaciones
@@ -1016,11 +1016,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mantener trazabilidad de actor, sucursal y medio de pago.
 - Aplicar aprobaciones y separación de funciones.
 
-**Dependencias:** 2.3, 2.4, 5.3, 7.1 y 7.2.  
-**Documentos/ADR:** ADR-0013, 0015, 0019, 0020, 0021, 0025, 0026, 0027.  
-**Entregables:** conciliaciones; reportes de tesorería; gastos; diferencias auditadas.  
-**Pruebas:** unitarias de conciliación; integración de extractos/proveedores; seguridad de acciones de alto impacto; E2E conciliar caja/pasarela/banco.  
-**Criterios:** diferencias se explican y no se borran; no se duplica contabilización; evidencias están protegidas.  
+**Dependencias:** 2.3, 2.4, 5.3, 7.1 y 7.2.
+**Documentos/ADR:** ADR-0013, 0015, 0019, 0020, 0021, 0025, 0026, 0027.
+**Entregables:** conciliaciones; reportes de tesorería; gastos; diferencias auditadas.
+**Pruebas:** unitarias de conciliación; integración de extractos/proveedores; seguridad de acciones de alto impacto; E2E conciliar caja/pasarela/banco.
+**Criterios:** diferencias se explican y no se borran; no se duplica contabilización; evidencias están protegidas.
 **Puerta:** conciliaciones de muestra cerradas con evidencia.
 
 ### 7.4 — Reportes financieros y fiscales
@@ -1033,11 +1033,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Proteger exportaciones y documentos.
 - Definir retención y acceso de informes.
 
-**Dependencias:** 7.1–7.3 y 0.8.  
-**Documentos/ADR:** ADR-0015, 0018, 0019, 0020, 0021, 0025, 0026, 0027.  
-**Entregables:** reportes financieros; reportes fiscales; exportaciones controladas.  
-**Pruebas:** unitarias de agregación; integración de consistencia; seguridad de exportación masiva; E2E reportes por rol y entidad legal.  
-**Criterios:** cifras reproducibles desde datos fuente; el usuario no consulta ámbitos fuera de permiso; exportaciones quedan auditadas.  
+**Dependencias:** 7.1–7.3 y 0.8.
+**Documentos/ADR:** ADR-0015, 0018, 0019, 0020, 0021, 0025, 0026, 0027.
+**Entregables:** reportes financieros; reportes fiscales; exportaciones controladas.
+**Pruebas:** unitarias de agregación; integración de consistencia; seguridad de exportación masiva; E2E reportes por rol y entidad legal.
+**Criterios:** cifras reproducibles desde datos fuente; el usuario no consulta ámbitos fuera de permiso; exportaciones quedan auditadas.
 **Puerta:** conciliación entre reportes y fuentes contables aprobada.
 
 ### 7.5 — Cumplimiento fiscal colombiano y DIAN
@@ -1054,11 +1054,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aplicar contingencia offline únicamente con rangos previamente asignados, válidos, vigentes y no solapados; marcar pendientes de transmisión y conciliar sin duplicar ni alterar consecutivos.
 - Mantener revisión normativa/profesional por jurisdicción antes de habilitar emisión productiva.
 
-**Dependencias:** 1.2, 1.5, 2.2, 2.3, 2.6, 7.1, 7.2 y 9.2.  
-**Documentos/ADR:** requisitos.md (Requisitos particulares — Operación en Colombia); ADR-0003, 0013, 0018, 0019, 0020, 0021, 0023, 0025, 0026 y 0027.  
-**Entregables:** matriz fiscal colombiana versionada; integración DIAN/proveedor; ciclo documental completo; control de resoluciones y rangos; reportes fiscales; procedimiento de contingencia.  
-**Pruebas:** unitarias de impuestos/numeración/estados; integración con sandbox y respuestas aceptadas/rechazadas; seguridad de firma, replay, credenciales y archivos; E2E factura/documento POS/nota crédito/nota de ajuste/anulación, rechazo, reenvío y operación offline con sincronización; conciliación de reportes.  
-**Criterios:** no se emite sin numeración y autorización vigentes; los estados DIAN son trazables; los reintentos no duplican documentos; los reportes reconcilian con documentos fuente; el recibo impreso no se considera sustituto de una obligación fiscal electrónica.  
+**Dependencias:** 1.2, 1.5, 2.2, 2.3, 2.6, 7.1, 7.2 y 9.2.
+**Documentos/ADR:** requisitos.md (Requisitos particulares — Operación en Colombia); ADR-0003, 0013, 0018, 0019, 0020, 0021, 0023, 0025, 0026 y 0027.
+**Entregables:** matriz fiscal colombiana versionada; integración DIAN/proveedor; ciclo documental completo; control de resoluciones y rangos; reportes fiscales; procedimiento de contingencia.
+**Pruebas:** unitarias de impuestos/numeración/estados; integración con sandbox y respuestas aceptadas/rechazadas; seguridad de firma, replay, credenciales y archivos; E2E factura/documento POS/nota crédito/nota de ajuste/anulación, rechazo, reenvío y operación offline con sincronización; conciliación de reportes.
+**Criterios:** no se emite sin numeración y autorización vigentes; los estados DIAN son trazables; los reintentos no duplican documentos; los reportes reconcilian con documentos fuente; el recibo impreso no se considera sustituto de una obligación fiscal electrónica.
 **Puerta:** validación normativa y pruebas fiscales completas aprobadas para Colombia antes de habilitar el mercado.
 
 **Salida de Fase 7:** ciclo financiero y fiscal trazable, conciliable y protegido.
@@ -1069,7 +1069,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** generar indicadores y análisis confiables sin convertir analítica o IA en una vía de acceso privilegiado a datos.
 
-**Dependencias:** datos operativos estables de Fases 2–7; contratos/eventos; observabilidad.  
+**Dependencias:** datos operativos estables de Fases 2–7; contratos/eventos; observabilidad.
 **Lotes relacionados:** lote 11 REPORTING, ANALYTICS y AUDIT.
 
 ### 8.1 — Datos analíticos y ownership
@@ -1083,11 +1083,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Evitar consultas directas a schemas ajenos; usar contratos/eventos o mecanismos aprobados.
 - Definir moneda, periodo, zona horaria y alcance para cada métrica.
 
-**Dependencias:** 0.6, 0.8 y eventos de módulos productores.  
-**Documentos/ADR:** ADR-0001, 0003, 0004, 0013, 0015, 0018, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** catálogo de métricas; linaje; contrato de eventos analíticos; reglas de acceso.  
-**Pruebas:** contrato de eventos; integración de retraso/duplicados; seguridad de ámbito; E2E reproducibilidad de indicador.  
-**Criterios:** cada métrica tiene definición, unidad, periodo, moneda, propietario y origen.  
+**Dependencias:** 0.6, 0.8 y eventos de módulos productores.
+**Documentos/ADR:** ADR-0001, 0003, 0004, 0013, 0015, 0018, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** catálogo de métricas; linaje; contrato de eventos analíticos; reglas de acceso.
+**Pruebas:** contrato de eventos; integración de retraso/duplicados; seguridad de ámbito; E2E reproducibilidad de indicador.
+**Criterios:** cada métrica tiene definición, unidad, periodo, moneda, propietario y origen.
 **Puerta:** indicadores reproducibles y aislados.
 
 ### 8.2 — Dashboards operativos y ejecutivos
@@ -1101,11 +1101,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mostrar frescura de datos y retraso de actualización.
 - Proteger exportaciones y evitar exfiltración masiva.
 
-**Dependencias:** 8.1 y módulos productores.  
-**Documentos/ADR:** ADR-0015, 0018, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** dashboards por rol; catálogo de KPIs; reportes descargables controlados.  
-**Pruebas:** unitarias de agregaciones; integración de filtros; seguridad BOLA/exportación; E2E de dashboard por rol.  
-**Criterios:** cifras tienen definición y frescura visibles; acceso respeta tenant/sucursal; exportaciones tienen límites y auditoría.  
+**Dependencias:** 8.1 y módulos productores.
+**Documentos/ADR:** ADR-0015, 0018, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** dashboards por rol; catálogo de KPIs; reportes descargables controlados.
+**Pruebas:** unitarias de agregaciones; integración de filtros; seguridad BOLA/exportación; E2E de dashboard por rol.
+**Criterios:** cifras tienen definición y frescura visibles; acceso respeta tenant/sucursal; exportaciones tienen límites y auditoría.
 **Puerta:** conciliación de indicadores y controles de exportación aprobados.
 
 ### 8.3 — Detección de anomalías y predicciones
@@ -1122,11 +1122,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mostrar incertidumbre, periodo, fuente y supuestos.
 - Mantener decisión humana para acciones de impacto financiero u operativo.
 
-**Dependencias:** 8.1 y 8.2.  
-**Documentos/ADR:** ADR-0006, 0015, 0018, 0020, 0021, 0025, 0026.  
-**Entregables:** modelos/reglas analíticas; evaluación; explicaciones; controles de acceso.  
-**Pruebas:** unitarias de reglas; integración de pipelines; seguridad de aislamiento y exfiltración; E2E de alerta y revisión humana.  
-**Criterios:** resultado rastreable; datos no se reutilizan para otra finalidad sin fundamento; predicción no ejecuta acciones privilegiadas.  
+**Dependencias:** 8.1 y 8.2.
+**Documentos/ADR:** ADR-0006, 0015, 0018, 0020, 0021, 0025, 0026.
+**Entregables:** modelos/reglas analíticas; evaluación; explicaciones; controles de acceso.
+**Pruebas:** unitarias de reglas; integración de pipelines; seguridad de aislamiento y exfiltración; E2E de alerta y revisión humana.
+**Criterios:** resultado rastreable; datos no se reutilizan para otra finalidad sin fundamento; predicción no ejecuta acciones privilegiadas.
 **Puerta:** calidad y riesgo residual aceptados por producto.
 
 ### 8.4 — Capacidades de IA asistida
@@ -1145,11 +1145,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Exigir aprobación humana para acciones sensibles.
 - Medir costos y aplicar límites para evitar Denial of Wallet.
 
-**Dependencias:** 8.1–8.3, identidad y autorización.  
-**Documentos/ADR:** ADR-0006, 0015, 0018, 0019, 0020, 0021, 0023, 0025, 0026.  
-**Entregables:** catálogo de herramientas; políticas; trazabilidad; evaluación de seguridad y calidad.  
-**Pruebas:** unitarias de autorización; integración de herramientas; seguridad prompt injection/exfiltración; E2E de acción propuesta y aprobación.  
-**Criterios:** IA no elude permisos, no obtiene acceso global por ser interna, no posee schema propio y no ejecuta acciones de alto impacto sin aprobación; sus resultados son trazables y no inventan datos ausentes.  
+**Dependencias:** 8.1–8.3, identidad y autorización.
+**Documentos/ADR:** ADR-0006, 0015, 0018, 0019, 0020, 0021, 0023, 0025, 0026.
+**Entregables:** catálogo de herramientas; políticas; trazabilidad; evaluación de seguridad y calidad.
+**Pruebas:** unitarias de autorización; integración de herramientas; seguridad prompt injection/exfiltración; E2E de acción propuesta y aprobación.
+**Criterios:** IA no elude permisos, no obtiene acceso global por ser interna, no posee schema propio y no ejecuta acciones de alto impacto sin aprobación; sus resultados son trazables y no inventan datos ausentes.
 **Puerta:** revisión de seguridad y pruebas adversariales aprobadas.
 
 ### 8.5 — REPORTING: informes, plantillas y distribución
@@ -1165,11 +1165,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Exigir permisos y aprobaciones para informes financieros/confidenciales; aplicar límites de tamaño, filas, frecuencia y exportación.
 - Registrar en AUDIT solicitudes, accesos, generaciones, exportaciones y descargas; conservar referencias y metadatos sin duplicar el historial propio de REPORTING.
 
-**Dependencias:** 8.1, 8.2, 0.4, 0.8, 9.2 y almacenamiento de objetos de 0.9.  
-**Documentos/ADR:** requisitos.md (Grupo J y responsabilidad de Reporting); ADR-0001, 0003, 0015, 0018, 0019, 0020, 0021, 0025, 0026 y 0027.  
-**Entregables:** servicio REPORTING; catálogo y plantillas versionadas; programador; artefactos y entregas; matriz de permisos y aprobaciones.  
-**Pruebas:** unitarias de plantillas/filtros; integración de generación y almacenamiento; seguridad de exportación, aislamiento y descargas; E2E de programación, entrega, revocación y descarga auditada.  
-**Criterios:** artefactos reproducibles, protegidos y versionados; el usuario solo recibe informes dentro de su alcance; las entregas respetan consentimiento y canal autorizado; las descargas quedan auditadas.  
+**Dependencias:** 8.1, 8.2, 0.4, 0.8, 9.2 y almacenamiento de objetos de 0.9.
+**Documentos/ADR:** requisitos.md (Grupo J y responsabilidad de Reporting); ADR-0001, 0003, 0015, 0018, 0019, 0020, 0021, 0025, 0026 y 0027.
+**Entregables:** servicio REPORTING; catálogo y plantillas versionadas; programador; artefactos y entregas; matriz de permisos y aprobaciones.
+**Pruebas:** unitarias de plantillas/filtros; integración de generación y almacenamiento; seguridad de exportación, aislamiento y descargas; E2E de programación, entrega, revocación y descarga auditada.
+**Criterios:** artefactos reproducibles, protegidos y versionados; el usuario solo recibe informes dentro de su alcance; las entregas respetan consentimiento y canal autorizado; las descargas quedan auditadas.
 **Puerta:** generación, autorización, retención y distribución demostradas de extremo a extremo.
 
 ### 8.6 — AUDIT: auditoría de accesos y evidencias
@@ -1184,11 +1184,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Mantener el historial de cada módulo bajo su propio ownership; AUDIT no crea una tabla compartida que sustituya los historiales de los módulos ni permite escrituras directas ajenas.
 - Correlacionar eventos con W3C Trace Context sin confundir trace_id con actor, evidencia o causalidad.
 
-**Dependencias:** 0.4, 0.8, Outbox/Inbox, 8.5 y contratos de todos los módulos productores.  
-**Documentos/ADR:** requisitos.md (AUDIT y Grupo J); ADR-0001, 0003, 0004, 0014, 0015, 0018, 0020, 0021 y 0026.  
-**Entregables:** contratos de auditoría; registro de eventos de seguridad y accesos; políticas de integridad/retención; consultas y exportación controlada; runbooks de investigación.  
-**Pruebas:** unitarias de clasificación/redacción; integración de entrega durable, deduplicación e integridad; seguridad de acceso y manipulación; E2E reconstrucción de una acción sensible y descarga de evidencia.  
-**Criterios:** cada acción sensible puede reconstruirse; no se almacenan secretos ni payloads sensibles innecesarios; AUDIT no sustituye el historial propio de cada módulo.  
+**Dependencias:** 0.4, 0.8, Outbox/Inbox, 8.5 y contratos de todos los módulos productores.
+**Documentos/ADR:** requisitos.md (AUDIT y Grupo J); ADR-0001, 0003, 0004, 0014, 0015, 0018, 0020, 0021 y 0026.
+**Entregables:** contratos de auditoría; registro de eventos de seguridad y accesos; políticas de integridad/retención; consultas y exportación controlada; runbooks de investigación.
+**Pruebas:** unitarias de clasificación/redacción; integración de entrega durable, deduplicación e integridad; seguridad de acceso y manipulación; E2E reconstrucción de una acción sensible y descarga de evidencia.
+**Criterios:** cada acción sensible puede reconstruirse; no se almacenan secretos ni payloads sensibles innecesarios; AUDIT no sustituye el historial propio de cada módulo.
 **Puerta:** trazabilidad y consulta restringida verificadas sin crear persistencia compartida.
 
 **Salida de Fase 8:** dashboards y análisis reproducibles, con IA limitada por permisos y supervisión.
@@ -1199,7 +1199,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** automatizar procesos y conectar proveedores/canales externos con aislamiento, límites y trazabilidad.
 
-**Dependencias:** eventos estables, Fases 2–8, contratos y autorización.  
+**Dependencias:** eventos estables, Fases 2–8, contratos y autorización.
 **Lotes relacionados:** capacidades de AUTOMATION e INTEGRATIONS; canales externos.
 
 ### 9.1 — AUTOMATION: motor de reglas y flujos
@@ -1213,11 +1213,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Evitar acceso directo a bases de datos o secretos de otros módulos.
 - Permitir pausa, cancelación y auditoría de flujos.
 
-**Dependencias:** 0.6, 0.8 y eventos de Fases 2–8.  
-**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** motor de automatización; catálogo de disparadores; historial de ejecuciones; controles de aprobación.  
-**Pruebas:** unitarias de reglas; integración de eventos; seguridad de permisos/abuso; E2E con fallo, reintento y cancelación.  
-**Criterios:** duplicados no repiten efectos; cada acción pasa por autorización del módulo propietario; ejecuciones limitadas por tenant y recursos.  
+**Dependencias:** 0.6, 0.8 y eventos de Fases 2–8.
+**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** motor de automatización; catálogo de disparadores; historial de ejecuciones; controles de aprobación.
+**Pruebas:** unitarias de reglas; integración de eventos; seguridad de permisos/abuso; E2E con fallo, reintento y cancelación.
+**Criterios:** duplicados no repiten efectos; cada acción pasa por autorización del módulo propietario; ejecuciones limitadas por tenant y recursos.
 **Puerta:** recuperación y límites probados.
 
 ### 9.2 — INTEGRATIONS: credenciales y conectores
@@ -1231,11 +1231,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aislar datos de cada integración y limitar scopes.
 - Gestionar fallos, rate limits y reintentos de proveedores.
 
-**Dependencias:** 0.5, 0.7, 0.8 y módulos consumidores.  
-**Documentos/ADR:** ADR-0019, 0020, 0021, 0023, 0024, 0025, 0026.  
-**Entregables:** framework de conectores; almacén de secretos; inventario de proveedores; runbooks.  
-**Pruebas:** contrato con sandbox/proveedor; integración de rotación; seguridad SSRF/replay/credenciales; E2E revocación y fallo de proveedor.  
-**Criterios:** ningún secreto aparece en logs/frontend; cada conector tiene scope mínimo y propietario; respuestas externas se consideran no confiables.  
+**Dependencias:** 0.5, 0.7, 0.8 y módulos consumidores.
+**Documentos/ADR:** ADR-0019, 0020, 0021, 0023, 0024, 0025, 0026.
+**Entregables:** framework de conectores; almacén de secretos; inventario de proveedores; runbooks.
+**Pruebas:** contrato con sandbox/proveedor; integración de rotación; seguridad SSRF/replay/credenciales; E2E revocación y fallo de proveedor.
+**Criterios:** ningún secreto aparece en logs/frontend; cada conector tiene scope mínimo y propietario; respuestas externas se consideran no confiables.
 **Puerta:** evaluación de seguridad por proveedor superada.
 
 ### 9.3 — API pública, webhooks y canales digitales
@@ -1253,11 +1253,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Proteger exportación de datos y endpoints de alto costo.
 - Aplicar controles anti-bot y DDoS en el borde y límites internos.
 
-**Dependencias:** 2.2, 2.5, 3.1, 6.3, 9.2.  
-**Documentos/ADR:** ADR-0002, 0019, 0020, 0021, 0022, 0024, 0025, 0026.  
-**Entregables:** API pública; portal de desarrolladores si corresponde; webhooks; catálogo de límites.  
-**Pruebas:** contrato y compatibilidad; integración de firma/replay; seguridad BOLA, rate limit, scraping y exportación; E2E de canal externo.  
-**Criterios:** no se publican endpoints sin autorización, cuotas y contrato; webhook duplicado no duplica efectos.  
+**Dependencias:** 2.2, 2.5, 3.1, 6.3, 9.2.
+**Documentos/ADR:** ADR-0002, 0019, 0020, 0021, 0022, 0024, 0025, 0026.
+**Entregables:** API pública; portal de desarrolladores si corresponde; webhooks; catálogo de límites.
+**Pruebas:** contrato y compatibilidad; integración de firma/replay; seguridad BOLA, rate limit, scraping y exportación; E2E de canal externo.
+**Criterios:** no se publican endpoints sin autorización, cuotas y contrato; webhook duplicado no duplica efectos.
 **Puerta:** pruebas de abuso y compatibilidad aprobadas.
 
 ### 9.4 — Pagos, fiscalidad, mensajería y proveedores externos
@@ -1274,11 +1274,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Limitar consumo/costos y proteger credenciales.
 - Mantener inventario de dependencias y proveedores.
 
-**Dependencias:** 7.1, 9.2 y 9.3.  
-**Documentos/ADR:** ADR-0015, 0018, 0019, 0020, 0023, 0025, 0026, 0027.  
-**Entregables:** integraciones productivas aprobadas; fichas de proveedor; procedimientos de contingencia.  
-**Pruebas:** integración/sandbox; seguridad de callbacks y archivos; carga y límites; E2E de contingencia.  
-**Criterios:** no se habilita proveedor sin evaluación de seguridad/privacidad/contrato; fallos no provocan duplicación o pérdida silenciosa; cada integración tiene propietario funcional, credenciales y alcance por tenant/sucursal, consentimiento cuando aplique y reconciliación verificable.  
+**Dependencias:** 7.1, 9.2 y 9.3.
+**Documentos/ADR:** ADR-0015, 0018, 0019, 0020, 0023, 0025, 0026, 0027.
+**Entregables:** integraciones productivas aprobadas; fichas de proveedor; procedimientos de contingencia.
+**Pruebas:** integración/sandbox; seguridad de callbacks y archivos; carga y límites; E2E de contingencia.
+**Criterios:** no se habilita proveedor sin evaluación de seguridad/privacidad/contrato; fallos no provocan duplicación o pérdida silenciosa; cada integración tiene propietario funcional, credenciales y alcance por tenant/sucursal, consentimiento cuando aplique y reconciliación verificable.
 **Puerta:** aprobación por proveedor y evidencia de pruebas.
 
 ### 9.5 — Hardware, dispositivos y periféricos operativos
@@ -1294,11 +1294,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Permitir impresión local offline conforme a la política de 0.10/2.6 y distinguir comprobantes locales de documentos fiscales válidos.
 - Aislar comandos y control de dispositivos por sucursal, usuario y permiso; no exponer interfaces de administración de hardware públicamente.
 
-**Dependencias:** 1.2, 1.5, 2.5, 2.6, 3.3, 7.1, 9.2 y 0.7.  
-**Documentos/ADR:** requisitos.md (Grupo L — Hardware y configuración de dispositivos); ADR-0008, 0019, 0020, 0021, 0022, 0023, 0025, 0026 y 0027 cuando procese documentos.  
-**Entregables:** inventario/provisionamiento de dispositivos; adaptadores de periféricos; configuración de impresión; estado y alertas; procedimientos de reemplazo/revocación.  
-**Pruebas:** unitarias de estados y permisos; integración con simuladores y hardware representativo; seguridad de emparejamiento, comandos y aislamiento; E2E impresión de ticket/comanda, lectura de código, apertura autorizada de cajón y operación degradada.  
-**Criterios:** un dispositivo no puede operar en otra sucursal sin autorización; desconexiones son visibles; los comandos no duplican cobros ni operaciones; la impresión no altera el estado fiscal.  
+**Dependencias:** 1.2, 1.5, 2.5, 2.6, 3.3, 7.1, 9.2 y 0.7.
+**Documentos/ADR:** requisitos.md (Grupo L — Hardware y configuración de dispositivos); ADR-0008, 0019, 0020, 0021, 0022, 0023, 0025, 0026 y 0027 cuando procese documentos.
+**Entregables:** inventario/provisionamiento de dispositivos; adaptadores de periféricos; configuración de impresión; estado y alertas; procedimientos de reemplazo/revocación.
+**Pruebas:** unitarias de estados y permisos; integración con simuladores y hardware representativo; seguridad de emparejamiento, comandos y aislamiento; E2E impresión de ticket/comanda, lectura de código, apertura autorizada de cajón y operación degradada.
+**Criterios:** un dispositivo no puede operar en otra sucursal sin autorización; desconexiones son visibles; los comandos no duplican cobros ni operaciones; la impresión no altera el estado fiscal.
 **Puerta:** periféricos críticos probados en escenarios normales, desconexión y recuperación.
 
 **Salida de Fase 9:** automatizaciones e integraciones operan con límites, permisos, idempotencia y trazabilidad.
@@ -1309,7 +1309,7 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 
 **Objetivo:** preparar operación de mayor volumen, continuidad, alta disponibilidad y portal de autoservicio.
 
-**Dependencias:** Fases 0–9; infraestructura, observabilidad, seguridad y procesos de recuperación.  
+**Dependencias:** Fases 0–9; infraestructura, observabilidad, seguridad y procesos de recuperación.
 **Nota:** esta fase amplía resiliencia; no posterga fundamentos offline-first ni controles de seguridad que deben existir desde fases anteriores.
 
 ### 10.1 — Portal de clientes y autoservicio
@@ -1322,11 +1322,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Aplicar autenticación, sesiones, rate limits y protección antiabuso.
 - Limitar información mostrada según relación y finalidad.
 
-**Dependencias:** 1.3, 1.4, 6.3, 6.4, 9.3.  
-**Documentos/ADR:** ADR-0018, 0019, 0020, 0021, 0022, 0025, 0026.  
-**Entregables:** portal; gestión de preferencias; flujos de pedidos/reservas.  
-**Pruebas:** unitarias; integración de perfil; seguridad BOLA/IDOR y sesiones; E2E cliente autenticado/no autenticado.  
-**Criterios:** cliente solo ve sus datos y operaciones autorizadas; revocación y derechos están disponibles.  
+**Dependencias:** 1.3, 1.4, 6.3, 6.4, 9.3.
+**Documentos/ADR:** ADR-0018, 0019, 0020, 0021, 0022, 0025, 0026.
+**Entregables:** portal; gestión de preferencias; flujos de pedidos/reservas.
+**Pruebas:** unitarias; integración de perfil; seguridad BOLA/IDOR y sesiones; E2E cliente autenticado/no autenticado.
+**Criterios:** cliente solo ve sus datos y operaciones autorizadas; revocación y derechos están disponibles.
 **Puerta:** seguridad de cuenta y aislamiento validados.
 
 ### 10.2 — Escala de sincronización offline
@@ -1340,11 +1340,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Medir latencia, retraso, tamaño de cola y tasa de conflictos.
 - Mostrar por dispositivo/sucursal las operaciones pendientes, sincronizadas, confirmadas, fallidas y en conflicto, sin presentar pendientes como operaciones confirmadas.
 
-**Dependencias:** 2.6 y 0.10.  
-**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026.  
-**Entregables:** política de sincronización a escala; panel de salud; herramientas de conciliación.  
-**Pruebas:** carga, resiliencia, integración y E2E multi-dispositivo; seguridad de contexto y almacenamiento local.  
-**Criterios:** cola recuperable; conflictos visibles; no se pierden ni duplican efectos confirmados.  
+**Dependencias:** 2.6 y 0.10.
+**Documentos/ADR:** ADR-0003, 0013, 0015, 0019, 0020, 0021, 0025, 0026.
+**Entregables:** política de sincronización a escala; panel de salud; herramientas de conciliación.
+**Pruebas:** carga, resiliencia, integración y E2E multi-dispositivo; seguridad de contexto y almacenamiento local.
+**Criterios:** cola recuperable; conflictos visibles; no se pierden ni duplican efectos confirmados.
 **Puerta:** pruebas prolongadas y de carga superadas.
 
 ### 10.3 — Alta disponibilidad y recuperación ante desastres
@@ -1358,11 +1358,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Definir runbooks, responsables y comunicaciones.
 - Validar RPO/RTO acordados para cada servicio y flujo crítico.
 
-**Dependencias:** 0.6–0.9; infraestructura desplegable y observabilidad.  
-**Documentos/ADR:** ADR-0010, 0012, 0015, 0016, 0017, 0023, 0026, 0027.  
-**Entregables:** clústeres HA; backups probados; runbooks; informe de recuperación.  
-**Pruebas:** failover, restore, PITR, pérdida de nodo/zona, expiración de certificado y recuperación de streams/objetos.  
-**Criterios:** no hay split-brain; recuperación cumple objetivos aprobados; réplica no sustituye backup; evidencias disponibles.  
+**Dependencias:** 0.6–0.9; infraestructura desplegable y observabilidad.
+**Documentos/ADR:** ADR-0010, 0012, 0015, 0016, 0017, 0023, 0026, 0027.
+**Entregables:** clústeres HA; backups probados; runbooks; informe de recuperación.
+**Pruebas:** failover, restore, PITR, pérdida de nodo/zona, expiración de certificado y recuperación de streams/objetos.
+**Criterios:** no hay split-brain; recuperación cumple objetivos aprobados; réplica no sustituye backup; evidencias disponibles.
 **Puerta:** ejercicio de desastre aprobado.
 
 ### 10.4 — Rendimiento, límites y optimización
@@ -1377,11 +1377,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Verificar cuotas por tenant, usuario, proceso y proveedor.
 - Controlar Denial of Wallet y degradación.
 
-**Dependencias:** fases funcionales completas y telemetría fiable.  
-**Documentos/ADR:** ADR-0010, 0015, 0016, 0017, 0020, 0023, 0025.  
-**Entregables:** pruebas de carga; presupuesto de recursos; perfil de capacidad; plan de optimización.  
-**Pruebas:** carga, estrés, soak, concurrencia, degradación y seguridad de agotamiento de recursos.  
-**Criterios:** SLO y límites medidos; no hay agotamiento ilimitado ni degradación en cascada; optimizaciones justificadas por datos.  
+**Dependencias:** fases funcionales completas y telemetría fiable.
+**Documentos/ADR:** ADR-0010, 0015, 0016, 0017, 0020, 0023, 0025.
+**Entregables:** pruebas de carga; presupuesto de recursos; perfil de capacidad; plan de optimización.
+**Pruebas:** carga, estrés, soak, concurrencia, degradación y seguridad de agotamiento de recursos.
+**Criterios:** SLO y límites medidos; no hay agotamiento ilimitado ni degradación en cascada; optimizaciones justificadas por datos.
 **Puerta:** capacidad aprobada para el volumen objetivo.
 
 ### 10.5 — Seguridad avanzada y pruebas adversariales
@@ -1395,11 +1395,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Revisar auditoría, alertas y respuesta a incidentes.
 - Corregir hallazgos y repetir pruebas.
 
-**Dependencias:** controles de fases anteriores; entorno de preproducción representativo.  
-**Documentos/ADR:** ADR-0020 a ADR-0027; ADR-0015, 0018 y 0019.  
-**Entregables:** informe de seguridad; SBOM/procedencia; registro de hallazgos; evidencia de remediación; aprobación de riesgo residual.  
-**Pruebas:** SAST, DAST, SCA, secret scanning, fuzzing, pentest, pruebas de aislamiento y simulación de incidentes.  
-**Criterios:** cero hallazgos críticos/altos sin remediar o aceptación formal; ninguna fuga cross-tenant; artefacto probado idéntico al promovido.  
+**Dependencias:** controles de fases anteriores; entorno de preproducción representativo.
+**Documentos/ADR:** ADR-0020 a ADR-0027; ADR-0015, 0018 y 0019.
+**Entregables:** informe de seguridad; SBOM/procedencia; registro de hallazgos; evidencia de remediación; aprobación de riesgo residual.
+**Pruebas:** SAST, DAST, SCA, secret scanning, fuzzing, pentest, pruebas de aislamiento y simulación de incidentes.
+**Criterios:** cero hallazgos críticos/altos sin remediar o aceptación formal; ninguna fuga cross-tenant; artefacto probado idéntico al promovido.
 **Puerta:** seguridad autoriza la transición a preparación final de lanzamiento.
 
 ### 10.6 — Auditoría, continuidad y operación
@@ -1413,11 +1413,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Revisar retención de logs, métricas, trazas y auditoría.
 - Validar continuidad de proveedores y restauración de integraciones.
 
-**Dependencias:** 0.8 y 10.3–10.5.  
-**Documentos/ADR:** ADR-0015, 0018, 0023, 0026, 0027.  
-**Entregables:** informe operativo; runbooks aprobados; evidencias de ejercicios; plan de continuidad.  
-**Pruebas:** tabletop, simulación, restore, alerta sintética y auditoría de accesos.  
-**Criterios:** incidentes críticos tienen responsable, canal, procedimiento y evidencia; auditoría íntegra y accesible solo a roles autorizados.  
+**Dependencias:** 0.8 y 10.3–10.5.
+**Documentos/ADR:** ADR-0015, 0018, 0023, 0026, 0027.
+**Entregables:** informe operativo; runbooks aprobados; evidencias de ejercicios; plan de continuidad.
+**Pruebas:** tabletop, simulación, restore, alerta sintética y auditoría de accesos.
+**Criterios:** incidentes críticos tienen responsable, canal, procedimiento y evidencia; auditoría íntegra y accesible solo a roles autorizados.
 **Puerta:** operación y continuidad aprobadas.
 
 **Salida de Fase 10:** plataforma escalable, recuperable, medida y sometida a pruebas de seguridad avanzadas.
@@ -1438,18 +1438,18 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - No compartir `_sqlx_migrations`, no mover ownership a PLATFORM y no ejecutar consultas/escrituras cruzadas entre schemas como atajo de migración.
 - Definir estrategia de rollback, reconciliación y tratamiento de operaciones concurrentes durante el corte.
 
-**Dependencias:** 0.1, 0.6, 0.7, 0.8, 1.1 y módulos propietarios; requiere que los flujos de datos y backups estén operativos.  
-**Documentos/ADR:** requisitos.md (Infraestructura compartida y dedicada); ADR-0001, 0007, 0008, 0010, 0012, 0014, 0015, 0023, 0024, 0026 y 0027.  
-**Entregables:** catálogo de modalidades; control de despliegues; runbook de migración; herramienta/procedimiento por módulo; matriz de integridad; procedimiento de rollback y evidencias.  
-**Pruebas:** integración de aprovisionamiento; ensayo completo de migración entre las tres modalidades; comparación de datos y totales; seguridad de credenciales/red/archivos; carga y concurrencia durante corte; E2E tenant migrado y verificación de acceso/operación.  
-**Criterios:** no se activa destino con diferencias sin resolver; ninguna credencial queda en datos de control; ownership y aislamiento se mantienen; rollback es ejecutable y probado.  
+**Dependencias:** 0.1, 0.6, 0.7, 0.8, 1.1 y módulos propietarios; requiere que los flujos de datos y backups estén operativos.
+**Documentos/ADR:** requisitos.md (Infraestructura compartida y dedicada); ADR-0001, 0007, 0008, 0010, 0012, 0014, 0015, 0023, 0024, 0026 y 0027.
+**Entregables:** catálogo de modalidades; control de despliegues; runbook de migración; herramienta/procedimiento por módulo; matriz de integridad; procedimiento de rollback y evidencias.
+**Pruebas:** integración de aprovisionamiento; ensayo completo de migración entre las tres modalidades; comparación de datos y totales; seguridad de credenciales/red/archivos; carga y concurrencia durante corte; E2E tenant migrado y verificación de acceso/operación.
+**Criterios:** no se activa destino con diferencias sin resolver; ninguna credencial queda en datos de control; ownership y aislamiento se mantienen; rollback es ejecutable y probado.
 **Puerta:** migración ensayada y conciliada antes de ofrecer modalidades dedicadas a clientes.
 
 ## 14. Fase final — Privacidad, cumplimiento legal y lanzamiento a producción
 
 **Objetivo:** cerrar documentación legal, configuración de consentimiento, validación jurídica por mercado y Go/No-Go. Esta fase es la última antes de habilitar producción y comercialización por jurisdicción.
 
-**Dependencias:** fases funcionales y técnicas anteriores; inventario real de datos, proveedores, superficies y mercados.  
+**Dependencias:** fases funcionales y técnicas anteriores; inventario real de datos, proveedores, superficies y mercados.
 **No sustituye:** los controles de privacidad, minimización, aislamiento, seguridad, auditoría, retención y eliminación que se diseñan y construyen desde fases anteriores.
 
 ### F.1 — Inventario final de tratamientos y mercados
@@ -1462,11 +1462,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Inventariar proveedores, subencargados, transferencias, cookies y SDKs.
 - Verificar que el comportamiento real coincide con el inventario.
 
-**Dependencias:** fases 1–10 y ADR-0018.  
-**Documentos/ADR:** ADR-0014, 0015, 0018, 0020, 0023, 0026, 0027.  
-**Entregables:** inventario aprobado; mapa de tratamientos; matriz de proveedores y transferencias.  
-**Pruebas:** revisión de evidencia y muestreo de flujos; verificación de configuración real.  
-**Criterios:** cada tratamiento y proveedor tiene finalidad, rol, datos y responsable identificados.  
+**Dependencias:** fases 1–10 y ADR-0018.
+**Documentos/ADR:** ADR-0014, 0015, 0018, 0020, 0023, 0026, 0027.
+**Entregables:** inventario aprobado; mapa de tratamientos; matriz de proveedores y transferencias.
+**Pruebas:** revisión de evidencia y muestreo de flujos; verificación de configuración real.
+**Criterios:** cada tratamiento y proveedor tiene finalidad, rol, datos y responsable identificados.
 **Puerta:** inventario completo y validado.
 
 ### F.2 — Matriz de retención y eliminación
@@ -1479,11 +1479,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Verificar baja de tenant conforme ADR-0014 y eliminación individual separada.
 - Definir evidencias y acceso restringido.
 
-**Dependencias:** F.1; ownership por módulo.  
-**Documentos/ADR:** ADR-0014, 0018, 0020, 0026, 0027.  
-**Entregables:** matriz de retención; procedimientos de eliminación; flujo de legal hold.  
-**Pruebas:** integración de ciclo de vida; seguridad de acceso; E2E solicitud y evidencia de eliminación/retención.  
-**Criterios:** no hay retención indefinida por defecto ni eliminación de documentos legalmente retenibles; restauración no revive datos ya eliminados sin reconciliación.  
+**Dependencias:** F.1; ownership por módulo.
+**Documentos/ADR:** ADR-0014, 0018, 0020, 0026, 0027.
+**Entregables:** matriz de retención; procedimientos de eliminación; flujo de legal hold.
+**Pruebas:** integración de ciclo de vida; seguridad de acceso; E2E solicitud y evidencia de eliminación/retención.
+**Criterios:** no hay retención indefinida por defecto ni eliminación de documentos legalmente retenibles; restauración no revive datos ya eliminados sin reconciliación.
 **Puerta:** matriz y procesos aprobados por legal y producto.
 
 ### F.3 — Documentos y contratos legales
@@ -1498,11 +1498,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Preparar avisos contextuales por formulario, registro, pagos, marketing, soporte e integraciones.
 - Versionar documentos y conservar historial de publicación.
 
-**Dependencias:** F.1 y F.2.  
-**Documentos/ADR:** ADR-0018; ADR-0014, 0020, 0023, 0026.  
-**Entregables:** paquete legal definitivo por mercado/servicio; versiones y fechas de vigencia.  
-**Pruebas:** revisión jurídica, consistencia entre contrato y comportamiento, enlaces y accesibilidad.  
-**Criterios:** documentos no prometen controles inexistentes; roles y finalidades coinciden con tratamiento real.  
+**Dependencias:** F.1 y F.2.
+**Documentos/ADR:** ADR-0018; ADR-0014, 0020, 0023, 0026.
+**Entregables:** paquete legal definitivo por mercado/servicio; versiones y fechas de vigencia.
+**Pruebas:** revisión jurídica, consistencia entre contrato y comportamiento, enlaces y accesibilidad.
+**Criterios:** documentos no prometen controles inexistentes; roles y finalidades coinciden con tratamiento real.
 **Puerta:** aprobación jurídica por jurisdicción y aprobación de negocio.
 
 ### F.4 — Banner, preferencias y consentimiento
@@ -1518,11 +1518,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Verificar SDKs, cookies, tags y terceros realmente cargados.
 - No agrupar aceptación de términos, privacidad y cookies.
 
-**Dependencias:** F.3 y frontend de Fases 1–9.  
-**Documentos/ADR:** ADR-0018, 0019, 0020, 0022, 0024, 0026.  
-**Entregables:** banner y centro de preferencias configurados; inventario técnico de tecnologías; evidencia de consentimiento.  
-**Pruebas:** E2E aceptar/rechazar/revocar; seguridad de manipulación de consentimiento; accesibilidad y dispositivos; verificación de no carga previa de tecnologías no esenciales cuando aplique.  
-**Criterios:** elección se respeta; revocación detiene usos futuros no esenciales; no se infiere consentimiento del silencio.  
+**Dependencias:** F.3 y frontend de Fases 1–9.
+**Documentos/ADR:** ADR-0018, 0019, 0020, 0022, 0024, 0026.
+**Entregables:** banner y centro de preferencias configurados; inventario técnico de tecnologías; evidencia de consentimiento.
+**Pruebas:** E2E aceptar/rechazar/revocar; seguridad de manipulación de consentimiento; accesibilidad y dispositivos; verificación de no carga previa de tecnologías no esenciales cuando aplique.
+**Criterios:** elección se respeta; revocación detiene usos futuros no esenciales; no se infiere consentimiento del silencio.
 **Puerta:** pruebas y revisión legal completadas.
 
 ### F.5 — Derechos, incidentes y proveedores
@@ -1535,11 +1535,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Revisar contratos y subencargados.
 - Confirmar medidas de seguridad y eliminación al terminar servicios de proveedores.
 
-**Dependencias:** F.1–F.4 y 10.6.  
-**Documentos/ADR:** ADR-0014, 0015, 0018, 0020, 0023, 0026, 0027.  
-**Entregables:** procedimientos; responsables; acuerdos; inventario de subencargados; ejercicios y evidencias.  
-**Pruebas:** E2E de derechos; tabletop de incidente; pruebas de baja de proveedor y revocación de credenciales.  
-**Criterios:** cada solicitud/incidente tiene dueño, plazo, canal y evidencia; datos preservados se limitan a finalidad legal.  
+**Dependencias:** F.1–F.4 y 10.6.
+**Documentos/ADR:** ADR-0014, 0015, 0018, 0020, 0023, 0026, 0027.
+**Entregables:** procedimientos; responsables; acuerdos; inventario de subencargados; ejercicios y evidencias.
+**Pruebas:** E2E de derechos; tabletop de incidente; pruebas de baja de proveedor y revocación de credenciales.
+**Criterios:** cada solicitud/incidente tiene dueño, plazo, canal y evidencia; datos preservados se limitan a finalidad legal.
 **Puerta:** responsables y procedimientos operativos confirmados.
 
 ### F.6 — Go/No-Go por jurisdicción
@@ -1553,11 +1553,11 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 - Obtener aprobación de producto, ingeniería, seguridad, operaciones y asesoría jurídica.
 - Conservar acta de Go/No-Go y evidencias.
 
-**Dependencias:** F.1–F.5 y Fase 10.  
-**Documentos/ADR:** ADR-0018 y ADR-0020 a ADR-0027; todos los ADR aplicables a la superficie lanzada.  
-**Entregables:** checklist Go/No-Go; aprobaciones; evidencias; plan de rollback y comunicación.  
-**Pruebas:** regresión completa; integración; seguridad; E2E; carga; restore; smoke tests del release.  
-**Criterios:** no se lanza mercado/superficie con requisitos legales, controles o aprobaciones pendientes; el artefacto publicado es el probado; existe rollback y soporte operativo.  
+**Dependencias:** F.1–F.5 y Fase 10.
+**Documentos/ADR:** ADR-0018 y ADR-0020 a ADR-0027; todos los ADR aplicables a la superficie lanzada.
+**Entregables:** checklist Go/No-Go; aprobaciones; evidencias; plan de rollback y comunicación.
+**Pruebas:** regresión completa; integración; seguridad; E2E; carga; restore; smoke tests del release.
+**Criterios:** no se lanza mercado/superficie con requisitos legales, controles o aprobaciones pendientes; el artefacto publicado es el probado; existe rollback y soporte operativo.
 **Puerta final:** autorización explícita de lanzamiento por mercado. La aprobación de un mercado no autoriza automáticamente otros.
 
 ---

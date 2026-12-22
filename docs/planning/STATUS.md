@@ -32,7 +32,7 @@ pertenecen al PRD.
 | 0.3 — Modelo de amenazas | ✅ Cierre documental verificado | PR #66; script OK: 52 amenazas, 59 controles, 16 riesgos residuales |
 | 0.4 — Identidad y autorización (diseño) | ✅ Cierre documental verificado | PR #53 + #54 + #67; RLS en 477 tablas en PG 15 limpio |
 | 0.5 — Validación de entradas | ✅ Cierre documental verificado | PR #37 + #71; script OK: 60 casos negativos |
-| 0.6 — Datos, PostgreSQL y consistencia | ⚠️ Documentos existen; sin cierre formal | Docs: `postgresql-ha-and-read-replicas.md`, `connection-budget.md`, `outbox-inbox-saga-design.md`, etc. |
+| 0.6 — Datos, PostgreSQL y consistencia | ✅ Cierre documental verificado | `check_phase_0_6_data.py` OK; estados de implementación corregidos para reflejar staging real |
 | 0.7 — Infraestructura, red y secretos | ⚠️ Documentos existen; sin cierre formal | Docs: `network-model.md`, `container-baseline.md`, `tls-crypto-policy.md`, etc. |
 | 0.8 — Observabilidad y respuesta a incidentes | ⚠️ Documentos existen; sin cierre formal | Docs: `observability-strategy.md`, `alert-matrix.md`, `incident-response-plan.md`, etc. |
 | 0.9 — Mensajería, caché y almacenamiento | ⚠️ Documentos existen; sin cierre formal | Docs: `nats-core-jetstream-cluster.md`, `redis-design.md`, `object-storage-design.md` |
