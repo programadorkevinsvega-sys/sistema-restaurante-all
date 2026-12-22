@@ -308,6 +308,17 @@ No todas las subfases necesitan todos los tipos; cada una identifica expresament
 **Criterios:** un módulo no accede a tablas ajenas; las lecturas críticas no se enrutan a réplicas sin garantía de consistencia; la réplica no se considera backup.
 **Puerta:** diseños revisados y pruebas operativas planificadas; sin cambios SQL anticipados.
 
+**Cierre documental de 0.6:** auditoría completada el 2026-12-22 y registrada en el
+[registro de cierre de la subfase 0.6](../architecture/phase-0.6-closure-record.md).
+Los siete entregables existen y son coherentes con ADR-0001/0003/0010/0012/0013/0014.
+Estados de implementación corregidos para reflejar la infraestructura de staging real:
+PostgreSQL en VM `postgres` con 5 roles de proceso y certificados mTLS; Redis y NATS en
+VM `redis` con ACL, autorización TLS y certificados mTLS; secretos en AWS Secrets Manager
+`restaurant-os/staging/*`; rotación automática trimestral con `restaurant-os-secret-rotator`.
+RPO ≤ 5 min (PRD v1.2 RNF-09) incorporado en `backup-restore-plan.md`. No acredita pools
+SQLx configurados, tablas de módulo, RLS activo ni infraestructura de producción desplegada.
+Integrado en `main` mediante PR #73.
+
 ### 0.7 — Infraestructura, red, secretos y criptografía
 
 #### Tareas
