@@ -88,6 +88,10 @@ jobs:
         run: |
           python3 scripts/docs/check_phase_0_5_validation.py
 
+      - name: Validate Phase 0.6 data foundations closure
+        run: |
+          python3 scripts/docs/check_phase_0_6_data.py
+
       - name: Scan changed commits for secrets
         env:
           BASE_REF: ${{ steps.range.outputs.base }}

@@ -207,6 +207,19 @@ La clave idempotente identifica una intención de negocio concreta. No se reutil
 
 ## 9. Estado de implementación
 
-Diseño aprobado. No existen tablas, workers, dispatchers, consumers ni código implementado.
-Cada módulo crea sus tablas Outbox/Inbox como parte de su migración inicial autorizada,
-comenzando en la subfase 1.1 (PLATFORM) y 1.3 (IDENTITY).
+**Diseño aprobado. Implementación parcial en staging; producción pendiente.**
+
+En staging: Redis desplegado en la VM `redis` con ACL de usuario `restaurant-os-cache`
+(`/etc/redis/users.acl`) y certificados mTLS en
+`/etc/ensambria/credentials/restaurant-os/redis/`; secreto ACL en AWS Secrets Manager
+(`restaurant-os/staging/redis/acl`); host y puerto en SSM SecureString.
+NATS desplegado en la VM `redis` con autorización TLS (`CN=restaurant-os-nats`,
+`/etc/ensambria/nats/authorization.conf`) y certificados mTLS en
+`/etc/ensambria/credentials/restaurant-os/nats/`; secreto de autorización en AWS Secrets
+Manager (`restaurant-os/staging/nats/authorization`).
+Todo verificado por `scripts/infrastructure/verify-restaurant-os-services.sh`.
+
+Pendiente en staging: tablas Outbox/Inbox por módulo, dispatchers, workers y consumidores
+(arrancan en Fase 1 — subfase 1.1).
+
+Producción: sin infraestructura de mensajería desplegada.
