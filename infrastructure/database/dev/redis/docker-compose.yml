@@ -1,0 +1,25 @@
+# Redis 7 — desarrollo local — Restaurant OS
+# Sin TLS ni ACL. Solo para RESTAURANT_OS_ENV=development.
+# NO usar en staging ni producción.
+#
+# Uso:
+#   docker compose -f infrastructure/database/dev/redis/docker-compose.yml up -d
+#   docker compose -f infrastructure/database/dev/redis/docker-compose.yml down
+#   docker compose -f infrastructure/database/dev/redis/docker-compose.yml down -v
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: restaurant-os-redis-dev
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes: {}
