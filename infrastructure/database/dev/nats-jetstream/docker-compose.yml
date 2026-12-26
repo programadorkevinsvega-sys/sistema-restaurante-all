@@ -2,6 +2,9 @@
 # Sin TLS ni credenciales. Solo para RESTAURANT_OS_ENV=development.
 # NO usar en staging ni producción.
 #
+# Imagen alpine: incluye BusyBox (wget), necesario para el healthcheck.
+# La variante scratch/latest no contiene shell ni wget y marca unhealthy.
+#
 # Uso:
 #   docker compose -f infrastructure/database/dev/nats-jetstream/docker-compose.yml up -d
 #   docker compose -f infrastructure/database/dev/nats-jetstream/docker-compose.yml down
@@ -9,7 +12,7 @@
 
 services:
   nats:
-    image: nats:latest
+    image: nats:2-alpine
     container_name: restaurant-os-nats-dev
     restart: unless-stopped
     command:
